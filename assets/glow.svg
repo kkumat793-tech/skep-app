@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Skincare minis illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe3e4"/>
+      <stop offset=".5" stop-color="#f3c3c8"/>
+      <stop offset="1" stop-color="#c5818d"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdfb"/>
+      <stop offset="1" stop-color="#f4e3df"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffdfb" stop-opacity=".96"/>
+      <stop offset=".55" stop-color="#f7dfe0" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#e7b3bb" stop-opacity=".92"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff7f2" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff7f2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="560" fill="url(#bg)"/>
+  <circle cx="735" cy="105" r="230" fill="url(#sun)"/>
+  <circle cx="80" cy="520" r="230" fill="#6a0b23" opacity=".1"/>
+  <path d="M0 420 C160 370 250 470 420 430 C590 390 720 430 900 360 L900 560 L0 560 Z" fill="#6a0b23" opacity=".1"/>
+  <ellipse cx="470" cy="486" rx="310" ry="36" fill="#4b0718" opacity=".18"/>
+  <rect x="196" y="444" width="508" height="42" rx="21" fill="#f5f0ed" opacity=".9"/>
+  <!-- serum bottle -->
+  <rect x="268" y="252" width="112" height="214" rx="30" fill="url(#glass)"/>
+  <rect x="292" y="212" width="64" height="58" rx="14" fill="#6a0b23"/>
+  <rect x="283" y="188" width="82" height="32" rx="14" fill="#f5f0ed"/>
+  <rect x="292" y="316" width="64" height="72" rx="16" fill="#f9d0d6"/>
+  <circle cx="324" cy="352" r="17" fill="#6a0b23" opacity=".85"/>
+  <path d="M324 340 c8 9 12 14 12 20 a12 12 0 0 1 -24 0 c0 -6 4 -11 12 -20z" fill="#f5f0ed"/>
+  <!-- tall tube -->
+  <rect x="406" y="174" width="124" height="292" rx="34" fill="url(#tube)"/>
+  <rect x="406" y="394" width="124" height="72" rx="34" fill="#da9ea6"/>
+  <rect x="434" y="154" width="68" height="34" rx="14" fill="#6a0b23"/>
+  <circle cx="468" cy="286" r="36" fill="#f9d0d6"/>
+  <path d="M468 266 l6.5 13 14 2 -10 10 2.5 14 -13 -7 -13 7 2.5 -14 -10 -10 14 -2z" fill="#6a0b23"/>
+  <!-- cream jar -->
+  <rect x="574" y="334" width="128" height="132" rx="32" fill="url(#glass)"/>
+  <rect x="562" y="298" width="152" height="50" rx="20" fill="#6a0b23"/>
+  <rect x="604" y="378" width="68" height="38" rx="12" fill="#f9d0d6"/>
+  <circle cx="638" cy="397" r="9" fill="#6a0b23" opacity=".8"/>
+  <!-- lip balm -->
+  <rect x="724" y="382" width="50" height="88" rx="18" fill="#f5f0ed"/>
+  <rect x="732" y="360" width="34" height="34" rx="10" fill="#da9ea6"/>
+  <!-- sparkles -->
+  <g fill="#fffdfb" opacity=".9">
+    <path d="M206 140 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z"/>
+    <path d="M712 214 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z"/>
+    <path d="M338 118 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z"/>
+    <circle cx="766" cy="150" r="6"/>
+    <circle cx="158" cy="262" r="5"/>
+  </g>
+</svg>

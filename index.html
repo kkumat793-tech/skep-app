@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skep — Your campus circle</title>
+  <meta name="description" content="Skep is a verified community for students of DU women's colleges. Ask your campus, join group buys, and chat safely.">
+  <meta name="theme-color" content="#6a0b23">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Skep">
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stage" aria-hidden="true">
+    <span class="stage-word">skep</span>
+    <span class="stage-note">your campus circle</span>
+  </div>
+
+  <div class="phone" id="phone">
+    <main class="view" id="view" tabindex="-1"></main>
+    <nav class="tabbar" id="tabbar" aria-label="Main navigation"></nav>
+
+    <div class="scrim" id="drawerScrim" data-action="close-drawer"></div>
+    <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true"></aside>
+
+    <div class="scrim" id="sheetScrim" data-action="close-sheet"></div>
+    <section class="sheet" id="sheet" aria-label="Details" aria-hidden="true"></section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
