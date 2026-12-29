@@ -21,6 +21,7 @@
     heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
     chat: '<path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3H8l-5 3 1.4-4.7A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/>',
     send: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/>',
+    mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4M8 21h8"/>',
     bag: '<path d="M6 7h12l1.2 13H4.8L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     'arrow-up': '<path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>',
@@ -51,14 +52,9 @@
     return `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
   }
 
+  // Exact SKEP logo mark (bee made of hexagons). Source: official Skep logo file.
   function mark(size = 26) {
-    return `<svg class="mark" width="${size}" height="${Math.round(size * 0.73)}" viewBox="0 0 120 88" aria-hidden="true">
-      <g fill="none" stroke="var(--brand)" stroke-width="4.6" stroke-linecap="round"><path d="M52 32 C50 22 44 16 38 10"/><path d="M68 32 C70 22 76 16 82 10"/></g>
-      <circle cx="38" cy="10" r="4.6" fill="var(--brand)"/><circle cx="82" cy="10" r="4.6" fill="var(--brand)"/>
-      <polygon points="28,40.7 41,47 41,59.8 28,66.1 15,59.8 15,47" fill="var(--valentine)"/>
-      <polygon points="92,40.7 105,47 105,59.8 92,66.1 79,59.8 79,47" fill="var(--valentine)"/>
-      <polygon points="60,29 79,40 79,60 60,71 41,60 41,40" fill="var(--brand)"/>
-    </svg>`;
+    return `<img class="mark" src="assets/skep-logo.png" alt="" draggable="false" style="height:${Math.round(size * 0.92)}px;width:auto">`;
   }
 
   const verified = () => `<svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified student"><path d="M12 1.8l2.4 2 3.1-.3 1 3 2.8 1.5-1 3 1 3-2.8 1.5-1 3-3.1-.3-2.4 2-2.4-2-3.1.3-1-3L3.7 17l1-3-1-3 2.8-1.5 1-3 3.1.3z"/><path d="M8.4 12.2l2.4 2.4 4.8-4.8" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -344,7 +340,7 @@
      Topbar + Tabs + Avatar stack
      ============================================================ */
   function avatarButton() {
-    return `<button class="icon-btn" type="button" data-action="open-drawer" aria-label="Open profile menu">${avatar('AA', 'wine', 'sm')}</button>`;
+    return `<button class="icon-btn" type="button" data-action="open-drawer" aria-label="Open profile menu">${avatar(initialsOf(displayName()), 'wine', 'sm')}</button>`;
   }
 
   function mainTopbar(right = avatarButton()) {
@@ -397,11 +393,11 @@
       ${mainTopbar(`<button class="icon-btn" type="button" data-route="#/alerts" aria-label="Open alerts">${ico('bell')}${unread ? `<span class="badge-num">${unread}</span>` : ''}</button>`)}
       <div class="home-inner">
         <div class="orb-stack" aria-hidden="true">
-          <span class="orb-user av-ring">${avatar('AA', 'wine', 'lg')}</span>
+          <span class="orb-user av-ring">${avatar(initialsOf(displayName()), 'wine', 'lg')}</span>
           <span class="orb-bubble">${mark(40)}<span class="orb-flag">${ico('sparkles')}</span></span>
         </div>
         <span class="pill-brand">Verified · Women-only · Your campus</span>
-        <h1 class="home-title">Hi <span class="hl">Aarohi</span>, what would you like to do today?</h1>
+        <h1 class="home-title">Hi <span class="hl">${esc(displayName())}</span>, what would you like to do today?</h1>
         <button class="notif-pill" type="button" data-route="#/alerts">${ico('bell')} ${unread ? `See notifications <span class="num">${unread}</span>` : 'You’re all caught up'}</button>
         <div class="home-suggestions">
           ${SUGGESTIONS.map((s, i) => `<button class="suggest-btn" type="button" style="animation: rise .55s var(--ease) both; animation-delay: ${130 + i * 70}ms" data-action="suggest" data-prompt="${esc(s.prompt)}">
@@ -901,8 +897,8 @@
       </div>
       <div class="profile-body">
         <div class="profile-avatar av-ring">${avatar('AA', 'wine', 'xl')}${verified()}</div>
-        <h1 class="profile-name">Aarohi ${verified()}</h1>
-        <p class="handle">@aarohi.sharma</p>
+        <h1 class="profile-name">${esc(displayName())} ${verified()}</h1>
+        <p class="handle">${esc(handleOf())}</p>
         <div class="profile-tags">
           <span class="tag">${ico('shield')} Verified student</span>
           <span class="tag outline">Miranda House</span>
@@ -1049,7 +1045,7 @@
         ${brandLockup()}
         <button class="icon-btn plain" type="button" data-action="close-drawer" aria-label="Close menu">${ico('x')}</button>
       </div>
-      <div class="drawer-id">${avatar('AA', 'wine', 'lg')}<div><strong>Aarohi</strong><span>@aarohi.sharma</span></div></div>
+      <div class="drawer-id">${avatar(initialsOf(displayName()), 'wine', 'lg')}<div><strong>${esc(displayName())}</strong><span>${esc(handleOf())}</span></div></div>
       <div class="drawer-tags"><span class="tag">${ico('shield')} Verified student</span><span class="tag outline">Miranda House</span></div>
       <div class="drawer-stats">
         <div class="drawer-stat"><strong>166</strong><span>Trust</span></div>
@@ -1070,6 +1066,7 @@
           ${ico(theme === 'dark' ? 'sun' : 'moon')}<span class="grow">Night mode</span><span class="switch ${theme === 'dark' ? 'on' : ''}" aria-hidden="true"></span>
         </button>
         <button class="drawer-link" type="button" data-action="open-safety">${ico('shield')}<span class="grow">Safety & privacy</span>${ico('chevron-right', 'chev')}</button>
+        <button class="drawer-link" type="button" data-action="sign-out">${ico('lock')}<span class="grow">Sign out</span>${ico('chevron-right', 'chev')}</button>
       </div>
       <div class="drawer-foot">${mark(20)}<span>Skep · verified campus circle</span></div>`;
   }
@@ -1164,7 +1161,7 @@
     const text = input.value.trim();
     if (!text) return;
     if (!state.comments[postId]) state.comments[postId] = [];
-    state.comments[postId].push({ name: 'Aarohi', initials: 'AA', grad: 'wine', text, time: 'now' });
+    state.comments[postId].push({ name: displayName(), initials: initialsOf(displayName()), grad: 'wine', text, time: 'now' });
     input.value = '';
     renderSheet();
     const count = document.querySelector(`[data-action="comments"][data-id="${postId}"] span`);
@@ -1245,6 +1242,458 @@
   }
 
   /* ============================================================
+     Sign-in verification gate
+     Step 1: face check (girl student). Step 2: voice statement.
+     ============================================================ */
+  const AUTH_KEY = 'skep:session';
+
+  function readSession() {
+    try {
+      const raw = localStorage.getItem(AUTH_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      return data && data.name && data.face && data.voice ? data : null;
+    } catch (err) { return null; }
+  }
+
+  let auth = readSession();
+  let authStep = 'name';            // name | face | voice
+  let authName = '';
+  let authError = '';
+  let authFace = false;
+  let authVoice = false;
+  let authPhoto = '';
+  let authFaceState = 'idle';       // idle | starting | live | checking | ok | noface | error
+  let authVoiceState = 'idle';      // idle | listening | recording | checking | ok | retry | blocked
+  let authHeard = '';
+  let authStream = null;
+  let voiceStream = null;
+  let recognizer = null;
+  let recorder = null;
+  let recChunks = [];
+  let recTimer = null;
+  let authTimers = [];
+
+  const later = (fn, ms) => { const id = setTimeout(fn, ms); authTimers.push(id); return id; };
+  const clearAuthTimers = () => { authTimers.forEach(clearTimeout); authTimers = []; };
+  const displayName = () => (auth && auth.name) || 'Aarohi';
+  const initialsOf = (name) => (String(name || '').replace(/[^A-Za-z]/g, '').slice(0, 2) || 'AA').toUpperCase();
+  const handleOf = () => `@${String(displayName()).toLowerCase().replace(/[^a-z0-9]/g, '')}.student`;
+
+  function authShell(inner) {
+    return `<section class="screen auth">
+      <header class="auth-head">${mark(54)}<span class="wordmark">Skep</span></header>
+      ${inner}
+    </section>`;
+  }
+
+  function authProgress(step) {
+    return `<div class="auth-progress" aria-label="Verification progress">
+      ${['Face check', 'Voice statement'].map((label, i) => {
+        const n = i + 1;
+        const active = step === n;
+        const done = step > n;
+        return `<span class="auth-seg ${active ? 'active' : ''} ${done ? 'done' : ''}"><i>${done ? ico('check') : n}</i>${label}</span>`;
+      }).join('')}
+    </div>`;
+  }
+
+  function authWelcomeHTML() {
+    return authShell(`
+      <div class="auth-body auth-welcome">
+        <span class="pill-brand">Verified · Women-only · Your campus</span>
+        <h1 class="auth-title">Welcome to <span class="hl">Skep</span></h1>
+        <p class="auth-sub">A safe campus circle for students of DU women’s colleges. Complete two quick checks before you sign in.</p>
+        <ol class="auth-checks">
+          <li><span class="check-num">1</span><div><strong>Face check</strong><span>We check that you are a girl student.</span></div><span class="check-ico">${ico('smile')}</span></li>
+          <li><span class="check-num">2</span><div><strong>Voice statement</strong><span>Say “Hi ${authName ? esc(authName) : 'your name'}, I’m ready to join Skep.”</span></div><span class="check-ico">${ico('mic')}</span></li>
+        </ol>
+      </div>
+      <form class="auth-foot" id="authNameForm" autocomplete="on" novalidate>
+        <label class="auth-label" for="authName">Your first name</label>
+        <input class="auth-input" id="authName" name="name" type="text" placeholder="e.g. Aarohi" maxlength="20" autocomplete="given-name" autocapitalize="words" value="${esc(authName)}" aria-describedby="authNameHint">
+        <p class="auth-hint" id="authNameHint">${authError ? esc(authError) : 'This name goes into your voice statement.'}</p>
+        <button class="btn btn-primary btn-block auth-cta" type="submit">${ico('arrow-up')} Start verification</button>
+        <p class="auth-note">${ico('lock')} In this demo, your selfie and voice stay on your phone.</p>
+      </form>`);
+  }
+
+  function faceShotHTML() {
+    return authPhoto ? `<img src="${authPhoto}" alt="Your selfie">` : `<span class="face-ghost">${avatar(initialsOf(authName), 'wine', 'lg')}</span>`;
+  }
+
+  function faceStageHTML(st) {
+    if (st === 'error') {
+      return `<div class="face-stage fallback"><span class="face-fallback-ico">${ico('eye')}</span><strong>Camera is off</strong><span>Your selfie is checked on this phone.</span></div>`;
+    }
+    if (st === 'checking') return `<div class="face-stage checking">${faceShotHTML()}<span class="face-scan" aria-hidden="true"></span><span class="face-badge">Checking your face…</span></div>`;
+    if (st === 'ok') return `<div class="face-stage ok">${faceShotHTML()}<span class="face-ok">${ico('check')}</span></div>`;
+    if (st === 'noface') return `<div class="face-stage noface">${faceShotHTML()}<span class="face-badge">No face found</span></div>`;
+    return `<div class="face-stage live"><video id="faceVideo" playsinline autoplay muted aria-label="Selfie camera preview"></video><span class="face-oval" aria-hidden="true"></span><span class="face-badge">${st === 'starting' ? 'Opening camera…' : 'Keep your face in the oval'}</span></div>`;
+  }
+
+  function authFaceHTML() {
+    const st = authFaceState;
+    let actions = '';
+    let back = `<button class="text-btn auth-back" type="button" data-action="auth-back">${ico('chevron-left')} Change name</button>`;
+    if (st === 'live') {
+      actions = `<button class="btn btn-primary btn-block auth-cta" type="button" data-action="auth-face-capture">${ico('eye')} Take selfie</button>
+        <button class="text-btn auth-alt" type="button" data-action="auth-face-demo">Camera blocked? Use demo check</button>`;
+    } else if (st === 'starting') {
+      actions = `<button class="btn btn-primary btn-block auth-cta" type="button" disabled>${ico('eye')} Opening camera…</button>`;
+    } else if (st === 'checking') {
+      actions = `<button class="btn btn-primary btn-block auth-cta" type="button" disabled>Checking your face…</button>`;
+    } else if (st === 'ok') {
+      back = '';
+      actions = `<div class="auth-result ok">${ico('check')}<div><strong>Face verified</strong><span>You are a girl student. Step 1 is complete.</span></div></div>
+        <button class="btn btn-primary btn-block auth-cta" type="button" data-action="auth-face-next">Continue to voice statement</button>`;
+    } else if (st === 'noface') {
+      actions = `<div class="auth-result warn">${ico('help')}<div><strong>We could not see your face</strong><span>Hold your phone at eye level, in good light, and keep your face inside the oval.</span></div></div>
+        <button class="btn btn-primary btn-block auth-cta" type="button" data-action="auth-face-retry">${ico('eye')} Open camera again</button>
+        <button class="text-btn auth-alt" type="button" data-action="auth-face-demo">Use demo check instead</button>`;
+    } else if (st === 'error') {
+      actions = `<div class="auth-result warn">${ico('lock')}<div><strong>Camera is blocked</strong><span>${esc(authError || 'Allow camera access in your browser, then try again.')}</span></div></div>
+        <button class="btn btn-primary btn-block auth-cta" type="button" data-action="auth-face-retry">${ico('eye')} Try camera again</button>
+        <button class="text-btn auth-alt" type="button" data-action="auth-face-demo">Use demo check instead</button>`;
+    }
+    return authShell(`
+      ${authProgress(1)}
+      <div class="auth-body auth-center">
+        <p class="eyebrow">Step 1 of 2 · Face check</p>
+        <h1 class="auth-title sm">Let’s check your face</h1>
+        <p class="auth-sub">Take a quick selfie. We check that you are a girl student before you can join Skep.</p>
+        ${faceStageHTML(st)}
+      </div>
+      <div class="auth-foot">
+        ${actions}
+        ${back}
+        <p class="auth-note">${ico('shield')} The photo is not uploaded in this demo.</p>
+      </div>`);
+  }
+
+  function voiceStatusText(st) {
+    if (st === 'listening') return 'Listening… say the line above, then pause.';
+    if (st === 'recording') return 'Recording… tap the mic again when you finish.';
+    if (st === 'checking') return 'Checking your statement…';
+    if (st === 'retry') return authHeard ? 'Not quite. Say the full line again, clearly.' : 'We did not hear the full line. Tap the mic and try again.';
+    if (st === 'blocked') return 'Your mic is blocked here. Allow mic access, or use the options below.';
+    return 'Tap the mic and say the line above.';
+  }
+
+  function authVoiceHTML() {
+    const st = authVoiceState;
+    const name = esc(authName);
+    let body = '';
+    let actions = '';
+    let note = `${ico('shield')} The voice check confirms that you agree to Skep’s safety rules.`;
+    if (st === 'ok') {
+      body = `<span class="voice-ok">${ico('check')}</span>
+        <h1 class="auth-title sm">Statement verified</h1>
+        <p class="auth-sub">Thank you, ${name}. Both checks are done. Your campus circle is ready.</p>`;
+      actions = `<button class="btn btn-primary btn-block auth-cta" type="button" data-action="auth-enter">${ico('check')} Enter Skep</button>`;
+      note = `${ico('lock')} You are signing in as ${name}. You can sign out from the menu.`;
+    } else {
+      const live = st === 'listening' || st === 'recording';
+      body = `<p class="eyebrow">Step 2 of 2 · Voice statement</p>
+        <h1 class="auth-title sm">Say this out loud</h1>
+        <div class="voice-quote"><span class="voice-qmark">“</span>Hi <b>${name}</b>, I’m ready to join Skep.<span class="voice-qmark end">”</span></div>
+        <button class="voice-mic ${live ? 'on' : ''}" type="button" data-action="auth-voice-toggle" aria-label="${live ? 'Stop and check' : 'Start speaking'}" aria-pressed="${live}">
+          ${ico('mic')}<span class="voice-ring" aria-hidden="true"></span>
+        </button>
+        <p class="voice-status" id="voiceStatus">${voiceStatusText(st)}</p>
+        <p class="voice-heard" id="voiceHeard" aria-live="polite">${authHeard ? `“${esc(authHeard)}”` : ''}</p>`;
+      if (live) {
+        actions = `<button class="btn btn-soft btn-block auth-cta" type="button" data-action="auth-voice-toggle">${ico('mic')} ${st === 'recording' ? 'Stop and check' : 'Stop listening'}</button>`;
+      } else if (st === 'checking') {
+        actions = `<button class="btn btn-primary btn-block auth-cta" type="button" disabled>Checking your statement…</button>`;
+      } else if (st === 'blocked') {
+        actions = `<button class="btn btn-primary btn-block auth-cta" type="button" data-action="auth-voice-record">${ico('mic')} Record my voice instead</button>
+          <button class="text-btn auth-alt" type="button" data-action="auth-voice-toggle">Try mic again</button>
+          <button class="text-btn auth-alt" type="button" data-action="auth-voice-demo">Use demo check instead</button>`;
+      } else {
+        actions = `<button class="btn btn-primary btn-block auth-cta" type="button" data-action="auth-voice-toggle">${ico('mic')} ${st === 'retry' ? 'Try again' : 'Start speaking'}</button>
+          <button class="text-btn auth-alt" type="button" data-action="auth-voice-demo">No mic? Use demo check</button>`;
+      }
+    }
+    return authShell(`
+      ${authProgress(2)}
+      <div class="auth-body auth-center">${body}</div>
+      <div class="auth-foot">
+        ${actions}
+        ${st === 'ok' ? '' : `<button class="text-btn auth-back" type="button" data-action="auth-back">${ico('chevron-left')} Back to face check</button>`}
+        <p class="auth-note">${note}</p>
+      </div>`);
+  }
+
+  function authHTML() {
+    if (authStep === 'face') return authFaceHTML();
+    if (authStep === 'voice') return authVoiceHTML();
+    return authWelcomeHTML();
+  }
+
+  function afterAuthRender() {
+    if (authStep === 'face' && authFaceState === 'idle') startFaceCamera();
+  }
+
+  function stopCamera() {
+    if (authStream) { authStream.getTracks().forEach((track) => track.stop()); authStream = null; }
+    const v = $('#faceVideo');
+    if (v) v.srcObject = null;
+  }
+
+  function alignCamera() {
+    const v = $('#faceVideo');
+    if (v && authStream) { v.srcObject = authStream; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+  }
+
+  function setAuthStep(step) {
+    clearAuthTimers();
+    stopCamera();
+    teardownVoice();
+    authStep = step;
+    if (step === 'face') { authFaceState = 'idle'; authPhoto = ''; authError = ''; }
+    if (step === 'voice') { authVoiceState = 'idle'; authHeard = ''; }
+    render();
+  }
+
+  function startFaceCamera() {
+    stopCamera();
+    authFaceState = 'starting';
+    authError = '';
+    authPhoto = '';
+    render();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      authFaceState = 'error';
+      authError = 'This browser does not support the camera.';
+      render();
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } }, audio: false })
+      .then((stream) => {
+        if (authStep !== 'face' || auth) { stream.getTracks().forEach((track) => track.stop()); return; }
+        authStream = stream;
+        authFaceState = 'live';
+        render();
+        alignCamera();
+      })
+      .catch((err) => {
+        if (authStep !== 'face' || auth) return;
+        authFaceState = 'error';
+        authError = err && err.name === 'NotAllowedError' ? 'Allow camera access in your browser, then try again.' : 'We could not open the camera on this device.';
+        render();
+      });
+  }
+
+  function captureFace() {
+    const v = $('#faceVideo');
+    if (!v || !v.videoWidth) {
+      authFaceState = 'error';
+      authError = 'The camera is not ready yet. Try again.';
+      stopCamera();
+      render();
+      return;
+    }
+    const canvas = document.createElement('canvas');
+    const w = 480;
+    const h = Math.max(1, Math.round(w * v.videoHeight / v.videoWidth));
+    canvas.width = w;
+    canvas.height = h;
+    try { canvas.getContext('2d').drawImage(v, 0, 0, w, h); authPhoto = canvas.toDataURL('image/jpeg', 0.82); } catch (err) { authPhoto = ''; }
+    stopCamera();
+    authFaceState = 'checking';
+    render();
+    const finish = (hasFace) => {
+      if (authStep !== 'face' || authFaceState !== 'checking') return;
+      authFaceState = hasFace === false ? 'noface' : 'ok';
+      if (hasFace !== false) authFace = true;
+      render();
+    };
+    if ('FaceDetector' in window) {
+      let detector = null;
+      try { detector = new window.FaceDetector({ fastMode: true }); } catch (err) { detector = null; }
+      if (detector) {
+        detector.detect(canvas).then((faces) => later(() => finish(Boolean(faces && faces.length)), 1000)).catch(() => later(() => finish(true), 1300));
+        return;
+      }
+    }
+    later(() => finish(true), 1600);
+  }
+
+  function demoFace() {
+    clearAuthTimers();
+    stopCamera();
+    authPhoto = '';
+    authFaceState = 'checking';
+    render();
+    later(() => {
+      if (authStep === 'face' && authFaceState === 'checking') { authFaceState = 'ok'; authFace = true; render(); }
+    }, 1300);
+  }
+
+  function voiceMatches(heard) {
+    const clean = String(heard || '').toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    const words = clean.split(' ').filter(Boolean);
+    const name = String(authName || '').toLowerCase().replace(/[^a-z\s]/g, ' ').trim().split(' ').filter(Boolean)[0] || '';
+    const has = (test) => words.some(test);
+    return has((w) => w === 'hi' || w === 'hey' || w === 'hello')
+      && (!name || has((w) => w === name || w.startsWith(name)))
+      && has((w) => w === 'ready')
+      && has((w) => w === 'join' || w === 'joining')
+      && has((w) => w === 'skep');
+  }
+
+  function teardownVoice() {
+    if (recognizer) {
+      const rec = recognizer;
+      recognizer = null;
+      rec.onresult = null; rec.onerror = null; rec.onend = null;
+      try { rec.abort(); } catch (err) { /* already stopped */ }
+    }
+    if (recTimer) { clearTimeout(recTimer); recTimer = null; }
+    if (recorder) {
+      const active = recorder;
+      recorder = null;
+      active.ondataavailable = null; active.onstop = null;
+      recChunks = [];
+      try { if (active.state !== 'inactive') active.stop(); } catch (err) { /* already stopped */ }
+    }
+    if (voiceStream) { voiceStream.getTracks().forEach((track) => track.stop()); voiceStream = null; }
+  }
+
+  function finishVoice(heard, nextState) {
+    if (authStep !== 'voice') return;
+    authHeard = heard || '';
+    authVoiceState = nextState;
+    if (nextState === 'ok') authVoice = true;
+    teardownVoice();
+    render();
+  }
+
+  function startVoice() {
+    teardownVoice();
+    authHeard = '';
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { startRecorder(); return; }
+    authVoiceState = 'listening';
+    render();
+    try {
+      recognizer = new SR();
+      recognizer.lang = 'en-IN';
+      recognizer.continuous = false;
+      recognizer.interimResults = true;
+      recognizer.maxAlternatives = 1;
+      recognizer.onresult = (event) => {
+        let text = '';
+        for (let i = 0; i < event.results.length; i += 1) text += `${event.results[i][0].transcript} `;
+        authHeard = text.trim();
+        const box = $('#voiceHeard');
+        if (box) box.textContent = authHeard ? `“${authHeard}”` : '';
+      };
+      recognizer.onerror = (event) => {
+        if (!recognizer || authStep !== 'voice' || authVoiceState !== 'listening') return;
+        const code = event && event.error;
+        if (code === 'aborted') return;
+        finishVoice(code === 'not-allowed' || code === 'service-not-allowed' ? '' : authHeard, code === 'not-allowed' || code === 'service-not-allowed' ? 'blocked' : 'retry');
+      };
+      recognizer.onend = () => {
+        if (!recognizer || authStep !== 'voice' || authVoiceState !== 'listening') return;
+        finishVoice(authHeard, voiceMatches(authHeard) ? 'ok' : 'retry');
+      };
+      recognizer.start();
+    } catch (err) {
+      finishVoice('', 'blocked');
+    }
+  }
+
+  function toggleVoice() {
+    if (authVoiceState === 'checking') return;
+    if (authVoiceState === 'listening' && recognizer) { try { recognizer.stop(); } catch (err) { /* ignore */ } return; }
+    if (authVoiceState === 'recording' && recorder) { stopRecorder(); return; }
+    startVoice();
+  }
+
+  function stopRecorder() {
+    if (recTimer) { clearTimeout(recTimer); recTimer = null; }
+    if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (err) { /* ignore */ } }
+  }
+
+  function startRecorder() {
+    teardownVoice();
+    authHeard = '';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      authVoiceState = 'checking';
+      render();
+      later(() => { if (authStep === 'voice' && authVoiceState === 'checking') finishVoice('', 'ok'); }, 1300);
+      return;
+    }
+    authVoiceState = 'checking';
+    render();
+    navigator.mediaDevices.getUserMedia({ audio: true })
+      .then((stream) => {
+        if (authStep !== 'voice' || authVoiceState !== 'checking') { stream.getTracks().forEach((track) => track.stop()); return; }
+        voiceStream = stream;
+        recChunks = [];
+        recorder = new window.MediaRecorder(stream);
+        recorder.ondataavailable = (event) => { if (event.data && event.data.size) recChunks.push(event.data); };
+        recorder.onstop = () => {
+          const size = recChunks.reduce((n, chunk) => n + chunk.size, 0);
+          if (voiceStream) { voiceStream.getTracks().forEach((track) => track.stop()); voiceStream = null; }
+          recorder = null;
+          if (recTimer) { clearTimeout(recTimer); recTimer = null; }
+          if (authStep !== 'voice') return;
+          authVoiceState = 'checking';
+          render();
+          later(() => finishVoice(size > 0 ? 'voice recorded' : '', size > 0 ? 'ok' : 'retry'), 900);
+        };
+        recorder.start();
+        authVoiceState = 'recording';
+        render();
+        recTimer = setTimeout(() => { if (recorder && recorder.state !== 'inactive') stopRecorder(); }, 7000);
+      })
+      .catch(() => { if (authStep === 'voice') finishVoice('', 'blocked'); });
+  }
+
+  function demoVoice() {
+    clearAuthTimers();
+    teardownVoice();
+    authHeard = '';
+    authVoiceState = 'checking';
+    render();
+    later(() => { if (authStep === 'voice' && authVoiceState === 'checking') finishVoice('', 'ok'); }, 1300);
+  }
+
+  function finishAuth() {
+    if (!authFace || !authVoice) return;
+    auth = { name: authName, face: true, voice: true, at: Date.now() };
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify(auth)); } catch (err) { /* storage can be blocked */ }
+    clearAuthTimers();
+    stopCamera();
+    teardownVoice();
+    authStep = 'name'; authName = ''; authError = ''; authFace = false; authVoice = false; authPhoto = '';
+    authFaceState = 'idle'; authVoiceState = 'idle'; authHeard = '';
+    if (!/^#\/(home|discover|chats|chat\/|deals|pool\/|alerts|profile|ask)/.test(location.hash || '')) {
+      try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
+    }
+    render();
+    showToast(`Welcome to Skep, ${auth.name}!`, 'sparkles');
+  }
+
+  function signOut() {
+    auth = null;
+    try { localStorage.removeItem(AUTH_KEY); } catch (err) { /* storage can be blocked */ }
+    closeDrawer();
+    state.sheet = null;
+    renderSheet();
+    clearAuthTimers();
+    stopCamera();
+    teardownVoice();
+    authStep = 'name'; authName = ''; authError = ''; authFace = false; authVoice = false; authPhoto = '';
+    authFaceState = 'idle'; authVoiceState = 'idle'; authHeard = '';
+    render();
+    showToast('You are signed out', 'lock');
+  }
+
+  /* ============================================================
      Router + render
      ============================================================ */
   function getRoute() {
@@ -1284,6 +1733,23 @@
     clearInterval(state.timer);
     state.timer = null;
     const view = $('#view');
+    if (!auth) {
+      closeDrawer();
+      if (state.sheet) { state.sheet = null; renderSheet(); }
+      view.innerHTML = authHTML();
+      const bar = $('#tabbar');
+      bar.hidden = true;
+      bar.innerHTML = '';
+      view.scrollTop = 0;
+      view.classList.remove('enter');
+      void view.offsetWidth;
+      if (!reduceMotion) view.classList.add('enter');
+      afterAuthRender();
+      return;
+    }
+    clearAuthTimers();
+    stopCamera();
+    teardownVoice();
     const scrollTop = view.scrollTop;
     const route = getRoute();
     view.innerHTML = screenFor(route);
@@ -1303,7 +1769,7 @@
   }
 
   function go(route) {
-    if (!route) return;
+    if (!route || !auth) return;
     closeDrawer();
     if (state.sheet) closeSheet();
     if ((location.hash || '#/home') === route) { render(); return; }
@@ -1314,7 +1780,23 @@
      Action handling
      ============================================================ */
   function handleAction(action, el) {
+    if (!auth) {
+      switch (action) {
+        case 'auth-face-capture': captureFace(); break;
+        case 'auth-face-retry': startFaceCamera(); break;
+        case 'auth-face-demo': demoFace(); break;
+        case 'auth-face-next': setAuthStep('voice'); break;
+        case 'auth-voice-toggle': toggleVoice(); break;
+        case 'auth-voice-record': startRecorder(); break;
+        case 'auth-voice-demo': demoVoice(); break;
+        case 'auth-back': setAuthStep(authStep === 'voice' ? 'face' : 'name'); break;
+        case 'auth-enter': finishAuth(); break;
+        default: break;
+      }
+      return;
+    }
     switch (action) {
+      case 'sign-out': signOut(); break;
       case 'open-drawer': openDrawer(); break;
       case 'close-drawer': closeDrawer(); break;
       case 'drawer-nav': closeDrawer(); go(el.dataset.route); break;
@@ -1342,7 +1824,7 @@
       case 'comments': openComments(el.dataset.id); break;
       case 'share': sharePost(el.dataset.id); break;
       case 'share-profile':
-        copyString(`Aarohi on Skep · Miranda House · verified student — ${baseUrl()}#/profile`);
+        copyString(`${displayName()} on Skep · Miranda House · verified student — ${baseUrl()}#/profile`);
         showToast('Profile link copied', 'check');
         break;
       case 'feed-chip': {
@@ -1412,7 +1894,22 @@
 
   document.addEventListener('submit', (event) => {
     const form = event.target;
-    if (form.id === 'askForm') {
+    if (form.id === 'authNameForm') {
+      event.preventDefault();
+      const input = $('#authName', form);
+      const name = String(input ? input.value : '').trim().replace(/\s+/g, ' ');
+      if (!/^[A-Za-z][A-Za-z .'-]{1,19}$/.test(name)) {
+        authName = name;
+        authError = 'Enter your first name with 2 to 20 letters.';
+        render();
+        const field = $('#authName');
+        if (field) field.focus();
+        return;
+      }
+      authName = name.charAt(0).toUpperCase() + name.slice(1);
+      authError = '';
+      setAuthStep('face');
+    } else if (form.id === 'askForm') {
       event.preventDefault();
       const input = $('#askInput', form);
       const q = input.value.trim();

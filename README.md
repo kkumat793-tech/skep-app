@@ -15,6 +15,7 @@ Then open `http://localhost:3000`.
 
 ## Screens
 
+- **Sign-in check** — shown before the app. Enter your first name, pass step 1 (face check: is she a girl student) and step 2 (say “Hi <name>, I’m ready to join Skep”). Then the app opens. Sign out from the menu.
 - **Ask** — AI helper home with suggestion chips and answers.
 - **Discover** — feed with category chips, search, likes, comments and save-to-wishlist.
 - **Chats** — chat list with filters, search and message threads.
@@ -30,11 +31,11 @@ Then open `http://localhost:3000`.
 - `app.js` — data, routing and all interactions.
 - `manifest.webmanifest` — install details (name, icons, standalone display).
 - `sw.js` — service worker for offline use.
-- `assets/` — app icons and photos.
+- `assets/` — app icons, the exact SKEP logo (`skep-logo.png`) and photos.
 - `store-listing.md` — Play Store and App Store listing text, plus a pre-publish checklist.
 
 ## Notes before a store release
 
 - Demo data and stock photos are samples. Replace them with real content.
-- Add a real sign-in and backend.
+- The sign-in checks run on the device in demo mode: the camera takes a selfie and the app checks for a face, and the voice step matches your spoken words. The “girl student” result and the voice pass are not a real identity check. A real release needs a face and liveness service, a gender check you are allowed to use by law, and a server that stores the result. Add that with the backend.
 - The store apps need native builds, a privacy policy page and developer accounts.
