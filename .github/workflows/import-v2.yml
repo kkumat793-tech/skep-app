@@ -1,0 +1,27 @@
+name: Import app update
+on:
+  push:
+    paths:
+      - '.github/workflows/import-v2.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack
+        run: |
+          set -euo pipefail
+          curl -sS -c /tmp/jar https://filebin.net/mtz5lo566080gasv -o /dev/null
+          curl -sSL -b /tmp/jar -c /tmp/jar https://filebin.net/mtz5lo566080gasv/skep-app-v2.tar.gz -o /tmp/app.tgz
+          echo "44bdbe789708c7702bd6216348d68052  /tmp/app.tgz" | md5sum -c -
+          tar -xzf /tmp/app.tgz -C .
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "kkumat793-tech"
+          git config user.email "kkumat793@gmail.com"
+          git add -A
+          git commit -m "Update app: exact Skep logo, sign-in checks, motion tokens"
+          git push
