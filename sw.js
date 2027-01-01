@@ -1,5 +1,5 @@
 /* Skep app shell — small offline cache for installable app use. */
-const CACHE = 'skep-shell-v4';
+const CACHE = 'skep-shell-v5';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './assets/watch.jpg', './assets/dorm.jpg', './assets/glow.svg', './assets/notes.jpg',

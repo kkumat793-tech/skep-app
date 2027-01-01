@@ -16,12 +16,10 @@ Then open `http://localhost:3000`.
 ## Screens
 
 - **Sign-in check** — shown before the app. Enter your first name, pass step 1 (face check: is she a girl student) and step 2 (say “Hi <name>, I’m ready to join Skep”). Then the app opens. Sign out from the menu.
-- **Ask** — AI helper home with suggestion chips and answers.
-- **Discover** — feed with category chips, search, likes, comments and save-to-wishlist.
+- **Ask** — helper that answers campus questions.
 - **Chats** — chat list with filters, search and message threads.
-- **Group buys** — open pools, pool detail, join and invite, "Just missed" section.
 - **Alerts** — grouped notifications, mark all as read.
-- **Profile** — stats and tabs for posts, asks and saved items.
+- **Profile** — stats and tabs for your asks, rooms and other posts.
 - **Menu** — night mode, Safety & privacy sheet.
 
 ## Files

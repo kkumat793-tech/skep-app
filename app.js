@@ -7,11 +7,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const esc = (value = '') => String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const pad2 = (n) => String(n).padStart(2, '0');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NOW = Date.now();
-  const MIN = 60000;
-  const HOUR = 60 * MIN;
   const INK_FORMAT = new Intl.NumberFormat('en-IN');
 
   const ICONS = {
@@ -66,17 +62,6 @@
   const brandLockup = () => `<a class="brand-center" href="#/home" data-route="#/home" aria-label="Skep home">${mark(25)}<span class="wordmark sm">Skep</span></a>`;
 
   const baseUrl = () => location.href.split('#')[0];
-  const fmtShort = (ms) => {
-    if (ms <= 0) return 'Closed';
-    const h = Math.floor(ms / HOUR);
-    const m = Math.floor((ms % HOUR) / MIN);
-    return h > 0 ? `${h}h ${m}m` : `${Math.max(1, m)}m`;
-  };
-  const fmtClock = (ms) => {
-    if (ms <= 0) return 'Closed just now';
-    const total = Math.floor(ms / 1000);
-    return `${pad2(Math.floor(total / 3600))}:${pad2(Math.floor((total % 3600) / 60))}:${pad2(total % 60)}`;
-  };
   const nowTime = () => new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
 
   /* ============================================================
@@ -84,7 +69,6 @@
      ============================================================ */
   const SUGGESTIONS = [
     { icon: 'users', text: 'Find classmates with similar interests.', prompt: 'Find classmates with similar interests' },
-    { icon: 'calendar', text: 'Explore campus events & group plans.', prompt: 'What is happening on campus this week?' },
     { icon: 'help', text: 'Get help from people at your college.', prompt: 'I need help with my ECON notes' }
   ];
 
@@ -92,24 +76,21 @@
     { key: 'all', label: 'All' },
     { key: 'ask', label: 'Asks' },
     { key: 'ride', label: 'Rides' },
-    { key: 'group', label: 'Group buys' },
     { key: 'sale', label: 'For sale' },
     { key: 'event', label: 'Events' },
     { key: 'room', label: 'Rooms' }
   ];
-  const CAT_LABEL = { ask: 'Asks', ride: 'Rides', group: 'Group buys', sale: 'For sale', event: 'Events', room: 'Rooms' };
-  const CAT_TAG = { ask: 'Ask', ride: 'Ride', group: 'Group buy', sale: 'For sale', event: 'Event', room: 'Room' };
+  const CAT_LABEL = { ask: 'Asks', ride: 'Rides', sale: 'For sale', event: 'Events', room: 'Rooms' };
+  const CAT_TAG = { ask: 'Ask', ride: 'Ride', sale: 'For sale', event: 'Event', room: 'Room' };
 
   const POSTS = [
     { id: 'p1', author: 'Ananya', initials: 'AN', grad: 'rose', college: 'Miranda House', cat: 'sale', time: '2h', dist: '0.4 km away', text: 'Selling my silver mesh watch — wore it twice and kept it back in the box. Pickup from Miranda House gate.', price: 1199, img: 'assets/watch.jpg', alt: 'Silver watch with a pale strap', likes: 24, views: 105 },
     { id: 'p2', author: 'Riya', initials: 'RI', grad: 'wine', college: 'Daulat Ram College', cat: 'ask', time: '3h', dist: '1.1 km away', text: 'Best place to print last-minute notes near North Campus? Need it before tomorrow’s test.', likes: 12, views: 86 },
-    { id: 'p3', author: 'Ishita', initials: 'IS', grad: 'val', college: 'LSR', cat: 'group', time: '4h', dist: '2.1 km away', text: 'Hostel room refresh pool is open! Fairy lights, a mirror and cute organisers for under ₹450 if 10 of us join.', price: 449, img: 'assets/dorm.jpg', alt: 'A calm, bright room corner with plants and a table', likes: 41, views: 133 },
     { id: 'p4', author: 'Sanya', initials: 'SA', grad: 'plum', college: 'Gargi College', cat: 'ride', time: '5h', dist: '2.6 km away', text: 'Sharing an auto to Kamla Nagar around 6 pm. Two seats free — split the fare?', likes: 9, views: 54 },
     { id: 'p5', author: 'Meher', initials: 'ME', grad: 'sand', college: 'Jesus & Mary College', cat: 'event', time: '6h', dist: '3.4 km away', text: 'Mirage ’26 is this weekend at Gargi! Coming with me? The food stalls are supposed to be so good.', img: 'assets/fest.jpg', alt: 'Festival lights and confetti over a crowd', likes: 58, views: 241 },
     { id: 'p6', author: 'Tara', initials: 'TA', grad: 'rose', college: 'IP College', cat: 'room', time: '8h', dist: '4.2 km away', text: 'Looking for a roommate for a girls-only PG near North Campus. DM if you’re also looking for a calm, tidy space.', likes: 19, views: 122 },
     { id: 'p7', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', cat: 'ask', time: '1d', dist: '', text: 'Does anyone have the ECON 105 reading list? I’ll trade my macro notes for it.', likes: 15, views: 98, mine: true },
     { id: 'p8', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', cat: 'room', time: '2d', dist: '', text: 'Looking for one more girl to share a PG in Vijay Nagar. Quiet building, metro is a 5-minute walk.', likes: 11, views: 87, mine: true },
-    { id: 'p9', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', cat: 'group', time: '2d', dist: '', text: 'Pooling for a stationery bundle before end-sems — 3 spots left. Print credits, highlighters and sticky notes included.', price: 249, img: 'assets/notes.jpg', alt: 'Notes and stationery on a study desk', likes: 22, views: 118, mine: true }
   ];
 
   const COMMENT_SEED = {
@@ -120,10 +101,6 @@
     p2: [
       { name: 'Ishita', initials: 'IS', grad: 'val', text: 'Pradeep Photostat opposite Daulat Ram — open till 9 pm.', time: '2h' },
       { name: 'Tara', initials: 'TA', grad: 'rose', text: 'Campus Print Hub on Patel Chest Road is quick too.', time: '1h' }
-    ],
-    p3: [
-      { name: 'Ananya', initials: 'AN', grad: 'rose', text: 'Just joined! Need fairy lights so badly.', time: '2h' },
-      { name: 'Meher', initials: 'ME', grad: 'sand', text: 'Adding my mirror to the list if that helps?', time: '1h' }
     ],
     p4: [
       { name: 'Riya', initials: 'RI', grad: 'wine', text: 'Is one seat still free?', time: '3h' },
@@ -139,37 +116,8 @@
       { name: 'Ishita', initials: 'IS', grad: 'val', text: 'Following — need it too.', time: '18h' }
     ],
     p8: [],
-    p9: [{ name: 'Meher', initials: 'ME', grad: 'sand', text: 'Count me in for one spot!', time: '1d' }]
   };
 
-  const POOLS = [
-    {
-      id: 'pool1', title: 'Hostel Room Refresh Kit', kicker: 'Campus essentials', sub: 'Fairy lights, a mirror and two cute organisers.',
-      was: 599, price: 449, best: 349, mid: 4, target: 10, joined: 7, watching: 133,
-      img: 'assets/dorm.jpg', alt: 'A calm room corner with a table, plants and a mirror',
-      closesAt: NOW + 2 * HOUR + 14 * MIN + 8 * 1000,
-      pickup: 'Miranda House main gate · tomorrow, 5–7 pm', closesNote: 'Price drops as more girls join',
-      about: 'A small-batch kit put together with a Delhi supplier: warm fairy lights, a round table mirror and two stackable organisers that fit hostel shelves. Pickup is from the main gate. If the pool reaches 10 girls, everyone pays ₹349.',
-      members: [{ i: 'IS', g: 'val' }, { i: 'AN', g: 'rose' }, { i: 'ME', g: 'sand' }, { i: 'TA', g: 'plum' }]
-    },
-    {
-      id: 'pool2', title: 'Glow Week Skincare Minis', kicker: 'Self-care week', sub: 'Sunscreen, a hydrating serum and a lip balm.',
-      was: 799, price: 499, best: 399, mid: 4, target: 8, joined: 5, watching: 86,
-      img: 'assets/glow.svg', alt: 'Illustration of a serum bottle, a face wash tube and a cream jar in rose tones',
-      closesAt: NOW + 5 * HOUR + 40 * MIN + 25 * 1000,
-      pickup: 'LSR back gate · Friday, 12–3 pm', closesNote: 'Best price unlocks at 8 joined',
-      about: 'Travel-size picks for a full week of self-care: SPF 50 sunscreen, a hydrating serum and a tinted lip balm. Perfect to split with your roommates or try before buying the full size. The pool closes on Friday afternoon.',
-      members: [{ i: 'RI', g: 'wine' }, { i: 'SA', g: 'plum' }, { i: 'AN', g: 'rose' }, { i: 'TA', g: 'rose' }]
-    },
-    {
-      id: 'pool3', title: 'Silver Mesh Watch', kicker: 'Just missed', sub: 'Sold out in 38 minutes.', was: 1799, price: 1199, best: 1199, mid: 4, target: 6, joined: 6, watching: 0,
-      img: 'assets/watch.jpg', alt: 'Silver watch with a pale strap', missed: true, about: ''
-    },
-    {
-      id: 'pool4', title: 'Cozy Winter Hamper', kicker: 'Just missed', sub: 'A scarf, mittens and hot chocolate.', was: 1099, price: 699, best: 699, mid: 4, target: 6, joined: 6, watching: 0,
-      img: 'assets/hamper.jpg', alt: 'A wrapped gift box with a red ribbon', missed: true, about: ''
-    }
-  ];
 
   const CHAT_FILTERS = [
     { key: 'all', label: 'All' },
@@ -196,16 +144,6 @@
         { me: false, sender: 'Tara', initials: 'TA', grad: 'rose', text: 'Anyone found a good PG in Vijay Nagar?', time: '09:40' },
         { me: false, sender: 'Riya', initials: 'RI', grad: 'wine', text: 'Yes! One room is left in our building.', time: '09:44' },
         { me: false, sender: 'Sanya', initials: 'SA', grad: 'plum', text: 'Can you send the rent details?', time: '09:50' }
-      ]
-    },
-    {
-      id: 'c3', name: 'Hostel Room Refresh', initials: 'HR', grad: 'val', kind: 'group', verified: false, online: false,
-      sub: 'Pool chat · 7 joined', time: '1h', unread: 0,
-      replyAs: { sender: 'Ishita', initials: 'IS', grad: 'val' },
-      messages: [
-        { me: false, sender: 'Ishita', initials: 'IS', grad: 'val', text: 'Just joined the pool! Two more girls and we unlock ₹349 🎉', time: '11:05' },
-        { me: true, text: 'Added the mirror to my saved list. It’s so cute!', time: '11:12' },
-        { me: false, sender: 'Meher', initials: 'ME', grad: 'sand', text: 'I can pick up from the main gate on my way back.', time: '11:20' }
       ]
     },
     {
@@ -239,7 +177,6 @@
   const REPLIES = {
     c1: ['Perfect! See you near the Miranda House gate at 6.', 'That works. I’ll send you the exact spot in a bit 💌'],
     c2: ['Count me in! What time are we meeting?', 'One of the PG girls has a spare mattress too — anyone need it?'],
-    c3: ['Just joined the pool! Two more girls and we unlock ₹349 🎉', 'I can pick up from the main gate on my way back.'],
     c4: ['Received! Sending the reading list now.', 'Let me know if any page is missing.'],
     c5: ['I saw a blue water bottle near the library steps today. Could be yours?', 'Dropping it at the notice desk by 4 pm.'],
     c6: ['Pradeep Photostat stays open till 9 pm — I got mine printed there.', 'Tell them Riya sent you, they print notes in 10 minutes.']
@@ -249,29 +186,20 @@
     {
       label: 'Today',
       items: [
-        { id: 'n1', icon: 'heart', tone: '', title: 'Ananya liked your ask', body: '“Does anyone have the ECON 105 reading list?”', time: '12m', route: '#/discover' },
-        { id: 'n2', icon: 'bag', tone: 'wine', title: 'Your pool needs 3 more girls', body: 'Hostel Room Refresh Kit is at ₹449. The best price of ₹349 unlocks at 10 joined.', time: '45m', route: '#/pool/pool1' },
+        { id: 'n1', icon: 'heart', tone: '', title: 'Ananya liked your ask', body: '“Does anyone have the ECON 105 reading list?”', time: '12m', route: '#/profile' },
         { id: 'n3', icon: 'chat', tone: '', title: 'Ishita sent you a message', body: '“I have the reading list — sending it now!”', time: '1h', route: '#/chat/c4' }
       ]
     },
     {
       label: 'Earlier',
       items: [
-        { id: 'n4', icon: 'help', tone: 'sand', title: 'Riya answered your question', body: '“Pradeep Photostat stays open till 9 pm.”', time: '2d', route: '#/discover' },
+        { id: 'n4', icon: 'help', tone: 'sand', title: 'Riya answered your question', body: '“Pradeep Photostat stays open till 9 pm.”', time: '2d', route: '#/profile' },
         { id: 'n5', icon: 'users', tone: 'green', title: '16 girls viewed your post', body: 'Your roommate hunt in Vijay Nagar is getting noticed.', time: '3d', route: '#/profile' },
         { id: 'n6', icon: 'shield', tone: 'green', title: 'Your college email is verified', body: 'Welcome to Skep. Your campus circle is ready.', time: '5d', route: '#/profile' }
       ]
     }
   ];
 
-  const QUICK_RESULTS = {
-    event: { kicker: 'EVENT · THIS WEEKEND', title: 'Mirage ’26 at Gargi', meta: 'Inter-college fest · 241 views', img: 'assets/fest.jpg', route: '#/discover' },
-    pool: { kicker: 'GROUP BUY · 3 SPOTS LEFT', title: 'Hostel Room Refresh Kit', meta: '₹449 now · best price ₹349', img: 'assets/dorm.jpg', route: '#/pool/pool1' },
-    notes: { kicker: 'ASK · 2 ANSWERS', title: 'Where to print notes near campus', meta: 'Riya: “Pradeep Photostat, open till 9 pm”', img: 'assets/notes.jpg', route: '#/discover' },
-    room: { kicker: 'ROOMMATE HUNT', title: 'Girls-only PG near Vijay Nagar', meta: 'Posted by Aarohi · 11 likes', img: 'assets/dorm.jpg', route: '#/profile' },
-    friends: { kicker: 'CAMPUS MATCH', title: '6 girls near you like what you like', meta: 'Books, café hops and budget finds', img: 'assets/cafe.jpg', route: '#/discover' },
-    watch: { kicker: 'FOR SALE · MIRANDA HOUSE', title: 'Silver mesh watch · ₹1,199', meta: 'Ananya · pickup near the college gate', img: 'assets/watch.jpg', route: '#/discover' }
-  };
 
   /* ============================================================
      State
@@ -280,21 +208,16 @@
   try { theme = localStorage.getItem('skep:theme') || 'light'; } catch (err) { /* storage can be blocked */ }
 
   const state = {
-    feedFilter: 'all',
-    feedQuery: '',
     profileTab: 'all',
     chatFilter: 'all',
     chatQuery: '',
     ideaIndex: 0,
     liked: new Set(),
-    saved: new Set(),
-    joined: new Set(),
     alertsRead: new Set(['n4', 'n5', 'n6']),
     comments: JSON.parse(JSON.stringify(COMMENT_SEED)),
     chats: JSON.parse(JSON.stringify(CHAT_SEED)),
     askMessages: [],
-    sheet: null,
-    timer: null
+    sheet: null
   };
 
   /* ============================================================
@@ -314,17 +237,6 @@
   const unreadAlerts = () => ALERT_GROUPS.reduce((n, group) => n + group.items.filter((a) => !state.alertsRead.has(a.id)).length, 0);
   const unreadChats = () => state.chats.reduce((n, chat) => n + (chat.unread || 0), 0);
   const commentCount = (id) => (state.comments[id] || []).length;
-  const currentPrice = (pool) => (pool.joined >= pool.target ? pool.best : pool.price);
-
-  function filteredPosts() {
-    const q = state.feedQuery.trim().toLowerCase();
-    return POSTS.filter((post) => {
-      if (state.feedFilter !== 'all' && post.cat !== state.feedFilter) return false;
-      if (!q) return true;
-      return [post.author, post.college, post.text, CAT_LABEL[post.cat] || ''].join(' ').toLowerCase().includes(q);
-    });
-  }
-
   function filteredChats() {
     const q = state.chatQuery.trim().toLowerCase();
     return state.chats.filter((chat) => {
@@ -355,9 +267,7 @@
     const bar = $('#tabbar');
     const tabs = [
       { key: 'home', route: '#/home', label: 'Ask', icon: 'sparkles' },
-      { key: 'discover', route: '#/discover', label: 'Discover', icon: 'compass' },
       { key: 'chats', route: '#/chats', label: 'Chats', icon: 'chat' },
-      { key: 'deals', route: '#/deals', label: 'Group buys', icon: 'bag' },
       { key: 'alerts', route: '#/alerts', label: 'Alerts', icon: 'bell' }
     ];
     if (!tabs.some((tab) => tab.key === route.name)) {
@@ -376,12 +286,6 @@
         <span class="tab-label">${tab.label}</span>
       </button>`;
     }).join('');
-  }
-
-  function avatarStack(pool, size = 'xs') {
-    const shown = pool.members.slice(0, 4);
-    const extra = Math.max(0, pool.joined - shown.length);
-    return `<span class="avatar-stack" data-pool-stack="${pool.id}" data-size="${size}">${shown.map((m) => avatar(m.i, m.g, size)).join('')}${extra ? `<span class="more">+${extra}</span>` : ''}</span>`;
   }
 
   /* ============================================================
@@ -418,7 +322,7 @@
   }
 
   /* ============================================================
-     Discover
+     Posts
      ============================================================ */
   function postHTML(post, i = 0) {
     const liked = state.liked.has(post.id);
@@ -427,8 +331,7 @@
     let media = '';
     if (post.img) {
       let badge = '';
-      if (post.cat === 'group' && post.price) badge = `<span class="media-tag">Group buy · ₹${INK_FORMAT.format(post.price)}</span>`;
-      else if (post.cat === 'sale' && post.price) badge = `<span class="media-tag">₹${INK_FORMAT.format(post.price)}</span>`;
+      if (post.cat === 'sale' && post.price) badge = `<span class="media-tag">₹${INK_FORMAT.format(post.price)}</span>`;
       media = `<div class="post-media"><img src="${post.img}" alt="${esc(post.alt || 'Post image')}">${badge}</div>`;
     }
     return `<article class="post-card" style="--i:${i}">
@@ -451,237 +354,6 @@
     </article>`;
   }
 
-  function feedHTML() {
-    const list = filteredPosts();
-    if (!list.length) {
-      return `<div class="empty">
-        <div class="empty-ico">${ico('search')}</div>
-        <h3>No posts found</h3>
-        <p>Try a different search or category. New posts from your campus show up here.</p>
-        <button class="btn btn-soft btn-sm" type="button" data-action="reset-feed">Clear filters</button>
-      </div>`;
-    }
-    return list.map((post, i) => postHTML(post, i)).join('');
-  }
-
-  function discoverHTML() {
-    return `<section class="screen">
-      ${mainTopbar()}
-      <div class="page-head">
-        <div><p class="eyebrow">Your campus, right now</p><h1 class="page-title">Discover</h1></div>
-        <span class="live-chip"><i></i>Live</span>
-      </div>
-      <div class="search-box">
-        ${ico('search')}
-        <input id="feedSearch" type="text" role="searchbox" placeholder="Search posts, girls, colleges" value="${esc(state.feedQuery)}" autocomplete="off" aria-label="Search posts">
-        ${state.feedQuery ? `<button class="search-clear" type="button" data-action="clear-feed" aria-label="Clear search">${ico('x')}</button>` : ''}
-      </div>
-      <div class="chips" id="feedChips">
-        ${CATS.map((c) => `<button class="chip ${state.feedFilter === c.key ? 'active' : ''}" type="button" data-action="feed-chip" data-cat="${c.key}">${c.label}</button>`).join('')}
-      </div>
-      <div class="feed" id="feedList">${feedHTML()}</div>
-    </section>`;
-  }
-
-  function refreshFeed() {
-    const list = $('#feedList');
-    if (!list) return;
-    list.innerHTML = feedHTML();
-    $$('#feedChips .chip').forEach((chip) => chip.classList.toggle('active', chip.dataset.cat === state.feedFilter));
-  }
-
-  /* ============================================================
-     Group buys
-     ============================================================ */
-  function poolCardHTML(pool, i) {
-    const price = currentPrice(pool);
-    const off = Math.max(1, Math.round((1 - price / pool.was) * 100));
-    const pct = Math.min(100, Math.round((pool.joined / pool.target) * 100));
-    const saved = state.saved.has(pool.id);
-    const joined = state.joined.has(pool.id);
-    return `<article class="pool-card" style="--i:${i}">
-      <div class="pool-media">
-        <img src="${pool.img}" alt="${esc(pool.alt || pool.title)}">
-        <span class="off-pill">${off}% off</span>
-        <button class="save-btn ${saved ? 'saved' : ''}" type="button" data-action="save" data-id="${pool.id}" aria-label="${saved ? 'Remove from saved' : 'Save pool'}" aria-pressed="${saved}">${ico('bookmark')}</button>
-      </div>
-      <div class="pool-body">
-        <p class="pool-kicker">${ico('clock')}<span data-pool-kicker="${pool.id}">Closes in ${fmtShort(pool.closesAt - Date.now())}</span></p>
-        <h3 class="pool-name">${esc(pool.title)}</h3>
-        <p class="pool-sub">${esc(pool.sub)}</p>
-        <div class="pool-price"><strong data-pool-price="${pool.id}">₹${price}</strong><s>₹${pool.was}</s><span class="best-pill">Best ₹${pool.best}</span></div>
-        <div class="pool-social">${avatarStack(pool, 'xs')}<span><b data-pool-joined="${pool.id}">${pool.joined}</b> of ${pool.target} joined</span></div>
-        <div class="progress"><i data-pool-bar="${pool.id}" style="width:${pct}%"></i></div>
-        <div class="pool-actions">
-          <button class="btn btn-soft btn-sm" type="button" data-route="#/pool/${pool.id}">View pool</button>
-          <button class="btn btn-primary btn-sm" type="button" data-action="join" data-id="${pool.id}" data-from="card" ${joined ? 'disabled' : ''}>${joined ? 'Joined ✓' : 'Join'}</button>
-        </div>
-      </div>
-    </article>`;
-  }
-
-  function missedCardHTML(pool, i) {
-    return `<article class="missed-card" style="--i:${i}">
-      <div class="missed-media"><img src="${pool.img}" alt="${esc(pool.alt || pool.title)}"><span class="sold-stamp">SOLD OUT</span></div>
-      <div class="missed-body">
-        <h3 class="missed-name">${esc(pool.title)}</h3>
-        <div class="missed-row"><strong>₹${pool.price}</strong><s>₹${pool.was}</s></div>
-        <button class="btn btn-soft btn-sm btn-block" type="button" data-action="missed" data-id="${pool.id}">View</button>
-      </div>
-    </article>`;
-  }
-
-  function dealsHTML() {
-    return `<section class="screen deals">
-      ${mainTopbar()}
-      <div class="page-head">
-        <div><p class="eyebrow">Better together</p><h1 class="page-title">Group buys</h1></div>
-        <div class="deals-head-right"><span class="saved-pill">${ico('bookmark')}<span id="savedCount">${state.saved.size} saved</span></span></div>
-      </div>
-      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:6px">Pool with campus girls. The more who join, the less everyone pays.</p>
-      <div class="section-head"><h2 class="section-title">Live pools</h2><span class="live-chip"><i></i>Open now</span></div>
-      <div class="pool-scroll">${POOLS.filter((p) => !p.missed).map((p, i) => poolCardHTML(p, i)).join('')}</div>
-      <div class="section-head"><div><h2 class="section-title">Just missed</h2><p class="section-sub">Don’t miss out on the next one!</p></div><span class="section-note">Sold out</span></div>
-      <div class="missed-grid">${POOLS.filter((p) => p.missed).map((p, i) => missedCardHTML(p, i)).join('')}</div>
-      <div class="trust-note">${ico('shield')}<div><strong>Pools you can trust</strong>Every pool starts with a verified student. Your payment is protected until the pool closes.</div></div>
-    </section>`;
-  }
-
-  function ladderHTML(pool) {
-    const steps = [
-      { label: `₹${pool.was}`, cap: 'Started', done: true },
-      { label: `₹${pool.price}`, cap: `${pool.mid} joined`, done: pool.joined >= pool.mid },
-      { label: `₹${pool.best}`, cap: `${pool.target} joined`, done: pool.joined >= pool.target }
-    ];
-    return steps.map((s) => `<div class="ladder-step ${s.done ? 'done' : ''}"><span class="ladder-dot">${ico('check')}</span><b>${s.label}</b><span>${s.cap}</span></div>`).join('');
-  }
-
-  function poolHTML(id) {
-    const pool = POOLS.find((p) => p.id === id);
-    if (!pool || pool.missed) {
-      return `<section class="screen">
-        <header class="topbar"><button class="icon-btn plain" type="button" data-action="back" data-fallback="#/deals" aria-label="Go back">${ico('chevron-left')}</button>${brandLockup()}<span></span></header>
-        <div class="empty"><div class="empty-ico">${ico('bag')}</div><h3>This pool has closed</h3><p>Look for a new pool in Group buys. New ones open every week.</p><button class="btn btn-primary btn-sm" type="button" data-route="#/deals">See live pools</button></div>
-      </section>`;
-    }
-    const price = currentPrice(pool);
-    const off = Math.max(1, Math.round((1 - price / pool.was) * 100));
-    const pct = Math.min(100, Math.round((pool.joined / pool.target) * 100));
-    const isJoined = state.joined.has(pool.id);
-    const saved = state.saved.has(pool.id);
-    return `<section class="screen pool-detail">
-      <div class="pool-hero">
-        <img src="${pool.img}" alt="${esc(pool.alt || pool.title)}">
-        <div class="hero-shade"></div>
-        <div class="hero-top">
-          <button class="icon-btn" type="button" data-action="back" data-fallback="#/deals" aria-label="Go back">${ico('chevron-left')}</button>
-          <div class="hero-actions">
-            <button class="icon-btn ${saved ? 'saved' : ''}" type="button" data-action="save" data-id="${pool.id}" aria-label="${saved ? 'Remove from saved' : 'Save pool'}" aria-pressed="${saved}">${ico('bookmark')}</button>
-            <button class="icon-btn" type="button" data-action="invite" data-id="${pool.id}" aria-label="Share pool">${ico('share')}</button>
-          </div>
-        </div>
-        <span class="hero-pill" data-hero-pill><i></i>${isJoined ? 'You’re in this pool' : 'Live pool'}</span>
-      </div>
-      <div class="detail-body">
-        <div class="detail-head">
-          <p class="eyebrow">${esc(pool.kicker)}</p>
-          <h1 class="detail-title">${esc(pool.title)}</h1>
-          <p class="detail-sub">${esc(pool.sub)}</p>
-          <div class="detail-price"><strong data-pool-price="${pool.id}">₹${price}</strong><s>₹${pool.was}</s><span class="off-tag">${off}% off</span></div>
-          <p class="price-caption">Best price so far · <b>₹${pool.best}</b> when ${pool.target} girls join</p>
-        </div>
-        <div class="social-row">${avatarStack(pool, 'sm')}<span><b data-pool-joined="${pool.id}">${pool.joined}</b> girls joined</span><span class="dot"></span><span>${pool.watching} viewing</span></div>
-        <div class="info-card" style="--i:1">
-          <div class="info-row">${ico('map-pin')}<div><strong>Campus pickup</strong><span>${esc(pool.pickup)}</span></div></div>
-          <div class="divider"></div>
-          <div class="info-row">${ico('clock')}<div><strong class="timer-num" data-pool-timer="${pool.id}">Closes in ${fmtClock(pool.closesAt - Date.now())}</strong><span>${esc(pool.closesNote)}</span></div></div>
-        </div>
-        <div class="ladder-card" style="--i:2">
-          <div class="row-between"><strong>Pool progress</strong><span><b data-pool-joined="${pool.id}">${pool.joined}</b> of ${pool.target} joined</span></div>
-          <div class="progress big"><i data-pool-bar="${pool.id}" style="width:${pct}%"></i></div>
-          <div class="ladder" data-ladder="${pool.id}">${ladderHTML(pool)}</div>
-        </div>
-        <div class="about-card" style="--i:3"><h3>About this pool</h3><p>${esc(pool.about)}</p></div>
-        <div class="safety-line">${ico('shield')}Verified students only · Every pool is checked by Skep</div>
-      </div>
-      <div class="sticky-cta">
-        ${isJoined
-          ? `<button class="btn btn-primary btn-block" type="button" data-action="invite" data-id="${pool.id}">${ico('send')} Invite a friend${pool.joined >= pool.target ? '' : ` to unlock ₹${pool.best}`}</button>`
-          : `<button class="btn btn-primary btn-block" type="button" data-action="join" data-id="${pool.id}" data-from="detail" data-join-cta="${pool.id}">${ico('bag')} Join pool · ₹${price}</button>`}
-      </div>
-    </section>`;
-  }
-
-  function syncPoolUI(pool) {
-    const joined = pool.joined;
-    const price = currentPrice(pool);
-    const pct = Math.min(100, Math.round((joined / pool.target) * 100));
-
-    $$(`[data-pool-joined="${pool.id}"]`).forEach((el) => { el.textContent = joined; });
-    $$(`[data-pool-bar="${pool.id}"]`).forEach((el) => { el.style.width = `${pct}%`; });
-    $$(`[data-pool-price="${pool.id}"]`).forEach((el) => { el.textContent = `₹${price}`; });
-    $$(`[data-pool-stack="${pool.id}"]`).forEach((el) => {
-      const size = el.dataset.size || 'xs';
-      el.outerHTML = avatarStack(pool, size);
-    });
-    $$(`[data-ladder="${pool.id}"] .ladder-step`).forEach((step, idx) => {
-      const done = [true, joined >= pool.mid, joined >= pool.target][idx];
-      step.classList.toggle('done', Boolean(done));
-    });
-    $$(`[data-action="join"][data-id="${pool.id}"][data-from="card"]`).forEach((btn) => {
-      btn.textContent = 'Joined ✓';
-      btn.disabled = true;
-    });
-    const cta = $(`[data-join-cta="${pool.id}"]`);
-    if (cta) {
-      cta.dataset.action = 'invite';
-      cta.removeAttribute('data-from');
-      cta.removeAttribute('data-join-cta');
-      cta.innerHTML = `${ico('send')} Invite a friend${joined >= pool.target ? '' : ` to unlock ₹${pool.best}`}`;
-    }
-    const heroPill = $('[data-hero-pill]');
-    if (heroPill) heroPill.innerHTML = '<i></i>You’re in this pool';
-  }
-
-  function joinPool(id, btn) {
-    const pool = POOLS.find((p) => p.id === id);
-    if (!pool) return;
-    if (state.joined.has(id)) { invitePool(id); return; }
-    state.joined.add(id);
-    if (pool.joined < pool.target) pool.joined += 1;
-    pool.members.unshift({ i: 'AA', g: 'wine' });
-    syncPoolUI(pool);
-    if (btn) {
-      btn.animate(
-        [{ transform: 'scale(1)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }],
-        { duration: 380, easing: 'cubic-bezier(.34,1.56,.64,1)' }
-      );
-    }
-    showToast(pool.joined >= pool.target ? 'Pool unlocked! You’re getting the best price.' : 'You’re in! Invite a friend to unlock the best price.', 'sparkles');
-  }
-
-  function invitePool(id) {
-    const pool = POOLS.find((p) => p.id === id);
-    if (!pool) return;
-    copyString(`Join my Skep pool for ${pool.title} — ₹${currentPrice(pool)} for ${pool.target} girls! ${baseUrl()}#/pool/${pool.id}`);
-    showToast('Invite link copied', 'send');
-  }
-
-  function toggleSave(id) {
-    const pool = POOLS.find((p) => p.id === id);
-    if (!pool) return;
-    let saved;
-    if (state.saved.has(id)) { state.saved.delete(id); saved = false; } else { state.saved.add(id); saved = true; }
-    $$(`[data-action="save"][data-id="${id}"]`).forEach((btn) => {
-      btn.classList.toggle('saved', saved);
-      btn.setAttribute('aria-pressed', String(saved));
-      btn.setAttribute('aria-label', saved ? 'Remove from saved' : 'Save pool');
-    });
-    const count = $('#savedCount');
-    if (count) count.textContent = `${state.saved.size} saved`;
-    showToast(saved ? 'Saved to your pools' : 'Removed from saved', 'bookmark');
-  }
-
   /* ============================================================
      Alerts
      ============================================================ */
@@ -693,7 +365,7 @@
         <div><p class="eyebrow">Never miss a thing</p><h1 class="page-title">Alerts</h1></div>
         <button class="text-btn" type="button" data-action="mark-all-read" ${unread ? '' : 'disabled'}>${unread ? 'Mark all read' : 'All caught up'}</button>
       </div>
-      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:13px">Likes, replies, pool updates and campus news.</p>
+      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:13px">Likes, replies and campus news.</p>
       <div class="alerts-wrap">
         ${ALERT_GROUPS.map((group) => `<div>
           <p class="group-label">${group.label}</p>
@@ -762,7 +434,7 @@
         <div><p class="eyebrow">Talk to your campus</p><h1 class="page-title">Chats</h1></div>
         <span class="live-chip">${unread ? `<i></i>${unread} unread` : `${ico('check')} All read`}</span>
       </div>
-      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:12px">Private chats, pool groups and campus rooms.</p>
+      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:12px">Private chats and campus rooms.</p>
       <div class="search-box">
         ${ico('search')}
         <input id="chatSearch" type="text" role="searchbox" placeholder="Search chats" value="${esc(state.chatQuery)}" autocomplete="off" aria-label="Search chats">
@@ -885,13 +557,13 @@
      Profile
      ============================================================ */
   function profileHTML() {
-    const tabs = [{ key: 'all', label: 'All' }, { key: 'ask', label: 'Asks' }, { key: 'room', label: 'Rooms' }, { key: 'group', label: 'Group buys' }];
+    const tabs = [{ key: 'all', label: 'All' }, { key: 'ask', label: 'Asks' }, { key: 'room', label: 'Rooms' }];
     const mine = POSTS.filter((post) => post.mine && (state.profileTab === 'all' || post.cat === state.profileTab));
     return `<section class="screen">
       <div class="profile-cover">
         <span class="cover-word" aria-hidden="true">skep</span>
         <div class="profile-top">
-          <button class="icon-btn" type="button" data-action="back" data-fallback="#/discover" aria-label="Go back">${ico('chevron-left')}</button>
+          <button class="icon-btn" type="button" data-action="back" data-fallback="#/home" aria-label="Go back">${ico('chevron-left')}</button>
           <button class="icon-btn" type="button" data-action="share-profile" aria-label="Share profile">${ico('share')}</button>
         </div>
       </div>
@@ -904,10 +576,10 @@
           <span class="tag outline">Miranda House</span>
           <span class="tag outline">Economics ’27</span>
         </div>
-        <p class="bio">Finding the best momos near campus · always up for a group buy · here for hostel tips and honest notes.</p>
+        <p class="bio">Finding the best momos near campus · here for hostel tips and honest notes.</p>
         <div class="stat-grid">
           <div class="stat-card">${ico('shield')}<strong>166</strong><span>Trust score</span></div>
-          <div class="stat-card">${ico('bag')}<strong>4</strong><span>Pools joined</span></div>
+          <div class="stat-card">${ico('grid')}<strong>${POSTS.filter((post) => post.mine).length}</strong><span>Posts</span></div>
           <div class="stat-card">${ico('eye')}<strong>3.0k</strong><span>Views</span></div>
         </div>
         <div class="level-card">
@@ -938,37 +610,26 @@
      ============================================================ */
   function answerFor(question) {
     const q = question.toLowerCase();
-    const R = QUICK_RESULTS;
     if (/(event|fest|weekend|plan|party|mirage)/.test(q)) {
-      return { text: 'This week looks lively. Two plans girls on campus are talking about:', results: [R.event, R.pool] };
+      return { text: 'This week looks lively. Mirage \u201926 at Gargi is the plan girls on campus are talking about. Ask in Chats if you want company.' };
     }
     if (/(classmate|friend|interest|similar|match|meet)/.test(q)) {
-      return { text: 'You’re in good company. Here’s where girls with similar interests are hanging out:', results: [R.friends, R.pool] };
+      return { text: 'You\u2019re in good company. Open Chats and say hi to girls with similar interests.' };
     }
     if (/(note|econ|study|print|exam|help|reading)/.test(q)) {
-      return { text: 'Your campus is quick to help. Start with these:', results: [R.notes, R.pool] };
+      return { text: 'Your campus is quick to help. Ask your question in Chats and someone will reply.' };
     }
     if (/(room|roommate|pg|hostel)/.test(q)) {
-      return { text: 'Two girls-friendly options near campus are getting attention today:', results: [R.room, R.pool] };
+      return { text: 'For girls-friendly PG and roommate leads, ask in Chats. Girls there share new rooms quickly.' };
     }
-    if (/(buy|sell|watch|deal|price|shop|sale)/.test(q)) {
-      return { text: 'I found a few good campus deals for you:', results: [R.watch, R.pool] };
-    }
-    return { text: 'Here’s what I found on Skep for you today:', results: [R.pool, R.event] };
+    return { text: 'Here\u2019s how Skep can help today: find classmates, get help with notes and roommates, or talk to your campus in Chats.' };
   }
 
   function askMsgHTML(msg) {
     if (msg.role === 'user') {
       return `<div class="ask-msg me"><div class="ask-content"><div class="ask-bubble">${esc(msg.text)}</div></div></div>`;
     }
-    const results = msg.results && msg.results.length
-      ? `<div class="result-list">${msg.results.map((r) => `<button class="result-card" type="button" data-action="result" data-route="${r.route}">
-          <img class="result-img" src="${r.img}" alt="">
-          <span class="result-copy"><span class="result-kicker">${esc(r.kicker)}</span><span class="result-title">${esc(r.title)}</span><span class="result-meta">${esc(r.meta)}</span></span>
-          <span class="result-arrow">${ico('chevron-right')}</span>
-        </button>`).join('')}</div>`
-      : '';
-    return `<div class="ask-msg"><span class="ask-orb">${ico('sparkles')}</span><div class="ask-content"><div class="ask-bubble">${esc(msg.text)}</div>${results}</div></div>`;
+    return `<div class="ask-msg"><span class="ask-orb">${ico('sparkles')}</span><div class="ask-content"><div class="ask-bubble">${esc(msg.text)}</div></div></div>`;
   }
 
   function askHTML() {
@@ -995,7 +656,7 @@
     const answer = answerFor(question);
     state.askMessages = [
       { role: 'user', text: question },
-      { role: 'skep', text: answer.text, results: answer.results }
+      { role: 'skep', text: answer.text }
     ];
     go('#/ask');
   }
@@ -1018,10 +679,10 @@
       const typing = $('#askTypingRow');
       if (typing) typing.remove();
       const answer = answerFor(q);
-      state.askMessages.push({ role: 'skep', text: answer.text, results: answer.results });
+      state.askMessages.push({ role: 'skep', text: answer.text });
       const t = $('#askThread');
       if (t) {
-        t.insertAdjacentHTML('beforeend', askMsgHTML({ role: 'skep', text: answer.text, results: answer.results }));
+        t.insertAdjacentHTML('beforeend', askMsgHTML({ role: 'skep', text: answer.text }));
         scrollToBottom(true);
         const field = $('#askThreadInput');
         if (field) field.focus({ preventScroll: true });
@@ -1049,15 +710,13 @@
       <div class="drawer-tags"><span class="tag">${ico('shield')} Verified student</span><span class="tag outline">Miranda House</span></div>
       <div class="drawer-stats">
         <div class="drawer-stat"><strong>166</strong><span>Trust</span></div>
-        <div class="drawer-stat"><strong>4</strong><span>Pools</span></div>
+        <div class="drawer-stat"><strong>${state.chats.length}</strong><span>Chats</span></div>
         <div class="drawer-stat"><strong>3.0k</strong><span>Views</span></div>
       </div>
       <p class="drawer-label">Your space</p>
       <nav class="drawer-nav" aria-label="Your space">
         ${drawerLink('profile', 'My profile', 'users', active === 'profile')}
-        ${drawerLink('discover', 'Discover', 'compass', active === 'discover')}
         ${drawerLink('chats', 'Chats', 'chat', active === 'chats', unreadChats())}
-        ${drawerLink('deals', 'Group buys', 'bag', active === 'deals')}
         ${drawerLink('alerts', 'Alerts', 'bell', active === 'alerts', unreadAlerts())}
       </nav>
       <p class="drawer-label">Essentials</p>
@@ -1123,20 +782,6 @@
       html = `${sheetHead('Safety & privacy', 'How Skep keeps your campus circle safe')}
         <div class="sheet-body"><div class="safety-list">${items.map(([icon, title, body]) => `<div class="safety-item">${ico(icon)}<div><strong>${title}</strong><span>${body}</span></div></div>`).join('')}</div></div>
         <div class="sheet-cta" style="padding:4px 16px calc(16px + env(safe-area-inset-bottom))"><button class="btn btn-primary btn-block" type="button" data-action="close-sheet">Got it</button></div>`;
-    } else if (state.sheet.type === 'missed') {
-      const pool = POOLS.find((p) => p.id === state.sheet.poolId);
-      if (pool) {
-        html = `${sheetHead('Sold out', 'This pool closed at a great price')}
-          <div class="sheet-body">
-            <img src="${pool.img}" alt="${esc(pool.alt || pool.title)}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;filter:saturate(.65)">
-            <div style="padding:12px 2px 4px">
-              <p class="eyebrow">Just missed</p>
-              <h3 style="font-family:'Fraunces',Georgia,serif;font-size:23px;margin-top:4px;color:var(--ink-strong)">${esc(pool.title)}</h3>
-              <p class="page-sub">It closed at <b style="color:var(--brand)">₹${pool.price}</b> <s>₹${pool.was}</s>. Join the waitlist and we’ll ping you when a new pool opens.</p>
-            </div>
-          </div>
-          <div class="sheet-cta" style="padding:4px 16px calc(16px + env(safe-area-inset-bottom))"><button class="btn btn-primary btn-block" type="button" data-action="notify-missed" data-id="${pool.id}">${ico('bell')} Notify me</button></div>`;
-      }
     }
     sheet.innerHTML = html;
     scrim.classList.add('show');
@@ -1229,7 +874,7 @@
   function sharePost(id) {
     const post = POSTS.find((p) => p.id === id);
     if (!post) return;
-    copyString(`${post.author} on Skep: “${post.text}” — ${baseUrl()}#/discover`);
+    copyString(`${post.author} on Skep: “${post.text}” — ${baseUrl()}#/profile`);
     showToast('Link copied', 'check');
   }
 
@@ -1671,7 +1316,7 @@
     teardownVoice();
     authStep = 'name'; authName = ''; authError = ''; authFace = false; authVoice = false; authPhoto = '';
     authFaceState = 'idle'; authVoiceState = 'idle'; authHeard = '';
-    if (!/^#\/(home|discover|chats|chat\/|deals|pool\/|alerts|profile|ask)/.test(location.hash || '')) {
+    if (!/^#\/(home|chats|chat\/|alerts|profile|ask)/.test(location.hash || '')) {
       try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
     }
     render();
@@ -1705,11 +1350,8 @@
   function screenFor(route) {
     switch (route.name) {
       case 'home': return homeHTML();
-      case 'discover': return discoverHTML();
       case 'chats': return chatsHTML();
       case 'chat': return chatHTML(route.id);
-      case 'deals': return dealsHTML();
-      case 'pool': return poolHTML(route.id);
       case 'alerts': return alertsHTML();
       case 'profile': return profileHTML();
       case 'ask': return askHTML();
@@ -1717,21 +1359,7 @@
     }
   }
 
-  function startPoolTimer(id) {
-    const pool = POOLS.find((p) => p.id === id);
-    if (!pool) return;
-    const tick = () => {
-      const el = document.querySelector(`[data-pool-timer="${id}"]`);
-      if (!el) { clearInterval(state.timer); state.timer = null; return; }
-      el.textContent = `Closes in ${fmtClock(pool.closesAt - Date.now())}`;
-    };
-    tick();
-    state.timer = setInterval(tick, 1000);
-  }
-
   function render(preserveScroll = false) {
-    clearInterval(state.timer);
-    state.timer = null;
     const view = $('#view');
     if (!auth) {
       closeDrawer();
@@ -1751,7 +1379,11 @@
     stopCamera();
     teardownVoice();
     const scrollTop = view.scrollTop;
-    const route = getRoute();
+    let route = getRoute();
+    if (!['home', 'chats', 'chat', 'alerts', 'profile', 'ask'].includes(route.name)) {
+      try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
+      route = getRoute();
+    }
     view.innerHTML = screenFor(route);
     renderTabbar(route);
     renderDrawer(route);
@@ -1761,7 +1393,6 @@
       void view.offsetWidth;
       if (!reduceMotion) view.classList.add('enter');
     }
-    if (route.name === 'pool' && route.id) startPoolTimer(route.id);
     if (route.name === 'ask') scrollToBottom(false);
     if (route.name === 'chat' && route.id) {
       requestAnimationFrame(() => { view.scrollTop = view.scrollHeight; });
@@ -1801,7 +1432,7 @@
       case 'close-drawer': closeDrawer(); break;
       case 'drawer-nav': closeDrawer(); go(el.dataset.route); break;
       case 'tab': go(el.dataset.route); break;
-      case 'back': go(el.dataset.fallback || '#/discover'); break;
+      case 'back': go(el.dataset.fallback || '#/home'); break;
       case 'toggle-theme':
         applyTheme(theme === 'dark' ? 'light' : 'dark');
         renderDrawer(getRoute());
@@ -1827,28 +1458,6 @@
         copyString(`${displayName()} on Skep · Miranda House · verified student — ${baseUrl()}#/profile`);
         showToast('Profile link copied', 'check');
         break;
-      case 'feed-chip': {
-        state.feedFilter = el.dataset.cat;
-        refreshFeed();
-        const active = $(`#feedChips .chip[data-cat="${state.feedFilter}"]`);
-        if (active) active.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-        break;
-      }
-      case 'clear-feed':
-        state.feedQuery = '';
-        render(true);
-        { const input = $('#feedSearch'); if (input) input.focus(); }
-        break;
-      case 'reset-feed':
-        state.feedFilter = 'all';
-        state.feedQuery = '';
-        render();
-        break;
-      case 'save': toggleSave(el.dataset.id); break;
-      case 'join': joinPool(el.dataset.id, el); break;
-      case 'invite': invitePool(el.dataset.id); break;
-      case 'missed': state.sheet = { type: 'missed', poolId: el.dataset.id }; renderSheet(); break;
-      case 'notify-missed': closeSheet(); showToast('We’ll tell you when a new pool opens', 'bell'); break;
       case 'mark-all-read': markAllRead(); break;
       case 'read-alert':
         state.alertsRead.add(el.dataset.id);
@@ -1873,7 +1482,6 @@
         state.profileTab = el.dataset.tab;
         render(true);
         break;
-      case 'result': go(el.dataset.route); break;
       default: break;
     }
   }
@@ -1933,17 +1541,7 @@
 
   document.addEventListener('input', (event) => {
     const target = event.target;
-    if (target.id === 'feedSearch') {
-      state.feedQuery = target.value;
-      refreshFeed();
-      const box = target.closest('.search-box');
-      let clear = box ? box.querySelector('.search-clear') : null;
-      if (box && target.value && !clear) {
-        box.insertAdjacentHTML('beforeend', `<button class="search-clear" type="button" data-action="clear-feed" aria-label="Clear search">${ico('x')}</button>`);
-      } else if (box && !target.value && clear) {
-        clear.remove();
-      }
-    } else if (target.id === 'chatSearch') {
+    if (target.id === 'chatSearch') {
       state.chatQuery = target.value;
       refreshChatList();
     }
@@ -1965,7 +1563,7 @@
      Init
      ============================================================ */
   applyTheme(theme);
-  if (!/^#\/(home|discover|chats|chat\/|deals|pool\/|alerts|profile|ask)/.test(location.hash || '')) {
+  if (!/^#\/(home|chats|chat\/|alerts|profile|ask)/.test(location.hash || '')) {
     try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
   }
   render();

@@ -1,14 +1,14 @@
 {
   "name": "Skep — Your campus circle",
   "short_name": "Skep",
-  "description": "A verified community for students of DU women's colleges. Ask your campus, join group buys, and chat safely.",
+  "description": "A verified community for students of DU women's colleges. Ask your campus, chat safely, and stay in the loop.",
   "start_url": "./index.html#/home",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f5f0ed",
   "theme_color": "#6a0b23",
-  "categories": ["social", "education", "shopping"],
+  "categories": ["social", "education"],
   "icons": [
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

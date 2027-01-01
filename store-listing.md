@@ -12,14 +12,12 @@ Verified community for DU women's colleges.
 Your verified campus circle
 
 ## Full description
-Skep is a verified community made only for students of DU women's colleges. Ask your campus, discover what is happening around you, join group buys with other girls, and chat safely.
+Skep is a verified community made only for students of DU women's colleges. Ask your campus, talk to girls from your college, and chat safely.
 
 Inside the app:
-- Ask Skep: get quick answers about events, notes, roommates and campus deals.
-- Discover: share and browse campus moments, asks, rides, rooms, events and items for sale.
-- Group buys: join a pool, invite friends and unlock a lower price as more girls join.
-- Chats: private messages, pool chats and campus groups.
-- Alerts: likes, replies, pool updates and messages in one place.
+- Ask: get quick answers about events, notes, roommates and college life.
+- Chats: private messages and campus groups.
+- Alerts: likes, replies and messages in one place.
 - Profile: trust score, badges, college verification and your posts.
 
 Every member joins with a college email. No strangers. No noise. Just your campus circle.
@@ -28,11 +26,11 @@ Every member joins with a college email. No strangers. No noise. Just your campu
 Social networking (secondary: Education, Shopping)
 
 ## Keywords
-Skep, campus community, DU women's colleges, verified students, group buys, college events, roommate finder, Delhi University
+Skep, campus community, DU women's colleges, verified students, college events, roommate finder, Delhi University
 
 ## What is included in this build
-- Working mobile web app with five main areas: Ask, Discover, Chats, Group buys and Alerts.
-- Profile, comments, likes, sharing, search, filters, chat replies and pool joining.
+- Working mobile web app with three main areas: Ask, Chats and Alerts, plus Profile.
+- Profile, comments, likes, sharing, search, filters and chat replies.
 - Skep colours from skep.co.in: pearl, wine, rose and valentine.
 - Light and night modes.
 - Installable app shell: web app manifest, app icons and an offline cache.
