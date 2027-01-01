@@ -16,6 +16,7 @@ Skep is a verified community made only for students of DU women's colleges. Ask 
 
 Inside the app:
 - Ask: get quick answers about events, notes, roommates and college life.
+- Circles: join circles for your college, courses and campus life. See circles on live and popular circles.
 - Chats: private messages and campus groups.
 - Alerts: likes, replies and messages in one place.
 - Profile: trust score, badges, college verification and your posts.
@@ -29,7 +30,8 @@ Social networking (secondary: Education, Shopping)
 Skep, campus community, DU women's colleges, verified students, college events, roommate finder, Delhi University
 
 ## What is included in this build
-- Working mobile web app with three main areas: Ask, Chats and Alerts, plus Profile.
+- Working mobile web app with four main areas: Ask, Circles, Chats and Alerts, plus Profile.
+- Frosted-glass floating navigation bar: hold it and drag to switch tabs, and the active tab opens into a pill with its label.
 - Profile, comments, likes, sharing, search, filters and chat replies.
 - Skep colours from skep.co.in: pearl, wine, rose and valentine.
 - Light and night modes.

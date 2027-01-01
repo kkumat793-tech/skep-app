@@ -1,9 +1,9 @@
 /* Skep app shell — small offline cache for installable app use. */
-const CACHE = 'skep-shell-v5';
+const CACHE = 'skep-shell-v6';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './assets/watch.jpg', './assets/dorm.jpg', './assets/glow.svg', './assets/notes.jpg',
-  './assets/fest.jpg', './assets/hamper.jpg', './assets/icon-192.png', './assets/icon-512.png',
+  './assets/fest.jpg', './assets/hamper.jpg', './assets/cafe.jpg', './assets/icon-192.png', './assets/icon-512.png',
   './assets/apple-touch-icon.png', './assets/skep-logo.png'
 ];
 

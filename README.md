@@ -17,10 +17,12 @@ Then open `http://localhost:3000`.
 
 - **Sign-in check** — shown before the app. Enter your first name, pass step 1 (face check: is she a girl student) and step 2 (say “Hi <name>, I’m ready to join Skep”). Then the app opens. Sign out from the menu.
 - **Ask** — helper that answers campus questions.
+- **Circles** — your joined circles, circles on live and popular circles. Open a circle to join it and see its posts.
 - **Chats** — chat list with filters, search and message threads.
 - **Alerts** — grouped notifications, mark all as read.
 - **Profile** — stats and tabs for your asks, rooms and other posts.
 - **Menu** — night mode, Safety & privacy sheet.
+- **Navigation bar** — a floating frosted-glass pill dock. Hold it and move your finger along the bar to switch tabs. The active tab opens into a pill with its label.
 
 ## Files
 

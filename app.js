@@ -12,6 +12,8 @@
 
   const ICONS = {
     menu: '<path d="M4 7h16M4 12h11M4 17h16"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/>',
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
     heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
@@ -70,6 +72,75 @@
   const SUGGESTIONS = [
     { icon: 'users', text: 'Find classmates with similar interests.', prompt: 'Find classmates with similar interests' },
     { icon: 'help', text: 'Get help from people at your college.', prompt: 'I need help with my ECON notes' }
+  ];
+
+  const CIRCLES = [
+    {
+      id: 'mh', name: 'Miranda House', initials: 'MH', grad: 'rose', tag: 'College',
+      members: 128, online: 34, joined: true, live: true, liveTitle: 'Night study circle',
+      cover: 'assets/notes.jpg', viewers: '1.2k', mins: 18,
+      desc: 'The circle for Miranda House girls. Share notes, ask for help and plan meetups on campus.',
+      posts: [
+        { author: 'Ananya', initials: 'AN', grad: 'rose', time: '12m', text: 'Library is full today. Anyone studying in the canteen after 4?', likes: 14 },
+        { author: 'Meher', initials: 'ME', grad: 'sand', time: '1h', text: 'ECON 105 notes are uploaded in the circle chat. Say hi if you need a copy.', likes: 22 }
+      ]
+    },
+    {
+      id: 'pg', name: 'North Campus PG', initials: 'NP', grad: 'wine', tag: 'Housing',
+      members: 96, online: 21, joined: true, live: true, liveTitle: 'PG hunt live',
+      cover: 'assets/dorm.jpg', viewers: '864', mins: 6,
+      desc: 'Girls-only PG and roommate leads near North Campus. Everyone here is a verified student.',
+      posts: [
+        { author: 'Tara', initials: 'TA', grad: 'rose', time: '8m', text: 'One room is free in Vijay Nagar. Rent is split between two. DM me for photos.', likes: 9 },
+        { author: 'Sanya', initials: 'SA', grad: 'plum', time: '40m', text: 'Is the Kamla Nagar PG safe for late library nights? Asking for a friend.', likes: 6 }
+      ]
+    },
+    {
+      id: 'lsr', name: 'LSR Diaries', initials: 'LD', grad: 'plum', tag: 'College',
+      members: 154, online: 42, joined: false, live: true, liveTitle: 'Fest prep squad',
+      cover: 'assets/fest.jpg', viewers: '640', mins: 24,
+      desc: 'Fest plans, class tips and everyday life at Lady Shri Ram College.',
+      posts: [
+        { author: 'Ishita', initials: 'IS', grad: 'val', time: '20m', text: 'Fest volunteers, meet at the amphitheatre at 5. We need help with the lights.', likes: 18 },
+        { author: 'Riya', initials: 'RI', grad: 'wine', time: '2h', text: 'Best coffee near college after a late class? Drop your picks.', likes: 11 }
+      ]
+    },
+    {
+      id: 'jmc', name: 'JMC Creatives', initials: 'JC', grad: 'sand', tag: 'Creative',
+      members: 72, online: 12, joined: true, live: false, liveTitle: '',
+      cover: 'assets/cafe.jpg', viewers: '320', mins: 0,
+      desc: 'For girls at Jesus & Mary who love art, music, writing and campus fun.',
+      posts: [
+        { author: 'Meher', initials: 'ME', grad: 'sand', time: '3h', text: 'Open mic at the cafe this Friday. Come read something you wrote!', likes: 27 }
+      ]
+    },
+    {
+      id: 'notes', name: 'Notes Exchange', initials: 'NE', grad: 'val', tag: 'Study',
+      members: 143, online: 29, joined: true, live: true, liveTitle: 'Exam notes hour',
+      cover: 'assets/notes.jpg', viewers: '1.4k', mins: 11,
+      desc: 'Share reading lists, print tips and last-minute test notes across DU.',
+      posts: [
+        { author: 'Riya', initials: 'RI', grad: 'wine', time: '15m', text: 'Pradeep Photostat is open till 9 pm. They print notes in 10 minutes.', likes: 31 }
+      ]
+    },
+    {
+      id: 'food', name: 'Campus Foodies', initials: 'CF', grad: 'sand', tag: 'Food',
+      members: 88, online: 16, joined: false, live: false, liveTitle: '',
+      cover: 'assets/hamper.jpg', viewers: '410', mins: 0,
+      desc: 'Momos, chai and cheap eats near every DU women’s college.',
+      posts: [
+        { author: 'Ananya', initials: 'AN', grad: 'rose', time: '1h', text: 'The new momo stall outside Miranda House is so good. Try the paneer ones.', likes: 19 }
+      ]
+    },
+    {
+      id: 'thrift', name: 'Thrift & Finds', initials: 'TF', grad: 'rose', tag: 'Thrift',
+      members: 64, online: 9, joined: false, live: false, liveTitle: '',
+      cover: 'assets/watch.jpg', viewers: '260', mins: 0,
+      desc: 'Buy, sell and swap pre-loved clothes, books and accessories on campus.',
+      posts: [
+        { author: 'Sanya', initials: 'SA', grad: 'plum', time: '4h', text: 'Selling a silver mesh watch in good condition. Pickup from Gargi gate.', likes: 8 }
+      ]
+    }
   ];
 
   const CATS = [
@@ -216,6 +287,7 @@
     alertsRead: new Set(['n4', 'n5', 'n6']),
     comments: JSON.parse(JSON.stringify(COMMENT_SEED)),
     chats: JSON.parse(JSON.stringify(CHAT_SEED)),
+    circles: JSON.parse(JSON.stringify(CIRCLES)),
     askMessages: [],
     sheet: null
   };
@@ -263,29 +335,164 @@
     </header>`;
   }
 
+  function setDockPreview(target) {
+    $$('.dock-tab', $('#tabbar')).forEach((tab) => {
+      const on = tab === target;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-current', on ? 'page' : 'false');
+    });
+  }
+
   function renderTabbar(route) {
     const bar = $('#tabbar');
+    const view = $('#view');
     const tabs = [
-      { key: 'home', route: '#/home', label: 'Ask', icon: 'sparkles' },
+      { key: 'home', route: '#/home', label: 'Home', icon: 'home' },
+      { key: 'circles', route: '#/circles', label: 'Circles', icon: 'users' },
       { key: 'chats', route: '#/chats', label: 'Chats', icon: 'chat' },
-      { key: 'alerts', route: '#/alerts', label: 'Alerts', icon: 'bell' }
+      { key: 'alerts', route: '#/alerts', label: 'Alerts', icon: 'bell' },
+      { key: 'profile', route: '#/profile', label: 'Profile', icon: 'user' }
     ];
     if (!tabs.some((tab) => tab.key === route.name)) {
       bar.hidden = true;
       bar.innerHTML = '';
+      view.classList.remove('has-dock');
       return;
     }
     bar.hidden = false;
+    view.classList.add('has-dock');
     bar.innerHTML = tabs.map((tab) => {
       const active = tab.key === route.name;
       let badge = '';
       if (tab.key === 'chats' && unreadChats() > 0) badge = `<span class="badge-num">${unreadChats()}</span>`;
       if (tab.key === 'alerts' && unreadAlerts() > 0) badge = `<span class="badge-num">${unreadAlerts()}</span>`;
-      return `<button class="tab ${active ? 'active' : ''}" type="button" data-action="tab" data-route="${tab.route}" aria-label="${tab.label}" aria-current="${active ? 'page' : 'false'}">
-        <span class="tab-icon">${ico(tab.icon)}${badge}</span>
-        <span class="tab-label">${tab.label}</span>
+      const face = tab.key === 'profile'
+        ? avatar(initialsOf(displayName()), 'wine', 'xs')
+        : ico(tab.icon);
+      return `<button class="dock-tab ${active ? 'active' : ''}" type="button" data-action="tab" data-route="${tab.route}" aria-label="${tab.label}" aria-current="${active ? 'page' : 'false'}">
+        <span class="dock-ico">${face}${badge}</span>
+        <span class="dock-label">${tab.label}</span>
       </button>`;
     }).join('');
+  }
+
+  /* ============================================================
+     Circles
+     ============================================================ */
+  function circleTileHTML(circle, i) {
+    return `<button class="circ-tile" type="button" data-action="open-circle" data-id="${circle.id}" style="--i:${i}">
+      <span class="circ-tile-pic" style="background-image:linear-gradient(160deg, rgba(42,10,21,.02), rgba(42,10,21,.42)), url('${circle.cover}')">${circle.online ? '<span class="online-dot"></span>' : ''}</span>
+      <span class="circ-tile-name">${esc(circle.name)}</span>
+    </button>`;
+  }
+
+  function circleLiveHTML(circle, i) {
+    return `<button class="circ-live-card" type="button" data-action="open-circle" data-id="${circle.id}" style="--i:${i}">
+      <img src="${circle.cover}" alt="" loading="lazy">
+      <span class="circ-live-shade" aria-hidden="true"></span>
+      <span class="circ-live-top">
+        ${avatar(circle.initials, circle.grad, 'sm')}
+        <span class="circ-live-who"><strong>${esc(circle.name)}</strong><span>${circle.members} members</span></span>
+        <span class="circ-join-sm ${circle.joined ? 'joined' : ''}" data-action="toggle-circle" data-id="${circle.id}">${circle.joined ? 'Joined' : 'Join'}</span>
+      </span>
+      <span class="circ-live-title">${esc(circle.liveTitle)}</span>
+      <span class="circ-live-meta">
+        <span class="circ-live-badge"><i></i>LIVE</span>
+        <span class="circ-live-dot">${circle.mins}m</span>
+        <span class="circ-live-dot">${ico('eye')}${esc(circle.viewers)}</span>
+        <span class="circ-live-faces">${avatar('AN', 'rose', 'xs')}${avatar('RI', 'wine', 'xs')}</span>
+      </span>
+    </button>`;
+  }
+
+  function circlePopularHTML(circle, i) {
+    return `<button class="circ-pop-card" type="button" data-action="open-circle" data-id="${circle.id}" style="--i:${i}">
+      <span class="circ-pop-pic"><img src="${circle.cover}" alt="" loading="lazy"><span class="circ-pop-tag">${esc(circle.tag)}</span></span>
+      <span class="circ-pop-name">${esc(circle.name)}${circle.live ? '<i class="circ-live-mark" aria-label="Live now"></i>' : ''}</span>
+      <span class="circ-pop-meta">${circle.members} members · ${circle.online} online</span>
+    </button>`;
+  }
+
+  function circlesHTML() {
+    const circles = state.circles;
+    const mine = circles.filter((c) => c.joined);
+    const live = circles.filter((c) => c.live);
+    const popular = circles.slice().sort((a, b) => b.members - a.members).slice(0, 6);
+    const unread = unreadAlerts();
+    return `<section class="screen circles-page">
+      ${mainTopbar(`<button class="icon-btn" type="button" data-route="#/alerts" aria-label="Open alerts">${ico('bell')}${unread ? `<span class="badge-num">${unread}</span>` : ''}</button>`)}
+      <div class="page-head">
+        <div><p class="eyebrow">Your campus, closer</p><h1 class="page-title">Circles</h1></div>
+        <span class="live-chip">${live.length ? `<i></i>${live.length} live now` : `${ico('check')} All quiet`}</span>
+      </div>
+      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:2px">Join circles for your college, courses and campus life.</p>
+      <div class="circ-sec-head"><h2 class="circ-sec-title">Your circles</h2><span class="circ-sec-count">${mine.length} joined</span></div>
+      <div class="circ-row circ-tiles">
+        ${mine.length ? mine.map(circleTileHTML).join('') : '<p class="circ-empty-note">Join a circle below to see it here.</p>'}
+      </div>
+      <div class="circ-sec-head"><h2 class="circ-sec-title">Circles on live</h2><span class="circ-sec-count">${live.length} live</span></div>
+      <div class="circ-row circ-live-row">${live.map(circleLiveHTML).join('')}</div>
+      <div class="circ-sec-head"><h2 class="circ-sec-title">Popular circles</h2></div>
+      <div class="circ-row circ-pop-row">${popular.map(circlePopularHTML).join('')}</div>
+    </section>`;
+  }
+
+  function circleDetailHTML(id) {
+    const circle = state.circles.find((c) => c.id === id);
+    if (!circle) {
+      return `<section class="screen">
+        <header class="topbar"><button class="icon-btn plain" type="button" data-action="back" data-fallback="#/circles" aria-label="Go back">${ico('chevron-left')}</button>${brandLockup()}<span></span></header>
+        <div class="empty"><div class="empty-ico">${ico('users')}</div><h3>Circle not found</h3><p>This circle may have moved.</p><button class="btn btn-primary btn-sm" type="button" data-route="#/circles">Back to circles</button></div>
+      </section>`;
+    }
+    const faces = [['AN', 'rose'], ['RI', 'wine'], ['IS', 'val'], ['TA', 'rose'], ['ME', 'sand']];
+    const extra = Math.max(0, circle.members - faces.length);
+    return `<section class="screen circle-page">
+      <div class="circ-cover">
+        <img src="${circle.cover}" alt="">
+        <span class="circ-cover-shade" aria-hidden="true"></span>
+        <div class="circ-cover-top">
+          <button class="icon-btn" type="button" data-action="back" data-fallback="#/circles" aria-label="Back to circles">${ico('chevron-left')}</button>
+          <button class="icon-btn" type="button" data-action="share-circle" data-id="${circle.id}" aria-label="Share circle">${ico('share')}</button>
+        </div>
+        ${circle.live ? `<span class="circ-live-badge cover"><i></i>LIVE · ${circle.mins}m</span>` : ''}
+      </div>
+      <div class="circ-detail-body">
+        <div class="circ-detail-top">
+          <span class="circ-detail-ava av-${circle.grad}">${esc(circle.initials)}</span>
+          <button class="btn btn-sm circ-join-btn ${circle.joined ? 'btn-soft' : 'btn-primary'}" type="button" data-action="toggle-circle" data-id="${circle.id}">${circle.joined ? `${ico('check')} Joined` : `${ico('plus')} Join circle`}</button>
+        </div>
+        <h1 class="circ-detail-name">${esc(circle.name)} ${verified()}</h1>
+        <p class="circ-detail-meta">${circle.members} members · ${circle.online} online · ${esc(circle.tag)}</p>
+        <p class="circ-detail-desc">${esc(circle.desc)}</p>
+        <div class="stat-grid">
+          <div class="stat-card">${ico('users')}<strong>${circle.members}</strong><span>Members</span></div>
+          <div class="stat-card">${ico('eye')}<strong>${circle.online}</strong><span>Online now</span></div>
+          <div class="stat-card">${ico('sparkles')}<strong>${circle.posts.length}</strong><span>New posts</span></div>
+        </div>
+        <div class="circ-members">
+          <span class="circ-members-label">Members here</span>
+          <div class="circ-members-row">${faces.map(([initials, grad]) => avatar(initials, grad, 'md')).join('')}<span class="circ-members-more">+${extra}</span></div>
+        </div>
+      </div>
+      <div class="circ-feed-head"><h2 class="circ-sec-title">Recent in this circle</h2></div>
+      <div class="feed">
+        ${circle.posts.map((post, i) => `<article class="circ-post" style="--i:${i}">
+          <header class="post-head">
+            ${avatar(post.initials, post.grad, 'md')}
+            <div class="post-who">
+              <div class="name-row"><strong>${esc(post.author)}</strong>${verified()}<span class="sep">·</span><span class="college">${esc(circle.name)}</span></div>
+              <div class="meta-row">${ico('clock')}<span>${esc(post.time)} ago</span></div>
+            </div>
+          </header>
+          <p class="post-text">${esc(post.text)}</p>
+          <footer class="post-actions">
+            <span class="act static">${ico('heart')}<span>${post.likes}</span></span>
+            <span class="circ-post-tag">${esc(circle.tag)}</span>
+          </footer>
+        </article>`).join('')}
+      </div>
+    </section>`;
   }
 
   /* ============================================================
@@ -716,6 +923,7 @@
       <p class="drawer-label">Your space</p>
       <nav class="drawer-nav" aria-label="Your space">
         ${drawerLink('profile', 'My profile', 'users', active === 'profile')}
+        ${drawerLink('circles', 'Circles', 'users', active === 'circles' || active === 'circle')}
         ${drawerLink('chats', 'Chats', 'chat', active === 'chats', unreadChats())}
         ${drawerLink('alerts', 'Alerts', 'bell', active === 'alerts', unreadAlerts())}
       </nav>
@@ -1316,7 +1524,7 @@
     teardownVoice();
     authStep = 'name'; authName = ''; authError = ''; authFace = false; authVoice = false; authPhoto = '';
     authFaceState = 'idle'; authVoiceState = 'idle'; authHeard = '';
-    if (!/^#\/(home|chats|chat\/|alerts|profile|ask)/.test(location.hash || '')) {
+    if (!/^#\/(home|circles|circle\/|chats|chat\/|alerts|profile|ask)/.test(location.hash || '')) {
       try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
     }
     render();
@@ -1350,6 +1558,8 @@
   function screenFor(route) {
     switch (route.name) {
       case 'home': return homeHTML();
+      case 'circles': return circlesHTML();
+      case 'circle': return circleDetailHTML(route.id);
       case 'chats': return chatsHTML();
       case 'chat': return chatHTML(route.id);
       case 'alerts': return alertsHTML();
@@ -1368,6 +1578,7 @@
       const bar = $('#tabbar');
       bar.hidden = true;
       bar.innerHTML = '';
+      view.classList.remove('has-dock');
       view.scrollTop = 0;
       view.classList.remove('enter');
       void view.offsetWidth;
@@ -1380,7 +1591,7 @@
     teardownVoice();
     const scrollTop = view.scrollTop;
     let route = getRoute();
-    if (!['home', 'chats', 'chat', 'alerts', 'profile', 'ask'].includes(route.name)) {
+    if (!['home', 'circles', 'circle', 'chats', 'chat', 'alerts', 'profile', 'ask'].includes(route.name)) {
       try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
       route = getRoute();
     }
@@ -1428,10 +1639,30 @@
     }
     switch (action) {
       case 'sign-out': signOut(); break;
+      case 'open-circle': go(`#/circle/${el.dataset.id}`); break;
+      case 'toggle-circle': {
+        const circle = state.circles.find((c) => c.id === el.dataset.id);
+        if (!circle) break;
+        circle.joined = !circle.joined;
+        circle.members += circle.joined ? 1 : -1;
+        render(true);
+        showToast(circle.joined ? `Joined ${circle.name}` : `Left ${circle.name}`, circle.joined ? 'check' : 'users');
+        break;
+      }
+      case 'share-circle': {
+        const circle = state.circles.find((c) => c.id === el.dataset.id);
+        if (!circle) break;
+        copyString(`${circle.name} on Skep — a verified circle of ${circle.members} girls: ${baseUrl()}#/circle/${circle.id}`);
+        showToast('Circle link copied', 'check');
+        break;
+      }
       case 'open-drawer': openDrawer(); break;
       case 'close-drawer': closeDrawer(); break;
       case 'drawer-nav': closeDrawer(); go(el.dataset.route); break;
-      case 'tab': go(el.dataset.route); break;
+      case 'tab':
+        if ((location.hash || '#/home') === el.dataset.route) renderTabbar(getRoute());
+        else go(el.dataset.route);
+        break;
       case 'back': go(el.dataset.fallback || '#/home'); break;
       case 'toggle-theme':
         applyTheme(theme === 'dark' ? 'light' : 'dark');
@@ -1553,6 +1784,53 @@
     if ($('#drawer').classList.contains('open')) closeDrawer();
   });
 
+  /* Dock: hold and move along the navigation bar to pick a tab */
+  const dock = $('#tabbar');
+  let dockDrag = null;
+  dock.addEventListener('pointerdown', (event) => {
+    if (!auth || dock.hidden || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    const tabs = $$('.dock-tab', dock);
+    if (!tabs.length) return;
+    const pressed = event.target.closest('.dock-tab');
+    dockDrag = {
+      id: event.pointerId,
+      tabs: tabs.map((el) => ({ el, rect: el.getBoundingClientRect() })),
+      target: pressed || tabs.find((el) => el.classList.contains('active')) || null
+    };
+    dock.classList.add('dragging');
+    if (dockDrag.target) setDockPreview(dockDrag.target);
+    try { dock.setPointerCapture(event.pointerId); } catch (err) { /* capture is optional */ }
+  });
+  dock.addEventListener('pointermove', (event) => {
+    if (!dockDrag || event.pointerId !== dockDrag.id) return;
+    let hit = dockDrag.tabs.find((item) => event.clientX >= item.rect.left && event.clientX <= item.rect.right);
+    if (!hit) {
+      let bestDist = Infinity;
+      dockDrag.tabs.forEach((item) => {
+        const dist = Math.abs(event.clientX - (item.rect.left + item.rect.width / 2));
+        if (dist < bestDist) { bestDist = dist; hit = item; }
+      });
+    }
+    if (!hit || hit.el === dockDrag.target) return;
+    dockDrag.target = hit.el;
+    setDockPreview(hit.el);
+  });
+  dock.addEventListener('pointerup', (event) => {
+    if (!dockDrag || event.pointerId !== dockDrag.id) return;
+    const target = dockDrag.target;
+    dockDrag = null;
+    dock.classList.remove('dragging');
+    if (!target || !auth) return;
+    const route = target.dataset.route;
+    if ((location.hash || '#/home') !== route) go(route);
+  });
+  dock.addEventListener('pointercancel', (event) => {
+    if (!dockDrag || event.pointerId !== dockDrag.id) return;
+    dockDrag = null;
+    dock.classList.remove('dragging');
+    renderTabbar(getRoute());
+  });
+
   window.addEventListener('hashchange', () => {
     closeDrawer();
     if (state.sheet) closeSheet();
@@ -1563,7 +1841,7 @@
      Init
      ============================================================ */
   applyTheme(theme);
-  if (!/^#\/(home|chats|chat\/|alerts|profile|ask)/.test(location.hash || '')) {
+  if (!/^#\/(home|circles|circle\/|chats|chat\/|alerts|profile|ask)/.test(location.hash || '')) {
     try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
   }
   render();
