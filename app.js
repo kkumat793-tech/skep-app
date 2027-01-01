@@ -43,7 +43,8 @@
     'map-pin': '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
-    grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'
+    grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+    more: '<path d="M12 5.2v.01M12 12v.01M12 18.8v.01"/>'
   };
 
   function ico(name, cls = '') {
@@ -155,13 +156,13 @@
   const CAT_TAG = { ask: 'Ask', ride: 'Ride', sale: 'For sale', event: 'Event', room: 'Room' };
 
   const POSTS = [
-    { id: 'p1', author: 'Ananya', initials: 'AN', grad: 'rose', college: 'Miranda House', cat: 'sale', time: '2h', dist: '0.4 km away', text: 'Selling my silver mesh watch — wore it twice and kept it back in the box. Pickup from Miranda House gate.', price: 1199, img: 'assets/watch.jpg', alt: 'Silver watch with a pale strap', likes: 24, views: 105 },
-    { id: 'p2', author: 'Riya', initials: 'RI', grad: 'wine', college: 'Daulat Ram College', cat: 'ask', time: '3h', dist: '1.1 km away', text: 'Best place to print last-minute notes near North Campus? Need it before tomorrow’s test.', likes: 12, views: 86 },
-    { id: 'p4', author: 'Sanya', initials: 'SA', grad: 'plum', college: 'Gargi College', cat: 'ride', time: '5h', dist: '2.6 km away', text: 'Sharing an auto to Kamla Nagar around 6 pm. Two seats free — split the fare?', likes: 9, views: 54 },
-    { id: 'p5', author: 'Meher', initials: 'ME', grad: 'sand', college: 'Jesus & Mary College', cat: 'event', time: '6h', dist: '3.4 km away', text: 'Mirage ’26 is this weekend at Gargi! Coming with me? The food stalls are supposed to be so good.', img: 'assets/fest.jpg', alt: 'Festival lights and confetti over a crowd', likes: 58, views: 241 },
-    { id: 'p6', author: 'Tara', initials: 'TA', grad: 'rose', college: 'IP College', cat: 'room', time: '8h', dist: '4.2 km away', text: 'Looking for a roommate for a girls-only PG near North Campus. DM if you’re also looking for a calm, tidy space.', likes: 19, views: 122 },
-    { id: 'p7', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', cat: 'ask', time: '1d', dist: '', text: 'Does anyone have the ECON 105 reading list? I’ll trade my macro notes for it.', likes: 15, views: 98, mine: true },
-    { id: 'p8', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', cat: 'room', time: '2d', dist: '', text: 'Looking for one more girl to share a PG in Vijay Nagar. Quiet building, metro is a 5-minute walk.', likes: 11, views: 87, mine: true },
+    { id: 'p1', author: 'Ananya', initials: 'AN', grad: 'rose', college: 'Miranda House', handle: 'ananya.mh', cat: 'sale', time: '2h', dist: '0.4 km away', text: 'Selling my silver mesh watch — wore it twice and kept it back in the box. Pickup from Miranda House gate.', price: 1199, img: 'assets/watch.jpg', alt: 'Silver watch with a pale strap', likes: 24, shares: 9, views: 105, tags: ['#thrift', '#campusfinds'] },
+    { id: 'p2', author: 'Riya', initials: 'RI', grad: 'wine', college: 'Daulat Ram College', handle: 'riya.drc', cat: 'ask', time: '3h', dist: '1.1 km away', text: 'Best place to print last-minute notes near North Campus? Need it before tomorrow’s test.', img: 'assets/notes.jpg', alt: 'Notebook and pen on a desk', likes: 12, shares: 5, views: 86, tags: ['#notes', '#northcampus'] },
+    { id: 'p4', author: 'Sanya', initials: 'SA', grad: 'plum', college: 'Gargi College', handle: 'sanya.gargi', cat: 'ride', time: '5h', dist: '2.6 km away', text: 'Sharing an auto to Kamla Nagar around 6 pm. Two seats free — split the fare?', img: 'assets/cafe.jpg', alt: 'Cosy campus cafe table', likes: 9, shares: 3, views: 54, tags: ['#carpool', '#kamlanagar'] },
+    { id: 'p5', author: 'Meher', initials: 'ME', grad: 'sand', college: 'Jesus & Mary College', handle: 'meher.jmc', cat: 'event', time: '6h', dist: '3.4 km away', text: 'Mirage ’26 is this weekend at Gargi! Coming with me? The food stalls are supposed to be so good.', img: 'assets/fest.jpg', alt: 'Festival lights and confetti over a crowd', likes: 58, shares: 18, views: 241, tags: ['#mirage26', '#campuslife'] },
+    { id: 'p6', author: 'Tara', initials: 'TA', grad: 'rose', college: 'IP College', handle: 'tara.ipc', cat: 'room', time: '8h', dist: '4.2 km away', text: 'Looking for a roommate for a girls-only PG near North Campus. DM if you’re also looking for a calm, tidy space.', img: 'assets/dorm.jpg', alt: 'Bright student room with plants', likes: 19, shares: 7, views: 122, tags: ['#roommate', '#pg'] },
+    { id: 'p7', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', handle: 'aarohi.mh', cat: 'ask', time: '1d', dist: '', text: 'Does anyone have the ECON 105 reading list? I’ll trade my macro notes for it.', img: 'assets/notes.jpg', alt: 'Notebook and pen on a desk', likes: 15, shares: 2, views: 98, tags: ['#econ105', '#notes'], mine: true },
+    { id: 'p8', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', handle: 'aarohi.mh', cat: 'room', time: '2d', dist: '', text: 'Looking for one more girl to share a PG in Vijay Nagar. Quiet building, metro is a 5-minute walk.', img: 'assets/dorm.jpg', alt: 'Bright student room with plants', likes: 11, shares: 1, views: 87, tags: ['#pg', '#vijaynagar'], mine: true },
   ];
 
   const COMMENT_SEED = {
@@ -498,33 +499,61 @@
   /* ============================================================
      Home
      ============================================================ */
+  function storyHTML(circle, i, showLive) {
+    return `<button class="story ${showLive ? 'live' : ''}" type="button" data-action="open-circle" data-id="${circle.id}" style="--i:${i}" aria-label="${esc(circle.name)}${showLive ? ', live now' : ''}">
+      <span class="story-ring">
+        <span class="story-pic" style="background-image:url('${circle.cover}')"></span>
+        ${showLive ? '<span class="story-live">Live</span>' : ''}
+      </span>
+      <span class="story-name">${esc(circle.name.split(' ')[0])}</span>
+    </button>`;
+  }
+
+  function feedCardHTML(post, i) {
+    const liked = state.liked.has(post.id);
+    const cc = commentCount(post.id);
+    const tags = (post.tags || []).map((tag) => `<span>${esc(tag)}</span>`).join(' ');
+    return `<article class="feed-card" data-id="${post.id}" style="--i:${i}">
+      <div class="feed-media">
+        <img src="${post.img}" alt="${esc(post.alt || 'Post photo')}" draggable="false">
+        <span class="feed-shade" aria-hidden="true"></span>
+        <header class="feed-top">
+          <span class="feed-chip">
+            ${avatar(post.initials, post.grad, 'sm')}
+            <span class="feed-who">
+              <span class="feed-name">${esc(post.author)} ${verified()}</span>
+              <span class="feed-handle">@${esc(post.handle || post.author.toLowerCase())}</span>
+            </span>
+          </span>
+          <button class="feed-more" type="button" data-action="open-post-menu" data-id="${post.id}" aria-label="Post options">${ico('more')}</button>
+        </header>
+        <div class="feed-overlay">
+          <div class="feed-actions">
+            <button class="feed-act ${liked ? 'liked' : ''}" type="button" data-action="like" data-id="${post.id}" aria-pressed="${liked}" aria-label="Like post">${ico('heart')}<span>${post.likes + (liked ? 1 : 0)}</span></button>
+            <button class="feed-act" type="button" data-action="comments" data-id="${post.id}" aria-label="Open comments">${ico('chat')}<span>${cc}</span></button>
+            <button class="feed-act" type="button" data-action="share" data-id="${post.id}" aria-label="Share post">${ico('send')}<span>${post.shares || 0}</span></button>
+            <span class="feed-place">${ico('map-pin')}${esc(post.college)}</span>
+          </div>
+          <p class="feed-caption">${esc(post.text)}${tags ? ` ${tags}` : ''}</p>
+        </div>
+      </div>
+    </article>`;
+  }
+
   function homeHTML() {
     const unread = unreadAlerts();
-    return `<section class="screen home">
-      ${mainTopbar(`<button class="icon-btn" type="button" data-route="#/alerts" aria-label="Open alerts">${ico('bell')}${unread ? `<span class="badge-num">${unread}</span>` : ''}</button>`)}
-      <div class="home-inner">
-        <div class="orb-stack" aria-hidden="true">
-          <span class="orb-user av-ring">${avatar(initialsOf(displayName()), 'wine', 'lg')}</span>
-          <span class="orb-bubble">${mark(40)}<span class="orb-flag">${ico('sparkles')}</span></span>
-        </div>
-        <span class="pill-brand">Verified · Women-only · Your campus</span>
-        <h1 class="home-title">Hi <span class="hl">${esc(displayName())}</span>, what would you like to do today?</h1>
-        <button class="notif-pill" type="button" data-route="#/alerts">${ico('bell')} ${unread ? `See notifications <span class="num">${unread}</span>` : 'You’re all caught up'}</button>
-        <div class="home-suggestions">
-          ${SUGGESTIONS.map((s, i) => `<button class="suggest-btn" type="button" style="animation: rise .55s var(--ease) both; animation-delay: ${130 + i * 70}ms" data-action="suggest" data-prompt="${esc(s.prompt)}">
-            <span class="suggest-ico">${ico(s.icon)}</span>
-            <span class="suggest-text">${esc(s.text)}</span>
-            ${ico('chevron-right')}
-          </button>`).join('')}
-        </div>
-      </div>
-      <div class="home-composer screen-pad">
-        <form class="composer" id="askForm" autocomplete="off">
-          <button class="composer-btn" type="button" data-action="home-idea" aria-label="Fill in an idea">${ico('plus')}</button>
-          <input id="askInput" type="text" placeholder="Ask your campus..." autocomplete="off" aria-label="Ask your campus">
-          <button class="composer-btn primary" type="submit" aria-label="Send question">${ico('arrow-up')}</button>
-        </form>
-      </div>
+    const stories = state.circles.filter((circle) => circle.joined || circle.live);
+    const feed = POSTS.filter((post) => !post.mine && post.img);
+    let liveShown = false;
+    const storiesHTML = stories.map((circle, i) => {
+      const showLive = circle.live && !liveShown;
+      if (showLive) liveShown = true;
+      return storyHTML(circle, i, showLive);
+    }).join('');
+    return `<section class="screen feed-home">
+      ${mainTopbar(`<button class="icon-btn" type="button" data-action="open-ask" aria-label="Ask Skep">${ico('sparkles')}</button><button class="icon-btn" type="button" data-route="#/alerts" aria-label="Open alerts">${ico('bell')}${unread ? `<span class="badge-num">${unread}</span>` : ''}</button>`)}
+      <div class="stories" aria-label="Your circles">${storiesHTML}</div>
+      <div class="home-feed">${feed.map(feedCardHTML).join('')}</div>
     </section>`;
   }
 
@@ -980,6 +1009,14 @@
         <form class="sheet-form" id="commentForm" data-post="${state.sheet.postId}" autocomplete="off">
           <div class="composer"><input id="commentInput" type="text" placeholder="Add a comment..." autocomplete="off" aria-label="Add a comment"><button class="composer-btn primary" type="submit" aria-label="Post comment">${ico('arrow-up')}</button></div>
         </form>`;
+    } else if (state.sheet.type === 'post-menu') {
+      const post = POSTS.find((p) => p.id === state.sheet.postId);
+      html = `${sheetHead('Post options', post ? `${post.author} · ${post.college}` : '')}
+        <div class="sheet-body"><div class="post-menu">
+          <button class="post-menu-btn" type="button" data-action="post-save">${ico('bookmark')}<span>Save post</span>${ico('chevron-right', 'chev')}</button>
+          <button class="post-menu-btn" type="button" data-action="post-copy" data-id="${post ? post.id : ''}">${ico('share')}<span>Copy link</span>${ico('chevron-right', 'chev')}</button>
+          <button class="post-menu-btn" type="button" data-action="post-report">${ico('shield')}<span>Report post</span>${ico('chevron-right', 'chev')}</button>
+        </div></div>`;
     } else if (state.sheet.type === 'safety') {
       const items = [
         ['shield', 'Verified college emails', 'Only students with a valid DU women’s college email can join. No strangers.'],
@@ -1671,6 +1708,11 @@
       case 'open-safety': state.sheet = { type: 'safety' }; renderSheet(); break;
       case 'close-sheet': closeSheet(); break;
       case 'suggest': openAsk(el.dataset.prompt || ''); break;
+      case 'open-ask': openAsk('What can I do on Skep?'); break;
+      case 'open-post-menu': state.sheet = { type: 'post-menu', postId: el.dataset.id }; renderSheet(); break;
+      case 'post-save': closeSheet(); showToast('Post saved', 'bookmark'); break;
+      case 'post-copy': closeSheet(); sharePost(el.dataset.id); break;
+      case 'post-report': closeSheet(); showToast('Report sent to the Skep team', 'shield'); break;
       case 'home-idea': {
         const input = $('#askInput');
         const idea = SUGGESTIONS[state.ideaIndex % SUGGESTIONS.length];
@@ -1775,6 +1817,23 @@
     if (target.id === 'chatSearch') {
       state.chatQuery = target.value;
       refreshChatList();
+    }
+  });
+
+  document.addEventListener('dblclick', (event) => {
+    const media = event.target.closest('.feed-media');
+    if (!media || event.target.closest('button')) return;
+    const likeBtn = media.querySelector('[data-action="like"]');
+    if (!likeBtn) return;
+    if (!state.liked.has(likeBtn.dataset.id)) toggleLike(likeBtn);
+    if (!reduceMotion) {
+      const burst = document.createElement('span');
+      burst.className = 'feed-burst';
+      burst.innerHTML = ico('heart');
+      media.appendChild(burst);
+      setTimeout(() => burst.remove(), 780);
+    } else {
+      showToast('Liked', 'heart');
     }
   });
 

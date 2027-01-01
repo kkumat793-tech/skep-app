@@ -15,6 +15,7 @@ Your verified campus circle
 Skep is a verified community made only for students of DU women's colleges. Ask your campus, talk to girls from your college, and chat safely.
 
 Inside the app:
+- Home: a story row of your circles with live circles, then photo-first posts from students on campus. Like, comment, share and open post options.
 - Ask: get quick answers about events, notes, roommates and college life.
 - Circles: join circles for your college, courses and campus life. See circles on live and popular circles.
 - Chats: private messages and campus groups.
