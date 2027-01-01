@@ -18,10 +18,10 @@ Inside the app:
 - Home: a story row of your circles with live circles, then photo-first posts from students on campus. Like, comment, share and open post options.
 - Ask: get quick answers about events, notes, roommates and college life.
 - Circles: join circles for your college, courses and campus life. See circles on live and popular circles.
-- Chats: your companions row, private messages and campus groups.
-- Companions: add a personal companion with its own colour, voice and role. It appears in your DMs and in your profile, and replies in a calm chat screen.
+- Chats: a Pets on campus row, private messages with friends’ pets as their DM pictures, and campus groups.
+- Companions: cute pets, not AI. Add a dog, cat, bunny, bird, hamster or fox as your companion and DM picture. Friends’ pets walk into their messages when they type. Play with your pet in a small pet chat.
 - Alerts: likes, replies and messages in one place.
-- Profile: a full-photo cover, bio, stats, your companions, and a photo grid of your creations.
+- Profile: a full-photo cover, bio, stats, your pets, and a photo and video grid of your creations. Use the + button in the bottom bar to post a photo or a video.
 
 Every member joins with a college email. No strangers. No noise. Just your campus circle.
 

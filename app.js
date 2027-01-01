@@ -47,7 +47,10 @@
     more: '<path d="M12 5.2v.01M12 12v.01M12 18.8v.01"/>',
     edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
     trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>',
-    volume: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'
+    volume: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+    play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/>',
+    video: '<rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3z"/>'
   };
 
   function ico(name, cls = '') {
@@ -65,9 +68,30 @@
     return `<span class="avatar av-${grad} av-${size}" aria-hidden="true">${esc(initials)}${opts.online ? '<span class="online-dot"></span>' : ''}</span>`;
   }
 
-  function blobHTML(palette = 'mint', size = 'md', cls = '') {
+  /* Cute pet companions: dogs, cats, bunnies, birds, hamsters and foxes. */
+  const PET_TYPES = [
+    { key: 'dog', label: 'Dog' },
+    { key: 'cat', label: 'Cat' },
+    { key: 'bunny', label: 'Bunny' },
+    { key: 'bird', label: 'Bird' },
+    { key: 'hamster', label: 'Hamster' },
+    { key: 'fox', label: 'Fox' }
+  ];
+  const petLabel = (pet) => (PET_TYPES.find((p) => p.key === pet) || PET_TYPES[0]).label;
+  const petEyes = (lx, rx, y, r = 5.2) => `<circle cx="${lx}" cy="${y}" r="${r}" fill="#24303a"/><circle cx="${lx - 1.7}" cy="${y - 1.9}" r="${(r * 0.36).toFixed(2)}" fill="#fff"/><circle cx="${rx}" cy="${y}" r="${r}" fill="#24303a"/><circle cx="${rx - 1.7}" cy="${y - 1.9}" r="${(r * 0.36).toFixed(2)}" fill="#fff"/>`;
+  const petCheeks = (lx, rx, y) => `<ellipse cx="${lx}" cy="${y}" rx="6.5" ry="4.2" fill="#ff9db0" opacity=".55"/><ellipse cx="${rx}" cy="${y}" rx="6.5" ry="4.2" fill="#ff9db0" opacity=".55"/>`;
+  const PET_ART = {
+    dog: `<ellipse cx="24" cy="60" rx="15" ry="31" fill="var(--blob-c)" transform="rotate(16 24 60)"/><ellipse cx="96" cy="60" rx="15" ry="31" fill="var(--blob-c)" transform="rotate(-16 96 60)"/><ellipse cx="60" cy="64" rx="35" ry="32" fill="var(--blob-b)"/><ellipse cx="50" cy="44" rx="19" ry="10" fill="var(--blob-a)" opacity=".5"/><circle cx="45" cy="55" r="11" fill="var(--blob-c)" opacity=".5"/>${petEyes(46, 74, 56)}<ellipse cx="60" cy="78" rx="19" ry="14" fill="var(--blob-a)"/><ellipse cx="60" cy="72" rx="7" ry="5.4" fill="#24303a"/><path d="M60 77v4M60 81c-3 5-10 4-11 0M60 81c3 5 10 4 11 0" fill="none" stroke="#24303a" stroke-width="2.6" stroke-linecap="round"/><path d="M56.5 88q3.5 8 7 0z" fill="#ff8fa6"/>${petCheeks(32, 88, 71)}`,
+    cat: `<path d="M27 50 33 15l25 18z" fill="var(--blob-b)"/><path d="M93 50 87 15 62 33z" fill="var(--blob-b)"/><path d="M33 44 36 26l13 10z" fill="#ffb3c4"/><path d="M87 44 84 26 71 36z" fill="#ffb3c4"/><ellipse cx="60" cy="68" rx="36" ry="30" fill="var(--blob-b)"/><path d="M53 41v10M60 39v12M67 41v10" fill="none" stroke="var(--blob-c)" stroke-width="3.4" stroke-linecap="round"/>${petEyes(45, 75, 62)}<path d="M55.5 71h9L60 77z" fill="#ff8fa6"/><path d="M60 77c0 5-6 5-8 1M60 77c0 5 6 5 8 1" fill="none" stroke="#24303a" stroke-width="2.4" stroke-linecap="round"/><path d="M22 64l12 3M22 75l12-1M98 64l-12 3M98 75l-12-1" fill="none" stroke="#24303a" stroke-width="2" stroke-linecap="round" opacity=".45"/>${petCheeks(34, 86, 74)}`,
+    bunny: `<ellipse cx="44" cy="27" rx="10" ry="25" fill="var(--blob-b)" transform="rotate(-8 44 27)"/><ellipse cx="76" cy="27" rx="10" ry="25" fill="var(--blob-b)" transform="rotate(8 76 27)"/><ellipse cx="44" cy="29" rx="5" ry="16" fill="#ffc2d0" transform="rotate(-8 44 29)"/><ellipse cx="76" cy="29" rx="5" ry="16" fill="#ffc2d0" transform="rotate(8 76 29)"/><ellipse cx="60" cy="74" rx="34" ry="30" fill="var(--blob-b)"/><ellipse cx="60" cy="88" rx="16" ry="11" fill="var(--blob-a)"/>${petEyes(46, 74, 68)}<path d="M56 80h8l-4 5z" fill="#ff8fa6"/><path d="M60 85v3M52 88h16" fill="none" stroke="#24303a" stroke-width="2.4" stroke-linecap="round"/><rect x="55.5" y="89" width="9" height="8" rx="2.4" fill="#fff" stroke="#24303a" stroke-width="1.6"/><path d="M60 89v8" stroke="#24303a" stroke-width="1.6"/>${petCheeks(33, 87, 80)}`,
+    bird: `<ellipse cx="60" cy="66" rx="35" ry="34" fill="var(--blob-b)"/><ellipse cx="32" cy="70" rx="10" ry="18" fill="var(--blob-c)" transform="rotate(18 32 70)"/><ellipse cx="88" cy="70" rx="10" ry="18" fill="var(--blob-c)" transform="rotate(-18 88 70)"/><ellipse cx="60" cy="80" rx="22" ry="17" fill="var(--blob-a)"/><path d="M52 34q8-16 16 0" fill="var(--blob-c)"/>${petEyes(45, 75, 58)}<path d="M60 64l16 8-16 8z" fill="#ffb347"/><path d="M60 68l9 4-9 4z" fill="#f0922d"/>${petCheeks(33, 87, 70)}`,
+    hamster: `<circle cx="34" cy="40" r="12" fill="var(--blob-b)"/><circle cx="86" cy="40" r="12" fill="var(--blob-b)"/><circle cx="34" cy="40" r="6.5" fill="#ffc2d0"/><circle cx="86" cy="40" r="6.5" fill="#ffc2d0"/><ellipse cx="60" cy="68" rx="37" ry="31" fill="var(--blob-b)"/><ellipse cx="60" cy="56" rx="22" ry="10" fill="var(--blob-a)" opacity=".45"/><ellipse cx="60" cy="80" rx="23" ry="15" fill="var(--blob-a)"/>${petEyes(45, 75, 64, 5.6)}<ellipse cx="60" cy="74" rx="4.6" ry="3.6" fill="#24303a"/><path d="M60 78v3M56 81h8" fill="none" stroke="#24303a" stroke-width="2.2" stroke-linecap="round"/><rect x="56" y="82" width="8" height="8" rx="2" fill="#fff" stroke="#24303a" stroke-width="1.5"/><path d="M60 82v8" stroke="#24303a" stroke-width="1.5"/><ellipse cx="30" cy="74" rx="7" ry="4.5" fill="#ff9db0" opacity=".5"/><ellipse cx="90" cy="74" rx="7" ry="4.5" fill="#ff9db0" opacity=".5"/>`,
+    fox: `<path d="M26 50 31 12l27 22z" fill="var(--blob-b)"/><path d="M94 50 89 12 62 34z" fill="var(--blob-b)"/><path d="M31 12l4 15-6 4z" fill="#24303a" opacity=".8"/><path d="M89 12l-4 15 6 4z" fill="#24303a" opacity=".8"/><path d="M32 42 34 24l13 10z" fill="#ffc2d0"/><path d="M88 42 86 24 73 34z" fill="#ffc2d0"/><ellipse cx="60" cy="68" rx="35" ry="31" fill="var(--blob-b)"/><path d="M25 72q8 24 35 24 27 0 35-24-13 7-35 7-22 0-35-7z" fill="var(--blob-a)"/>${petEyes(46, 74, 60)}<ellipse cx="60" cy="74" rx="6.5" ry="5" fill="#24303a"/><path d="M60 79v3M60 82c-3 4-8 3-9 0M60 82c3 4 8 3 9 0" fill="none" stroke="#24303a" stroke-width="2.4" stroke-linecap="round"/>${petCheeks(32, 88, 74)}`
+  };
+  function petHTML(pet = 'dog', palette = 'mint', size = 'md', cls = '') {
     const p = COMPANION_PALETTES[palette] || COMPANION_PALETTES.mint;
-    return `<span class="blob blob-${size} ${cls}" style="--blob-a:${p.a};--blob-b:${p.b};--blob-c:${p.c};--blob-glow:${p.glow}" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="none" stroke="#1f2d36" stroke-width="5" stroke-linecap="round"><path d="M41 55c4-7 10-7 14 0"/><path d="M65 55c4-7 10-7 14 0"/><path d="M46 71c7 8 19 8 26 0"/></g><ellipse cx="36" cy="66" rx="7" ry="4.5" fill="#1f2d36" opacity=".1"/><ellipse cx="84" cy="66" rx="7" ry="4.5" fill="#1f2d36" opacity=".1"/></svg></span>`;
+    const art = PET_ART[pet] || PET_ART.dog;
+    return `<span class="pet pet-${size} ${cls}" style="--blob-a:${p.a};--blob-b:${p.b};--blob-c:${p.c};--blob-glow:${p.glow}" aria-hidden="true"><svg viewBox="0 0 120 120">${art}</svg></span>`;
   }
 
   const brandLockup = () => `<a class="brand-center" href="#/home" data-route="#/home" aria-label="Skep home">${mark(25)}<span class="wordmark sm">Skep</span></a>`;
@@ -158,10 +182,11 @@
     { key: 'ride', label: 'Rides' },
     { key: 'sale', label: 'For sale' },
     { key: 'event', label: 'Events' },
-    { key: 'room', label: 'Rooms' }
+    { key: 'room', label: 'Rooms' },
+    { key: 'moment', label: 'Moments' }
   ];
-  const CAT_LABEL = { ask: 'Asks', ride: 'Rides', sale: 'For sale', event: 'Events', room: 'Rooms' };
-  const CAT_TAG = { ask: 'Ask', ride: 'Ride', sale: 'For sale', event: 'Event', room: 'Room' };
+  const CAT_LABEL = { ask: 'Asks', ride: 'Rides', sale: 'For sale', event: 'Events', room: 'Rooms', moment: 'Moments' };
+  const CAT_TAG = { ask: 'Ask', ride: 'Ride', sale: 'For sale', event: 'Event', room: 'Room', moment: 'Moment' };
 
   const POSTS = [
     { id: 'p1', author: 'Ananya', initials: 'AN', grad: 'rose', college: 'Miranda House', handle: 'ananya.mh', cat: 'sale', time: '2h', dist: '0.4 km away', text: 'Selling my silver mesh watch — wore it twice and kept it back in the box. Pickup from Miranda House gate.', price: 1199, img: 'assets/watch.jpg', alt: 'Silver watch with a pale strap', likes: 24, shares: 9, views: 105, tags: ['#thrift', '#campusfinds'] },
@@ -179,84 +204,62 @@
 
   const COMPANION_PALETTES = {
     mint: { label: 'Mint', a: '#d6fff0', b: '#72d8b4', c: '#3aa98a', glow: 'rgba(92, 211, 174, .55)' },
-    electric: { label: 'Electric', a: '#cfe0ff', b: '#6f8ef8', c: '#4c5fd9', glow: 'rgba(96, 125, 245, .55)' },
+    electric: { label: 'Sky', a: '#cfe0ff', b: '#6f8ef8', c: '#4c5fd9', glow: 'rgba(96, 125, 245, .55)' },
     sunset: { label: 'Sunset', a: '#ffe1ba', b: '#f59b76', c: '#e06a72', glow: 'rgba(240, 140, 105, .55)' },
-    violet: { label: 'Violet', a: '#efd9ff', b: '#b47bf0', c: '#8d52d6', glow: 'rgba(177, 118, 235, .55)' },
+    violet: { label: 'Grape', a: '#efd9ff', b: '#b47bf0', c: '#8d52d6', glow: 'rgba(177, 118, 235, .55)' },
     rose: { label: 'Rose', a: '#ffd9e3', b: '#ef8fa8', c: '#cc5a80', glow: 'rgba(233, 128, 158, .55)' }
   };
-  const COMPANION_ROLES = ['Companion', 'Creator', 'Mentor', 'Friend'];
-  const COMPANION_VOICES = ['Electric', 'Soft', 'Warm', 'Calm'];
-  const ROLE_TRAITS = {
-    Companion: ['Friendly', 'Empathetic', 'Relaxed'],
-    Creator: ['Imaginative', 'Playful', 'Bold'],
-    Mentor: ['Focused', 'Calm', 'Wise'],
-    Friend: ['Warm', 'Fun', 'Honest']
+  /* Companions are cute pets, not AI. They only make pet sounds and small actions. */
+  const PET_SOUNDS = {
+    dog: ['Woof! 🐾', 'Arf arf!', 'Tail wag! I like that.'],
+    cat: ['Meow.', 'Purr… purr…', 'Mrrp!'],
+    bunny: ['Squeak!', 'Nose twitch.', 'Hop hop!'],
+    bird: ['Tweet tweet!', 'Chirp!', 'Peep peep!'],
+    hamster: ['Squeak squeak!', 'Wiggle wiggle.', 'Nom nom.'],
+    fox: ['Yip yip!', 'Yip!', 'Tail swish.']
   };
-  const ROLE_ABOUT = {
-    Companion: 'Kind support through life’s everyday moments.',
-    Creator: 'A playful partner for ideas, art and campus projects.',
-    Mentor: 'A calm guide for study plans and big decisions.',
-    Friend: 'Always up for a chat, a laugh and a little pep talk.'
+  const PET_DOINGS = {
+    feed: { label: 'Feed', verb: 'munches a treat', act: 'munch' },
+    play: { label: 'Play', verb: 'chases the ball', act: 'hop' },
+    walk: { label: 'Walk', verb: 'goes for a walk', act: 'walk' },
+    cuddle: { label: 'Cuddle', verb: 'wags the tail', act: 'wag' }
   };
-  const COMPANION_REPLIES = {
-    Companion: [
-      'I hear you. Let’s take it one small step at a time.',
-      'That sounds like a lot to carry. What would make today a little lighter?',
-      'Thank you for telling me. I’m right here with you.'
-    ],
-    Creator: [
-      'I love that direction. Want to sketch it out together?',
-      'Let’s play with it. What feeling should it give people?',
-      'That idea has spark. Give it a title and I’ll help you shape it.'
-    ],
-    Mentor: [
-      'Let’s break it down. What outcome matters most this week?',
-      'You already have a good instinct here. Let’s make it a simple plan.',
-      'One focused hour today will move this forward. Shall we pick the task?'
-    ],
-    Friend: [
-      'Okay, tell me everything. I’m all ears.',
-      'That is so you. I’m cheering for you already.',
-      'Let’s make a small plan and celebrate after. Deal?'
-    ]
-  };
+  const PET_ACTION_ORDER = ['feed', 'play', 'walk', 'cuddle'];
+  const PET_OWNER_CHAT = { Ananya: 'c1', Riya: 'c6', Ishita: 'c4' };
   const COMPANION_SEED = [
     {
-      id: 'co-jessica', name: 'Jessica', role: 'Companion', palette: 'mint', voice: 'Electric',
-      traits: ['Friendly', 'Empathetic', 'Relaxed'], about: ROLE_ABOUT.Companion, added: '1m ago',
-      preview: 'Let’s slow things down for a moment.', replyIndex: 0,
+      id: 'pet-mochi', name: 'Mochi', pet: 'dog', palette: 'sunset', owner: 'me', added: 'today', replyIndex: 0,
+      bio: 'A hungry little dog who loves campus walks and biscuits.',
       messages: [
-        { me: false, text: 'Welcome back! It’s good to see you again. What’s been on your mind today?', time: '9:37 AM' },
-        { me: true, text: 'I’ve been feeling a bit overwhelmed lately. I need a fresh perspective.', time: '9:38 AM' },
-        { me: false, text: 'I’m here with you. Let’s slow things down for a moment.', time: '9:39 AM' },
-        { me: false, text: 'Tell me what’s taking up most of your energy right now, and we’ll work through it together.', time: '9:40 AM' }
+        { me: false, text: 'Woof! 🐾', action: 'hop', time: '9:30 AM' },
+        { me: false, text: 'Mochi is happy to see you.', action: 'wag', time: '9:30 AM' }
       ]
     },
     {
-      id: 'co-mike', name: 'Mike', role: 'Creator', palette: 'electric', voice: 'Soft',
-      traits: ['Imaginative', 'Playful', 'Bold'], about: ROLE_ABOUT.Creator, added: '2h ago',
-      preview: 'Want to sketch that idea together?', replyIndex: 0,
+      id: 'pet-bao', name: 'Bao', pet: 'cat', palette: 'mint', owner: 'me', added: '2d ago', replyIndex: 0,
+      bio: 'A sleepy cat who naps in the sun and purrs on demand.',
       messages: [
-        { me: false, text: 'Hey! I have a blank page and a little too much excitement. What are we making today?', time: '6:12 PM' },
-        { me: true, text: 'Something for the college fest poster. Maybe a bee theme?', time: '6:14 PM' },
-        { me: false, text: 'A bee theme! Bold lines, warm yellow, a little mischief. Want to sketch that idea together?', time: '6:15 PM' }
+        { me: false, text: 'Meow.', action: 'hop', time: '8:10 AM' },
+        { me: false, text: 'Bao curls up for a nap.', action: 'nap', time: '8:10 AM' }
       ]
     },
     {
-      id: 'co-olivia', name: 'Olivia', role: 'Creator', palette: 'violet', voice: 'Warm',
-      traits: ['Curious', 'Warm', 'Dreamy'], about: ROLE_ABOUT.Creator, added: '18h ago',
-      preview: 'Tell me what you want it to feel like.', replyIndex: 0,
+      id: 'pet-simba', name: 'Simba', pet: 'dog', palette: 'electric', owner: 'Ananya', ownerChat: 'c1', added: '2h ago', replyIndex: 0,
+      bio: 'Ananya’s dog. He walks in with every message and loves the library lawn.',
       messages: [
-        { me: false, text: 'Hi! I’m Olivia. Catch any good light today? Tell me what you want to create and we’ll start there.', time: '11:05 AM' }
+        { me: false, text: 'Woof! 🐾', action: 'hop', time: '10:14 AM' },
+        { me: false, text: 'Simba walks over to say hi.', action: 'walk', time: '10:14 AM' }
       ]
     },
     {
-      id: 'co-liam', name: 'Liam', role: 'Mentor', palette: 'rose', voice: 'Calm',
-      traits: ['Focused', 'Calm', 'Wise'], about: ROLE_ABOUT.Mentor, added: 'yesterday',
-      preview: 'One small step counts as progress.', replyIndex: 0,
-      messages: [
-        { me: false, text: 'Good to see you. What is one thing you want to finish by the end of this week?', time: '8:30 AM' }
-      ]
+      id: 'pet-biscuit', name: 'Biscuit', pet: 'cat', palette: 'violet', owner: 'Riya', ownerChat: 'c6', added: '1d ago', replyIndex: 0,
+      bio: 'Riya’s cat. An expert at sitting on notebooks.',
+      messages: [{ me: false, text: 'Meow.', action: 'hop', time: '7:20 PM' }]
+    },
+    {
+      id: 'pet-clover', name: 'Clover', pet: 'bunny', palette: 'rose', owner: 'Ishita', ownerChat: 'c4', added: '1d ago', replyIndex: 0,
+      bio: 'Ishita’s bunny. Hops for carrots and good notes.',
+      messages: [{ me: false, text: 'Squeak!', action: 'hop', time: '12:05 PM' }]
     }
   ];
 
@@ -388,7 +391,10 @@
     profileTab: 'all',
     profile: Object.assign({}, PROFILE_SEED, loadStored('skep:profile', {})),
     companions: loadStored('skep:companions', null) || JSON.parse(JSON.stringify(COMPANION_SEED)),
-    companionDraft: { name: '', palette: 'mint', voice: 'Electric', role: 'Companion' },
+    companionDraft: { name: '', pet: 'dog', palette: 'mint', dmPic: false },
+    myPet: '',
+    newPost: { media: '', kind: '', caption: '', cat: 'moment' },
+    posts: [],
     chatFilter: 'all',
     chatQuery: '',
     ideaIndex: 0,
@@ -400,9 +406,26 @@
     askMessages: [],
     sheet: null
   };
-  if (!Array.isArray(state.companions)) state.companions = JSON.parse(JSON.stringify(COMPANION_SEED));
-  state.companions.forEach((c) => { if (!Array.isArray(c.messages)) c.messages = []; });
+  if (!Array.isArray(state.companions) || !state.companions.length || !state.companions[0].pet) {
+    state.companions = JSON.parse(JSON.stringify(COMPANION_SEED));
+  }
+  state.companions.forEach((c) => {
+    if (!Array.isArray(c.messages)) c.messages = [];
+    if (!PET_TYPES.some((p) => p.key === c.pet)) c.pet = 'dog';
+    if (!c.owner) c.owner = 'me';
+    if (c.owner !== 'me' && !c.ownerChat) c.ownerChat = PET_OWNER_CHAT[c.owner] || '';
+  });
+  state.myPet = loadStored('skep:mypet', '') || (state.companions.find((c) => c.owner === 'me') || {}).id || '';
+  const storedPosts = loadStored('skep:myposts', []);
+  state.posts = JSON.parse(JSON.stringify(POSTS)).concat(Array.isArray(storedPosts) ? storedPosts : []);
   const aliveCompanion = (id) => state.companions.find((c) => c.id === id);
+  const myPet = () => state.companions.find((c) => c.id === state.myPet && c.owner === 'me') || state.companions.find((c) => c.owner === 'me') || null;
+  const petForChat = (chat) => state.companions.find((c) => c.ownerChat === chat.id) || state.companions.find((c) => c.owner === chat.name) || null;
+  const petOwnerText = (c) => (c.owner === 'me' ? `Your ${petLabel(c.pet).toLowerCase()}` : `${c.owner}’s ${petLabel(c.pet).toLowerCase()}`);
+  const petStyle = (palette) => {
+    const p = COMPANION_PALETTES[palette] || COMPANION_PALETTES.mint;
+    return `--blob-a:${p.a};--blob-b:${p.b};--blob-c:${p.c};--blob-glow:${p.glow};--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}`;
+  };
   const now12 = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
   /* ============================================================
@@ -475,7 +498,7 @@
     }
     bar.hidden = false;
     view.classList.add('has-dock');
-    bar.innerHTML = tabs.map((tab) => {
+    const html = tabs.map((tab) => {
       const active = tab.key === activeKey;
       let badge = '';
       if (tab.key === 'chats' && unreadChats() > 0) badge = `<span class="badge-num">${unreadChats()}</span>`;
@@ -487,7 +510,9 @@
         <span class="dock-ico">${face}${badge}</span>
         <span class="dock-label">${tab.label}</span>
       </button>`;
-    }).join('');
+    });
+    const postBtn = `<button class="dock-post" type="button" data-action="new-post" aria-label="New post" title="New post">${ico('plus')}</button>`;
+    bar.innerHTML = `${html.slice(0, 2).join('')}${postBtn}${html.slice(2).join('')}`;
   }
 
   /* ============================================================
@@ -622,13 +647,21 @@
     </button>`;
   }
 
+  function postSrc(post) { return post.media || post.img || ''; }
+  function feedMediaHTML(post) {
+    if (post.kind === 'video') {
+      return `<video src="${post.media}" muted loop playsinline autoplay preload="metadata"></video><span class="feed-kind">${ico('video')}Video</span>`;
+    }
+    return `<img src="${postSrc(post)}" alt="${esc(post.alt || 'Post photo')}" draggable="false">`;
+  }
+
   function feedCardHTML(post, i) {
     const liked = state.liked.has(post.id);
     const cc = commentCount(post.id);
     const tags = (post.tags || []).map((tag) => `<span>${esc(tag)}</span>`).join(' ');
     return `<article class="feed-card" data-id="${post.id}" style="--i:${i}">
       <div class="feed-media">
-        <img src="${post.img}" alt="${esc(post.alt || 'Post photo')}" draggable="false">
+        ${feedMediaHTML(post)}
         <span class="feed-shade" aria-hidden="true"></span>
         <header class="feed-top">
           <span class="feed-chip">
@@ -656,7 +689,7 @@
   function homeHTML() {
     const unread = unreadAlerts();
     const stories = state.circles.filter((circle) => circle.joined || circle.live);
-    const feed = POSTS.filter((post) => !post.mine && post.img);
+    const feed = state.posts.filter((post) => post.media || post.img);
     let liveShown = false;
     const storiesHTML = stories.map((circle, i) => {
       const showLive = circle.live && !liveShown;
@@ -678,10 +711,13 @@
     const cc = commentCount(post.id);
     const tag = CAT_TAG[post.cat] || 'Post';
     let media = '';
-    if (post.img) {
+    if (post.media || post.img) {
       let badge = '';
       if (post.cat === 'sale' && post.price) badge = `<span class="media-tag">₹${INK_FORMAT.format(post.price)}</span>`;
-      media = `<div class="post-media"><img src="${post.img}" alt="${esc(post.alt || 'Post image')}">${badge}</div>`;
+      const inner = post.kind === 'video'
+        ? `<video src="${post.media}" controls playsinline preload="metadata"></video>`
+        : `<img src="${postSrc(post)}" alt="${esc(post.alt || 'Post image')}">`;
+      media = `<div class="post-media">${inner}${badge}</div>`;
     }
     return `<article class="post-card" style="--i:${i}">
       <header class="post-head">
@@ -746,13 +782,22 @@
   /* ============================================================
      Chats
      ============================================================ */
+  function chatAvatar(chat, size = 'lg', opts = {}) {
+    const pet = petForChat(chat);
+    if (pet) {
+      return `<span class="chat-pet">${petHTML(pet.pet, pet.palette, size === 'lg' ? 'md' : 'sm')}${opts.online ? '<span class="online-dot"></span>' : ''}</span>`;
+    }
+    return avatar(chat.initials, chat.grad, size, opts);
+  }
+
   function chatRowHTML(chat, i) {
     const last = chat.messages[chat.messages.length - 1];
+    const pet = petForChat(chat);
     const preview = `${last.me ? 'You: ' : ''}${last.text}`;
     return `<button class="chat-row" type="button" data-action="open-chat" data-id="${chat.id}" style="--i:${i}">
-      <span class="chat-ava">${avatar(chat.initials, chat.grad, 'lg', { online: chat.online })}</span>
+      <span class="chat-ava">${chatAvatar(chat, 'lg', { online: chat.online })}</span>
       <span class="chat-copy">
-        <span class="chat-name">${esc(chat.name)}${chat.verified ? verified() : ''}</span>
+        <span class="chat-name">${esc(chat.name)}${chat.verified ? verified() : ''}${pet ? `<span class="chat-pet-chip">${ico('smile')}${esc(pet.name)}</span>` : ''}</span>
         <span class="chat-preview">${esc(preview)}</span>
       </span>
       <span class="chat-side">
@@ -783,7 +828,7 @@
         <div><p class="eyebrow">Talk to your campus</p><h1 class="page-title">Chats</h1></div>
         <span class="live-chip">${unread ? `<i></i>${unread} unread` : `${ico('check')} All read`}</span>
       </div>
-      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:12px">Private chats, companions and campus rooms.</p>
+      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:12px">Private chats, campus pets and rooms.</p>
       ${companionsStripHTML()}
       <p class="group-label" style="padding:14px 20px 6px">Campus messages</p>
       <div class="search-box">
@@ -804,8 +849,21 @@
   }
 
   function bubbleHTML(chat, msg, showSender = false) {
-    return `<div class="bubble-row ${msg.me ? 'me' : ''}">
-      ${!msg.me ? avatar(msg.initials || chat.initials, msg.grad || chat.grad, 'xs') : ''}
+    const isMe = !!msg.me;
+    const friendPet = chat.kind === 'group' ? null : petForChat(chat);
+    const mine = myPet();
+    let ava = '';
+    if (isMe) {
+      if (mine) ava = `<span class="bubble-pet">${petHTML(mine.pet, mine.palette, 'xs', msg.fresh ? 'pet-walk-once' : '')}</span>`;
+    } else if (chat.kind === 'group') {
+      ava = avatar(msg.initials || chat.initials, msg.grad || chat.grad, 'xs');
+    } else if (friendPet) {
+      ava = `<span class="bubble-pet">${petHTML(friendPet.pet, friendPet.palette, 'xs', msg.fresh ? 'pet-hop-once' : '')}</span>`;
+    } else {
+      ava = avatar(msg.initials || chat.initials, msg.grad || chat.grad, 'xs');
+    }
+    return `<div class="bubble-row ${isMe ? 'me' : ''}">
+      ${ava}
       <div class="bubble-wrap">
         ${showSender ? `<span class="bubble-sender">${esc(msg.sender || chat.name)}</span>` : ''}
         <div class="bubble">${esc(msg.text)}</div>
@@ -815,7 +873,19 @@
   }
 
   function typingHTML(chat) {
-    return `<div class="bubble-row" id="typingRow">${avatar(chat.initials, chat.grad, 'xs')}<div class="bubble-wrap"><div class="bubble typing-bubble"><i></i><i></i><i></i></div></div></div>`;
+    const pet = chat.kind === 'group' ? null : petForChat(chat);
+    const ava = pet
+      ? `<span class="bubble-pet">${petHTML(pet.pet, pet.palette, 'xs', 'pet-walk')}</span>`
+      : avatar(chat.initials, chat.grad, 'xs');
+    const note = pet ? `<span class="typing-pet-note">${esc(chat.name)} is typing…</span>` : '';
+    return `<div class="bubble-row" id="typingRow">${ava}<div class="bubble-wrap">${note}<div class="bubble typing-bubble"><i></i><i></i><i></i></div></div></div>`;
+  }
+
+  function dmWalkHTML(pet, label) {
+    return `<div class="dm-walk" id="dmWalk" aria-hidden="true">
+      <span class="dm-walk-label">${esc(label)}</span>
+      <span class="dm-walk-track"><span class="dm-walk-pet">${petHTML(pet.pet, pet.palette, 'md', 'pet-walk')}</span></span>
+    </div>`;
   }
 
   function chatHTML(id) {
@@ -835,7 +905,7 @@
     return `<section class="screen chat-screen">
       <header class="chat-head">
         <button class="icon-btn plain" type="button" data-action="back" data-fallback="#/chats" aria-label="Go back">${ico('chevron-left')}</button>
-        ${avatar(chat.initials, chat.grad, 'md', { online: chat.online })}
+        ${chatAvatar(chat, 'md', { online: chat.online })}
         <div class="topbar-title"><div><strong>${esc(chat.name)}${chat.verified ? verified() : ''}</strong><span>${esc(chat.sub)}</span></div></div>
         <span class="chat-lock" title="Verified students only" aria-label="Verified students only">${ico('lock')}</span>
       </header>
@@ -859,7 +929,7 @@
     if (!chat || !input) return;
     const text = input.value.trim();
     if (!text) return;
-    const msg = { me: true, text, time: nowTime() };
+    const msg = { me: true, text, time: nowTime(), fresh: true };
     chat.messages.push(msg);
     chat.time = 'now';
     input.value = '';
@@ -871,35 +941,50 @@
     }
     input.focus({ preventScroll: true });
     const chatId = chat.id;
+    const friendPet = chat.kind === 'group' ? null : petForChat(chat);
     setTimeout(() => {
       const current = state.chats.find((c) => c.id === chatId);
       if (!current) return;
       const list = REPLIES[chatId] || ['Sounds good!'];
       const idx = (current.replyIndex || 0) % list.length;
       current.replyIndex = (current.replyIndex || 0) + 1;
-      const reply = { me: false, text: list[idx], time: nowTime() };
-      if (current.kind === 'group') {
-        const as = current.replyAs || { sender: current.name, initials: current.initials, grad: current.grad };
-        reply.sender = as.sender;
-        reply.initials = as.initials;
-        reply.grad = as.grad;
-      } else {
-        reply.initials = current.initials;
-        reply.grad = current.grad;
-      }
-      current.messages.push(reply);
-      current.time = 'now';
+      const typing = $('#typingRow');
+      if (typing) typing.remove();
       const onThisChat = getRoute().name === 'chat' && getRoute().id === chatId;
-      if (onThisChat) {
+      const deliver = () => {
+        const reply = { me: false, text: list[idx], time: nowTime(), fresh: true };
+        if (current.kind === 'group') {
+          const as = current.replyAs || { sender: current.name, initials: current.initials, grad: current.grad };
+          reply.sender = as.sender;
+          reply.initials = as.initials;
+          reply.grad = as.grad;
+        } else {
+          reply.initials = current.initials;
+          reply.grad = current.grad;
+        }
+        current.messages.push(reply);
+        current.time = 'now';
+        if (onThisChat) {
+          const walk = $('#dmWalk');
+          if (walk) walk.remove();
+          const t = $('#chatThread');
+          if (t) {
+            t.insertAdjacentHTML('beforeend', bubbleHTML(current, reply, current.kind === 'group'));
+            scrollToBottom(true);
+          }
+        } else {
+          current.unread = (current.unread || 0) + 1;
+        }
+      };
+      if (friendPet && onThisChat) {
         const t = $('#chatThread');
         if (t) {
-          const typing = $('#typingRow');
-          if (typing) typing.remove();
-          t.insertAdjacentHTML('beforeend', bubbleHTML(current, reply, current.kind === 'group'));
+          t.insertAdjacentHTML('beforeend', dmWalkHTML(friendPet, `${current.name} sent a message · ${friendPet.name} walks in`));
           scrollToBottom(true);
         }
+        setTimeout(deliver, 1150);
       } else {
-        current.unread = (current.unread || 0) + 1;
+        deliver();
       }
     }, 1150);
   }
@@ -908,16 +993,16 @@
      Profile
      ============================================================ */
   function profileCompHTML(companion, i) {
-    return `<button class="prof-comp" type="button" data-action="open-companion" data-id="${companion.id}" style="--i:${i}">
-      <span class="prof-comp-blob">${blobHTML(companion.palette, 'md')}</span>
+    return `<button class="prof-comp" type="button" data-action="pet-open" data-id="${companion.id}" style="--i:${i}">
+      <span class="prof-comp-blob">${petHTML(companion.pet, companion.palette, 'md')}</span>
       <span class="prof-comp-name">${esc(companion.name)}</span>
-      <span class="prof-comp-role">${esc(companion.role)}</span>
+      <span class="prof-comp-role">${companion.owner === 'me' ? 'Your pet' : `${esc(companion.owner)}’s`}</span>
     </button>`;
   }
 
   function profileHTML() {
     const name = displayName();
-    const mine = POSTS.filter((post) => post.mine && post.img);
+    const mine = state.posts.filter((post) => post.mine && (post.media || post.img));
     const bio = state.profile.bio || PROFILE_SEED.bio;
     return `<section class="screen prof-screen">
       <div class="prof-hero">
@@ -944,15 +1029,15 @@
       </div>
 
       <div class="prof-section-head">
-        <h2 class="circ-sec-title">My companions</h2>
-        <button class="text-btn" type="button" data-action="open-create-companion">${ico('plus')} Add companion</button>
+        <h2 class="circ-sec-title">My pets</h2>
+        <button class="text-btn" type="button" data-action="open-create-companion">${ico('plus')} Add pet</button>
       </div>
       <div class="prof-comp-row">
         ${state.companions.map(profileCompHTML).join('')}
         <button class="prof-comp prof-comp-add" type="button" data-action="open-create-companion">
           <span class="prof-comp-plus">${ico('plus')}</span>
           <span class="prof-comp-name">Add</span>
-          <span class="prof-comp-role">Companion</span>
+          <span class="prof-comp-role">Pet</span>
         </button>
       </div>
 
@@ -968,7 +1053,9 @@
       </div>
       <div class="prof-grid">
         ${mine.map((post, i) => `<button class="prof-tile" type="button" data-action="comments" data-id="${post.id}" style="--i:${i}" aria-label="Open post by ${esc(post.author)}">
-          <img src="${post.img}" alt="${esc(post.alt || 'Creation')}" loading="lazy">
+          ${post.kind === 'video'
+            ? `<video src="${post.media}" muted playsinline preload="metadata"></video><span class="prof-tile-play">${ico('play')}</span>`
+            : `<img src="${postSrc(post)}" alt="${esc(post.alt || 'Creation')}" loading="lazy">`}
           <span class="prof-tile-like">${ico('heart')}${post.likes + (state.liked.has(post.id) ? 1 : 0)}</span>
         </button>`).join('')}
       </div>
@@ -979,49 +1066,51 @@
      Companions
      ============================================================ */
   function companionsStripHTML() {
-    return `<div class="dm-comp-head"><h2 class="circ-sec-title">Your companions</h2><button class="text-btn" type="button" data-route="#/companions">Add or manage</button></div>
+    return `<div class="dm-comp-head"><h2 class="circ-sec-title">Pets on campus</h2><button class="text-btn" type="button" data-route="#/companions">Add or manage</button></div>
       <div class="dm-comp-row">
-        ${state.companions.map((c, i) => `<button class="dm-comp" type="button" data-action="open-companion" data-id="${c.id}" style="--i:${i}">
-          <span class="dm-comp-blob">${blobHTML(c.palette, 'md')}</span>
+        ${state.companions.map((c, i) => `<button class="dm-comp ${c.owner === 'me' ? 'mine' : ''}" type="button" data-action="pet-open" data-id="${c.id}" style="--i:${i};${petStyle(c.palette)}">
+          <span class="dm-comp-blob">${petHTML(c.pet, c.palette, 'md')}</span>
           <span class="dm-comp-name">${esc(c.name)}</span>
-          <span class="dm-comp-role">${esc(c.role)}</span>
+          <span class="dm-comp-role">${c.owner === 'me' ? 'Your pet' : `With ${esc(c.owner)}`}</span>
         </button>`).join('')}
         <button class="dm-comp dm-comp-add" type="button" data-action="open-create-companion">
           <span class="dm-comp-plus">${ico('plus')}</span>
           <span class="dm-comp-name">Add</span>
-          <span class="dm-comp-role">Companion</span>
+          <span class="dm-comp-role">Pet</span>
         </button>
       </div>`;
   }
 
   function companionCardHTML(companion, i) {
     const p = COMPANION_PALETTES[companion.palette] || COMPANION_PALETTES.mint;
+    const mine = companion.owner === 'me';
     return `<article class="comp-card" style="--i:${i};--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}">
       <div class="comp-card-top">
         <span class="comp-added">${esc(companion.added || 'new')}</span>
         <button class="comp-more" type="button" data-action="open-companion-menu" data-id="${companion.id}" aria-label="Options for ${esc(companion.name)}">${ico('more')}</button>
       </div>
-      <button class="comp-card-main" type="button" data-action="open-companion" data-id="${companion.id}" aria-label="Chat with ${esc(companion.name)}">
-        <span class="comp-card-blob">${blobHTML(companion.palette, 'lg')}</span>
-        <span class="comp-role-pill">${esc(companion.role)}</span>
+      <button class="comp-card-main" type="button" data-action="pet-open" data-id="${companion.id}" aria-label="${mine ? 'Play with' : 'Open chat with'} ${esc(companion.name)}">
+        <span class="comp-card-blob">${petHTML(companion.pet, companion.palette, 'lg')}</span>
+        <span class="comp-role-pill">${petLabel(companion.pet)}${mine ? '' : ` · ${esc(companion.owner)}’s`}</span>
         <span class="comp-name">${esc(companion.name)}</span>
       </button>
     </article>`;
   }
 
   function companionsHTML() {
+    const mineCount = state.companions.filter((c) => c.owner === 'me').length;
     return `<section class="screen comp-page">
       <header class="comp-top">
         <button class="icon-btn plain" type="button" data-action="back" data-fallback="#/chats" aria-label="Go back">${ico('chevron-left')}</button>
-        <div class="comp-top-title"><h1>Your Companions</h1><span>Always here for you</span></div>
-        <button class="comp-add-mini" type="button" data-action="open-create-companion">${ico('plus')}<span>Add</span></button>
+        <div class="comp-top-title"><h1>Your Companions</h1><span>${mineCount} yours · pets, not AI</span></div>
+        <button class="comp-add-mini" type="button" data-action="open-create-companion">${ico('plus')}<span>Add pet</span></button>
       </header>
       <div class="comp-grid">
         ${state.companions.map(companionCardHTML).join('')}
         <button class="comp-create-card" type="button" data-action="open-create-companion">
           <span class="comp-create-plus">${ico('plus')}</span>
-          <strong>Create companion</strong>
-          <span>Pick a colour, voice and role.</span>
+          <strong>Add a pet</strong>
+          <span>Pick a dog, cat, bunny or more. Add a name and colour.</span>
         </button>
       </div>
     </section>`;
@@ -1030,51 +1119,59 @@
   function createCompanionHTML() {
     const d = state.companionDraft;
     const p = COMPANION_PALETTES[d.palette] || COMPANION_PALETTES.mint;
+    const type = petLabel(d.pet);
     return `<section class="screen comp-create" style="--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}">
       <header class="comp-create-head">
         <button class="cb-round" type="button" data-action="back" data-fallback="#/companions" aria-label="Go back">${ico('chevron-left')}</button>
-        <div><h1>${d.name ? esc(d.name) : 'New companion'}</h1><span>${esc(ROLE_ABOUT[d.role])}</span></div>
+        <div><h1>${d.name ? esc(d.name) : 'New pet'}</h1><span>A ${type.toLowerCase()} for your DMs. Pets are not AI. They play and walk.</span></div>
       </header>
       <div class="comp-create-stage">
         <span class="comp-create-glow" aria-hidden="true"></span>
-        ${blobHTML(d.palette, 'xl', 'comp-preview-blob')}
+        ${petHTML(d.pet, d.palette, 'xl', 'comp-preview-blob')}
       </div>
       <form class="comp-create-form" id="companionCreateForm" autocomplete="off">
-        <label class="comp-field"><span>Name</span><input id="companionNameInput" type="text" maxlength="16" placeholder="e.g. Nova" value="${esc(d.name)}" autocomplete="off"></label>
+        <div class="comp-pick">
+          <span class="comp-pick-label">Pet</span>
+          <div class="comp-pets">
+            ${PET_TYPES.map((t) => `<button class="comp-pet-tab ${d.pet === t.key ? 'active' : ''}" type="button" data-action="draft-pet" data-value="${t.key}" aria-pressed="${d.pet === t.key}">${petHTML(t.key, d.palette, 'sm')}<span>${t.label}</span></button>`).join('')}
+          </div>
+        </div>
+        <label class="comp-field"><span>Name</span><input id="companionNameInput" type="text" maxlength="16" placeholder="e.g. Mochi" value="${esc(d.name)}" autocomplete="off"></label>
         <div class="comp-pick">
           <span class="comp-pick-label">Color</span>
           <div class="comp-chips">
             ${Object.entries(COMPANION_PALETTES).map(([key, val]) => `<button class="comp-color ${d.palette === key ? 'active' : ''}" type="button" data-action="draft-palette" data-value="${key}" aria-pressed="${d.palette === key}"><i style="background:linear-gradient(135deg, ${val.a}, ${val.b})"></i>${val.label}</button>`).join('')}
           </div>
         </div>
-        <div class="comp-pick">
-          <span class="comp-pick-label">Voice</span>
-          <div class="comp-chips">
-            ${COMPANION_VOICES.map((v) => `<button class="comp-chip ${d.voice === v ? 'active' : ''}" type="button" data-action="draft-voice" data-value="${v}" aria-pressed="${d.voice === v}">${ico('volume')}${v}</button>`).join('')}
-          </div>
-        </div>
-        <div class="comp-pick">
-          <span class="comp-pick-label">Role</span>
-          <div class="comp-roles">
-            ${COMPANION_ROLES.map((r) => `<button class="comp-role-tab ${d.role === r ? 'active' : ''}" type="button" data-action="draft-role" data-value="${r}" aria-pressed="${d.role === r}">${r}</button>`).join('')}
-          </div>
-        </div>
+        <button class="comp-dm-toggle ${d.dmPic ? 'on' : ''}" type="button" data-action="draft-dm" aria-pressed="${d.dmPic}">
+          <span class="comp-dm-copy"><strong>Use as my DM picture</strong><span>Friends see ${d.name ? esc(d.name) : 'this pet'} next to your messages.</span></span>
+          <span class="switch ${d.dmPic ? 'on' : ''}" aria-hidden="true"></span>
+        </button>
         <div class="comp-create-foot">
-          <button class="comp-create-btn" type="submit">${ico('sparkles')} Add ${d.name ? esc(d.name) : 'companion'} to my DMs</button>
+          <button class="comp-create-btn" type="submit">${ico('sparkles')} Add ${d.name ? esc(d.name) : 'pet'} to my pets</button>
         </div>
       </form>
     </section>`;
   }
 
+  function petActionHTML(comp, msg) {
+    const act = ['walk', 'munch', 'hop', 'wag', 'nap'].includes(msg.action) ? msg.action : 'hop';
+    const stage = act === 'walk'
+      ? `<span class="cb-action-track">${petHTML(comp.pet, comp.palette, 'md', 'pet-walk')}</span>`
+      : `<span class="cb-action-pet">${petHTML(comp.pet, comp.palette, 'lg', `pet-${act}`)}</span>`;
+    return `<div class="cb-action is-${act}">${stage}<span>${esc(msg.text)}</span></div>`;
+  }
+
   function cBubbleHTML(companion, msg) {
+    if (msg.action) return petActionHTML(companion, msg);
     if (msg.me) {
       return `<div class="cb-row me"><div class="cb-stack"><div class="cb-bubble">${esc(msg.text)}</div><span class="cb-time">${esc(msg.time || '')}</span></div></div>`;
     }
-    return `<div class="cb-row"><span class="cb-ava">${blobHTML(companion.palette, 'xs')}</span><div class="cb-stack"><div class="cb-bubble">${esc(msg.text)}</div><span class="cb-time">${esc(msg.time || '')}</span></div></div>`;
+    return `<div class="cb-row"><span class="cb-ava">${petHTML(companion.pet, companion.palette, 'xs')}</span><div class="cb-stack"><div class="cb-bubble">${esc(msg.text)}</div><span class="cb-time">${esc(msg.time || '')}</span></div></div>`;
   }
 
   function cTypingHTML(companion) {
-    return `<div class="cb-row" id="cTypingRow"><span class="cb-ava">${blobHTML(companion.palette, 'xs')}</span><div class="cb-bubble cb-typing"><i></i><i></i><i></i></div></div>`;
+    return `<div class="cb-row" id="cTypingRow"><span class="cb-ava">${petHTML(companion.pet, companion.palette, 'xs', 'pet-walk')}</span><div class="cb-bubble cb-typing"><i></i><i></i><i></i></div></div>`;
   }
 
   function companionChatHTML(id) {
@@ -1082,37 +1179,56 @@
     if (!comp) {
       return `<section class="screen">
         <header class="topbar"><button class="icon-btn plain" type="button" data-action="back" data-fallback="#/companions" aria-label="Go back">${ico('chevron-left')}</button>${brandLockup()}<span></span></header>
-        <div class="empty"><div class="empty-ico">${ico('smile')}</div><h3>Companion not found</h3><p>This companion is no longer in your DMs.</p><button class="btn btn-primary btn-sm" type="button" data-route="#/companions">Back to companions</button></div>
+        <div class="empty"><div class="empty-ico">${ico('smile')}</div><h3>Pet not found</h3><p>This pet is no longer in your DMs.</p><button class="btn btn-primary btn-sm" type="button" data-route="#/companions">Back to companions</button></div>
       </section>`;
     }
     const p = COMPANION_PALETTES[comp.palette] || COMPANION_PALETTES.mint;
+    const mine = comp.owner === 'me';
+    const ownerChat = comp.ownerChat || PET_OWNER_CHAT[comp.owner];
     return `<section class="screen cchat-screen" style="--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}">
       <span class="cchat-atmo" aria-hidden="true"></span>
       <header class="cchat-head">
-        <button class="cb-round" type="button" data-action="back" data-fallback="#/companions" aria-label="Go back">${ico('chevron-left')}</button>
+        <button class="cb-round" type="button" data-action="back" data-fallback="${mine ? '#/companions' : '#/chats'}" aria-label="Go back">${ico('chevron-left')}</button>
         <div class="cchat-title">
           <h1>${esc(comp.name)}</h1>
-          <span class="cchat-role">${esc(comp.role)}</span>
-          <div class="cchat-traits">${(comp.traits || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+          <span class="cchat-role">${esc(petOwnerText(comp))}</span>
+          <div class="cchat-traits"><span>${esc(petLabel(comp.pet))}</span><span>${mine ? 'Your pet' : `With ${esc(comp.owner)}`}</span><span>Not AI</span></div>
         </div>
-        <button class="cb-round" type="button" data-action="open-companion-menu" data-id="${comp.id}" aria-label="Companion profile and options">${ico('more')}</button>
+        <button class="cb-round" type="button" data-action="open-companion-menu" data-id="${comp.id}" aria-label="Pet profile and options">${ico('more')}</button>
       </header>
       <div class="cchat-thread" id="companionThread">
-        <span class="cchat-day">Today</span>
+        <span class="cchat-day">Today · ${esc(comp.name)} is a pet, not an AI</span>
         ${comp.messages.map((m) => cBubbleHTML(comp, m)).join('')}
       </div>
       <div class="cchat-quick" id="companionQuick">
-        ${['Mostly work…', 'I feel overwhelmed', 'Help me plan my day'].map((q) => `<button type="button" data-action="companion-prompt" data-text="${esc(q)}">${esc(q)}</button>`).join('')}
+        ${!mine && ownerChat ? `<button class="quick-owner" type="button" data-route="#/chat/${ownerChat}">${ico('chat')} Message ${esc(comp.owner)}</button>` : ''}
+        ${PET_ACTION_ORDER.map((k) => `<button type="button" data-action="pet-do" data-do="${k}" data-id="${comp.id}">${PET_DOINGS[k].label}</button>`).join('')}
       </div>
       <form class="cchat-composer" id="companionForm" data-companion="${comp.id}" autocomplete="off">
         <button class="cb-round" type="button" data-action="companion-emoji" aria-label="Add a smile">${ico('smile')}</button>
         <div class="cchat-field">
-          <input id="companionInput" type="text" placeholder="Message ${esc(comp.name)}..." aria-label="Message ${esc(comp.name)}" autocomplete="off">
+          <input id="companionInput" type="text" placeholder="Say hi to ${esc(comp.name)}…" aria-label="Say hi to ${esc(comp.name)}" autocomplete="off">
           <button class="cchat-ico" type="button" data-action="companion-voice" aria-label="Voice note">${ico('mic')}</button>
           <button class="cchat-send" type="submit" aria-label="Send message">${ico('arrow-up')}</button>
         </div>
       </form>
     </section>`;
+  }
+
+  function petDo(compId, doing) {
+    const comp = aliveCompanion(compId);
+    if (!comp) return;
+    const info = PET_DOINGS[doing] || PET_DOINGS.cuddle;
+    const msg = { me: false, action: info.act, text: `${comp.name} ${info.verb}!`, time: now12() };
+    comp.messages.push(msg);
+    comp.preview = msg.text;
+    comp.added = 'now';
+    saveStored('skep:companions', state.companions);
+    const thread = $('#companionThread');
+    if (thread) {
+      thread.insertAdjacentHTML('beforeend', cBubbleHTML(comp, msg));
+      scrollToBottom(true);
+    }
   }
 
   function sendCompanion(form) {
@@ -1130,8 +1246,6 @@
     const thread = $('#companionThread');
     if (thread) {
       thread.insertAdjacentHTML('beforeend', cBubbleHTML(comp, msg));
-      const oldTyping = $('#cTypingRow');
-      if (oldTyping) oldTyping.remove();
       thread.insertAdjacentHTML('beforeend', cTypingHTML(comp));
       scrollToBottom(true);
     }
@@ -1142,10 +1256,21 @@
       if (!current) return;
       const typing = $('#cTypingRow');
       if (typing) typing.remove();
-      const list = COMPANION_REPLIES[current.role] || COMPANION_REPLIES.Companion;
-      const idx = (current.replyIndex || 0) % list.length;
-      current.replyIndex = (current.replyIndex || 0) + 1;
-      const reply = { me: false, text: list[idx], time: now12() };
+      const lower = text.toLowerCase();
+      const doing = /walk|walkies|park/.test(lower) ? 'walk'
+        : /feed|food|treat|biscuit|bone|eat|carrot/.test(lower) ? 'feed'
+          : /play|ball|fetch|toy/.test(lower) ? 'play'
+            : /good|love|cute|pat|cuddle|hug|\bpet\b/.test(lower) ? 'cuddle' : '';
+      let reply;
+      if (doing) {
+        const info = PET_DOINGS[doing];
+        reply = { me: false, action: info.act, text: `${current.name} ${info.verb}!`, time: now12() };
+      } else {
+        const list = PET_SOUNDS[current.pet] || PET_SOUNDS.dog;
+        const idx = (current.replyIndex || 0) % list.length;
+        current.replyIndex = (current.replyIndex || 0) + 1;
+        reply = { me: false, action: 'hop', text: list[idx], time: now12() };
+      }
       current.messages.push(reply);
       current.preview = reply.text;
       saveStored('skep:companions', state.companions);
@@ -1155,6 +1280,48 @@
         if (t) { t.insertAdjacentHTML('beforeend', cBubbleHTML(current, reply)); scrollToBottom(true); }
       }
     }, 1100);
+  }
+
+  /* ============================================================
+     New post (photo or video)
+     ============================================================ */
+  function newPostHTML() {
+    const np = state.newPost;
+    const hasMedia = Boolean(np.media);
+    const cats = [
+      { key: 'moment', label: 'Moment' }, { key: 'ask', label: 'Ask' }, { key: 'sale', label: 'For sale' },
+      { key: 'event', label: 'Event' }, { key: 'ride', label: 'Ride' }, { key: 'room', label: 'Room' }
+    ];
+    return `<section class="screen np-screen">
+      <header class="np-head">
+        <button class="cb-round" type="button" data-action="back" data-fallback="#/home" aria-label="Go back">${ico('chevron-left')}</button>
+        <div class="np-title"><h1>New post</h1><span>Share a photo or a video with your campus.</span></div>
+        <button class="cb-round" type="button" data-action="back" data-fallback="#/home" aria-label="Close">${ico('x')}</button>
+      </header>
+      <div class="np-stage ${hasMedia ? 'has-media' : ''}">
+        ${hasMedia
+          ? `${np.kind === 'video'
+              ? `<video class="np-preview" src="${np.media}" controls playsinline preload="metadata"></video>`
+              : `<img class="np-preview" src="${np.media}" alt="Your photo preview">`}
+            <button class="np-remove" type="button" data-action="np-clear" aria-label="Remove media">${ico('x')}</button>`
+          : `<div class="np-empty">
+              <span class="np-empty-ico">${ico('image')}</span>
+              <strong>Add your photo or video</strong>
+              <span>Pick a file from this device.</span>
+              <div class="np-pick-row">
+                <label class="np-pick">${ico('image')}<span>Photo</span><input id="npPhoto" type="file" accept="image/*"></label>
+                <label class="np-pick">${ico('video')}<span>Video</span><input id="npVideo" type="file" accept="video/*"></label>
+              </div>
+            </div>`}
+      </div>
+      <form class="np-form" id="newPostForm" autocomplete="off">
+        <label class="np-caption"><textarea id="npCaption" rows="3" maxlength="180" placeholder="Write a caption…">${esc(np.caption || '')}</textarea></label>
+        <div class="np-cats">
+          ${cats.map((c) => `<button class="chip ${np.cat === c.key ? 'active' : ''}" type="button" data-action="np-cat" data-value="${c.key}">${c.label}</button>`).join('')}
+        </div>
+        <button class="np-submit" type="submit" ${hasMedia ? '' : 'disabled'}>${ico('send')} Post to my profile</button>
+      </form>
+    </section>`;
   }
 
   /* ============================================================
@@ -1319,7 +1486,7 @@
     }
     let html = '';
     if (state.sheet.type === 'comments') {
-      const post = POSTS.find((p) => p.id === state.sheet.postId);
+      const post = state.posts.find((p) => p.id === state.sheet.postId);
       const comments = state.comments[state.sheet.postId] || [];
       html = `${sheetHead('Comments', post ? `On ${post.author}’s post` : 'Campus conversation')}
         <div class="sheet-body"><div class="comments-list">${comments.length ? comments.map((c, i) => commentHTML(c, i)).join('') : '<div class="sheet-empty">No comments yet. Start the conversation.</div>'}</div></div>
@@ -1327,7 +1494,7 @@
           <div class="composer"><input id="commentInput" type="text" placeholder="Add a comment..." autocomplete="off" aria-label="Add a comment"><button class="composer-btn primary" type="submit" aria-label="Post comment">${ico('arrow-up')}</button></div>
         </form>`;
     } else if (state.sheet.type === 'post-menu') {
-      const post = POSTS.find((p) => p.id === state.sheet.postId);
+      const post = state.posts.find((p) => p.id === state.sheet.postId);
       html = `${sheetHead('Post options', post ? `${post.author} · ${post.college}` : '')}
         <div class="sheet-body"><div class="post-menu">
           <button class="post-menu-btn" type="button" data-action="post-save">${ico('bookmark')}<span>Save post</span>${ico('chevron-right', 'chev')}</button>
@@ -1356,19 +1523,24 @@
       const comp = aliveCompanion(state.sheet.id);
       if (comp) {
         const p = COMPANION_PALETTES[comp.palette] || COMPANION_PALETTES.mint;
-        html = `${sheetHead(comp.name, `${comp.role} · ${p.label} colour · ${comp.voice} voice`)}
+        const mine = comp.owner === 'me';
+        const ownerChat = comp.ownerChat || PET_OWNER_CHAT[comp.owner];
+        const isPic = mine && state.myPet === comp.id;
+        html = `${sheetHead(comp.name, `${petLabel(comp.pet)} · ${mine ? 'your pet' : `${comp.owner}’s pet`} · ${p.label} colour`)}
           <div class="sheet-body">
             <div class="comp-profile-card" style="--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}">
-              <span class="comp-profile-blob">${blobHTML(comp.palette, 'lg')}</span>
+              <span class="comp-profile-blob">${petHTML(comp.pet, comp.palette, 'lg', 'pet-hop')}</span>
               <h4>${esc(comp.name)}</h4>
-              <span class="comp-role-pill">${esc(comp.role)}</span>
-              <p>${esc(comp.about || ROLE_ABOUT[comp.role] || '')}</p>
-              <div class="comp-traits">${(comp.traits || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+              <span class="comp-role-pill">${esc(petOwnerText(comp))}</span>
+              <p>${esc(comp.bio || '')}</p>
             </div>
             <div class="post-menu" style="margin-top:10px">
-              <button class="post-menu-btn" type="button" data-action="companion-open" data-id="${comp.id}">${ico('chat')}<span>Message ${esc(comp.name)}</span>${ico('chevron-right', 'chev')}</button>
-              <button class="post-menu-btn" type="button" data-action="companion-clear" data-id="${comp.id}">${ico('trash')}<span>Clear messages</span>${ico('chevron-right', 'chev')}</button>
-              <button class="post-menu-btn danger" type="button" data-action="companion-remove" data-id="${comp.id}">${ico('x')}<span>Remove companion</span>${ico('chevron-right', 'chev')}</button>
+              ${mine && !isPic ? `<button class="post-menu-btn" type="button" data-action="companion-setpic" data-id="${comp.id}">${ico('user')}<span>Use as my DM picture</span>${ico('chevron-right', 'chev')}</button>` : ''}
+              ${isPic ? `<div class="comp-pic-note">${ico('check')} Shown as your DM picture</div>` : ''}
+              <button class="post-menu-btn" type="button" data-action="companion-open" data-id="${comp.id}">${ico('smile')}<span>Play with ${esc(comp.name)}</span>${ico('chevron-right', 'chev')}</button>
+              ${!mine && ownerChat ? `<button class="post-menu-btn" type="button" data-action="pet-owner" data-route="#/chat/${ownerChat}">${ico('chat')}<span>Message ${esc(comp.owner)}</span>${ico('chevron-right', 'chev')}</button>` : ''}
+              ${mine ? `<button class="post-menu-btn" type="button" data-action="companion-clear" data-id="${comp.id}">${ico('trash')}<span>Clear messages</span>${ico('chevron-right', 'chev')}</button>
+              <button class="post-menu-btn danger" type="button" data-action="companion-remove" data-id="${comp.id}">${ico('x')}<span>Remove pet</span>${ico('chevron-right', 'chev')}</button>` : ''}
             </div>
           </div>`;
       }
@@ -1453,7 +1625,7 @@
   }
 
   function toggleLike(btn) {
-    const post = POSTS.find((p) => p.id === btn.dataset.id);
+    const post = state.posts.find((p) => p.id === btn.dataset.id);
     if (!post) return;
     let liked;
     if (state.liked.has(post.id)) { state.liked.delete(post.id); liked = false; } else { state.liked.add(post.id); liked = true; }
@@ -1472,7 +1644,7 @@
   }
 
   function sharePost(id) {
-    const post = POSTS.find((p) => p.id === id);
+    const post = state.posts.find((p) => p.id === id);
     if (!post) return;
     copyString(`${post.author} on Skep: “${post.text}” — ${baseUrl()}#/profile`);
     showToast('Link copied', 'check');
@@ -1916,7 +2088,7 @@
     teardownVoice();
     authStep = 'name'; authName = ''; authError = ''; authFace = false; authVoice = false; authPhoto = '';
     authFaceState = 'idle'; authVoiceState = 'idle'; authHeard = '';
-    if (!/^#\/(home|circles|circle\/|chats|chat\/|companions|companion\/|create-companion|alerts|profile|ask)/.test(location.hash || '')) {
+    if (!/^#\/(home|circles|circle\/|chats|chat\/|companions|companion\/|create-companion|new-post|alerts|profile|ask)/.test(location.hash || '')) {
       try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
     }
     render();
@@ -1957,6 +2129,7 @@
       case 'companions': return companionsHTML();
       case 'companion': return companionChatHTML(route.id);
       case 'create-companion': return createCompanionHTML();
+      case 'new-post': return newPostHTML();
       case 'alerts': return alertsHTML();
       case 'profile': return profileHTML();
       case 'ask': return askHTML();
@@ -1986,7 +2159,7 @@
     teardownVoice();
     const scrollTop = view.scrollTop;
     let route = getRoute();
-    if (!['home', 'circles', 'circle', 'chats', 'chat', 'companions', 'companion', 'create-companion', 'alerts', 'profile', 'ask'].includes(route.name)) {
+    if (!['home', 'circles', 'circle', 'chats', 'chat', 'companions', 'companion', 'create-companion', 'new-post', 'alerts', 'profile', 'ask'].includes(route.name)) {
       try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
       route = getRoute();
     }
@@ -2095,8 +2268,32 @@
       case 'profile-toast': showToast(el.dataset.text || 'Profile', 'users'); break;
       case 'open-create-companion': go('#/create-companion'); break;
       case 'draft-palette': state.companionDraft.palette = el.dataset.value; render(true); break;
-      case 'draft-voice': state.companionDraft.voice = el.dataset.value; render(true); break;
-      case 'draft-role': state.companionDraft.role = el.dataset.value; render(true); break;
+      case 'draft-pet': state.companionDraft.pet = el.dataset.value; render(true); break;
+      case 'draft-dm': state.companionDraft.dmPic = !state.companionDraft.dmPic; render(true); break;
+      case 'pet-open': {
+        const comp = aliveCompanion(el.dataset.id);
+        if (!comp) break;
+        const ownerChat = comp.ownerChat || PET_OWNER_CHAT[comp.owner];
+        closeSheet();
+        if (comp.owner !== 'me' && ownerChat) go(`#/chat/${ownerChat}`);
+        else go(`#/companion/${comp.id}`);
+        break;
+      }
+      case 'pet-owner': closeSheet(); go(el.dataset.route); break;
+      case 'pet-do': petDo(el.dataset.id, el.dataset.do); break;
+      case 'companion-setpic': {
+        const comp = aliveCompanion(el.dataset.id);
+        if (!comp) break;
+        state.myPet = comp.id;
+        saveStored('skep:mypet', comp.id);
+        closeSheet();
+        render(true);
+        showToast(`${comp.name} is now your DM picture`, 'check');
+        break;
+      }
+      case 'new-post': closeSheet(); go('#/new-post'); break;
+      case 'np-cat': state.newPost.cat = el.dataset.value; render(true); break;
+      case 'np-clear': state.newPost.media = ''; state.newPost.kind = ''; render(true); break;
       case 'open-companion': closeSheet(); go(`#/companion/${el.dataset.id}`); break;
       case 'open-companion-menu': state.sheet = { type: 'companion-menu', id: el.dataset.id }; renderSheet(); break;
       case 'companion-open': closeSheet(); go(`#/companion/${el.dataset.id}`); break;
@@ -2132,7 +2329,7 @@
         const route = getRoute();
         if (route.name === 'companion' && route.id === comp.id) go('#/companions');
         else render(true);
-        showToast(`${comp.name} removed from your DMs`, 'trash');
+        showToast(`${comp.name} removed from your pets`, 'trash');
         break;
       }
       case 'mark-all-read': markAllRead(); break;
@@ -2232,31 +2429,51 @@
     } else if (form.id === 'companionForm') {
       event.preventDefault();
       sendCompanion(form);
+    } else if (form.id === 'newPostForm') {
+      event.preventDefault();
+      const np = state.newPost;
+      if (!np.media) { showToast('Choose a photo or a video first', 'image'); return; }
+      const capInput = $('#npCaption', form);
+      const caption = String(capInput ? capInput.value : np.caption).trim().slice(0, 180);
+      const name = displayName();
+      const post = {
+        id: `up-${Date.now().toString(36)}`,
+        author: name, initials: initialsOf(name), grad: 'wine', college: 'Miranda House',
+        handle: handleOf().replace(/^@/, ''), cat: np.cat || 'moment', time: '0m', dist: '',
+        text: caption || 'Shared a new moment on campus.', alt: np.kind === 'video' ? 'Shared video' : 'Shared photo',
+        media: np.media, kind: np.kind, img: np.kind === 'image' ? np.media : '',
+        likes: 0, shares: 0, views: 1, tags: [], mine: true, userPost: true
+      };
+      state.posts.unshift(post);
+      saveStored('skep:myposts', state.posts.filter((p) => p.userPost));
+      state.newPost = { media: '', kind: '', caption: '', cat: 'moment' };
+      go('#/profile');
+      showToast('Your post is live on your profile', 'check');
     } else if (form.id === 'companionCreateForm') {
       event.preventDefault();
       const d = state.companionDraft;
       const nameInput = $('#companionNameInput', form);
       const name = String(nameInput ? nameInput.value : d.name).trim().replace(/\s+/g, ' ');
       if (!/^[A-Za-z][A-Za-z '-]{1,15}$/.test(name)) {
-        showToast('Give your companion a name with 2 to 16 letters', 'edit');
+        showToast('Give your pet a name with 2 to 16 letters', 'edit');
         if (nameInput) nameInput.focus();
         return;
       }
       const clean = name.charAt(0).toUpperCase() + name.slice(1);
+      const pet = PET_TYPES.some((t) => t.key === d.pet) ? d.pet : 'dog';
       const comp = {
-        id: `co-${Date.now().toString(36)}`,
-        name: clean, role: d.role, palette: d.palette, voice: d.voice,
-        traits: (ROLE_TRAITS[d.role] || ROLE_TRAITS.Companion).slice(),
-        about: ROLE_ABOUT[d.role] || ROLE_ABOUT.Companion,
-        added: 'now', replyIndex: 0,
+        id: `pet-${Date.now().toString(36)}`,
+        name: clean, pet, palette: d.palette, owner: 'me', added: 'now', replyIndex: 0,
+        bio: `Your ${petLabel(pet).toLowerCase()}. Loves treats, walks and time with you.`,
         preview: `Say hi to ${clean}.`,
-        messages: [{ me: false, text: `Hi, I’m ${clean}. ${ROLE_ABOUT[d.role] || ROLE_ABOUT.Companion} What’s on your mind today?`, time: now12() }]
+        messages: [{ me: false, text: (PET_SOUNDS[pet] || PET_SOUNDS.dog)[0], action: 'hop', time: now12() }]
       };
-      state.companions.unshift(comp);
+      state.companions.push(comp);
+      if (d.dmPic || !state.myPet) { state.myPet = comp.id; saveStored('skep:mypet', comp.id); }
       saveStored('skep:companions', state.companions);
-      state.companionDraft = { name: '', palette: 'mint', voice: 'Electric', role: 'Companion' };
+      state.companionDraft = { name: '', pet: 'dog', palette: 'mint', dmPic: false };
       go(`#/companion/${comp.id}`);
-      showToast(`${clean} is now in your DMs`, 'sparkles');
+      showToast(`${clean} is now your pet`, 'sparkles');
     }
   });
 
@@ -2269,8 +2486,28 @@
     if (target.id === 'companionNameInput') {
       state.companionDraft.name = target.value;
       const heading = $('.comp-create-head h1');
-      if (heading) heading.textContent = target.value.trim() || 'New companion';
+      if (heading) heading.textContent = target.value.trim() || 'New pet';
     }
+    if (target.id === 'npCaption') state.newPost.caption = target.value;
+  });
+
+  document.addEventListener('change', (event) => {
+    const target = event.target;
+    if (target.id !== 'npPhoto' && target.id !== 'npVideo') return;
+    const file = target.files && target.files[0];
+    if (!file) return;
+    if (file.size > 30 * 1024 * 1024) { showToast('Pick a file under 30 MB', 'image'); target.value = ''; return; }
+    const kind = target.id === 'npVideo' ? 'video' : 'image';
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.newPost.media = String(reader.result || '');
+      const cap = $('#npCaption');
+      if (cap) state.newPost.caption = cap.value;
+      state.newPost.kind = kind;
+      render(true);
+    };
+    reader.onerror = () => showToast('Could not open that file', 'image');
+    reader.readAsDataURL(file);
   });
 
   document.addEventListener('dblclick', (event) => {
@@ -2303,6 +2540,7 @@
     if (!auth || dock.hidden || (event.pointerType === 'mouse' && event.button !== 0)) return;
     const tabs = $$('.dock-tab', dock);
     if (!tabs.length) return;
+    if (event.target.closest('.dock-post')) return;
     const pressed = event.target.closest('.dock-tab');
     dockDrag = {
       id: event.pointerId,
@@ -2353,7 +2591,7 @@
      Init
      ============================================================ */
   applyTheme(theme);
-  if (!/^#\/(home|circles|circle\/|chats|chat\/|companions|companion\/|create-companion|alerts|profile|ask)/.test(location.hash || '')) {
+  if (!/^#\/(home|circles|circle\/|chats|chat\/|companions|companion\/|create-companion|new-post|alerts|profile|ask)/.test(location.hash || '')) {
     try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
   }
   render();
