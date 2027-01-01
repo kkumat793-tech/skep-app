@@ -1,0 +1,28 @@
+name: import-v7
+on:
+  push:
+    paths:
+      - .github/workflows/import-v7.yml
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download bundle
+        run: |
+          curl -sSL -c jar.txt -b jar.txt -o skep-app-v7.tar.gz "https://filebin.net/m3bl7n1p4s49nth8/skep-app-v7.tar.gz"
+          echo "24a6da8a58ec6c6fe93d60afe42cb947  skep-app-v7.tar.gz" | md5sum -c -
+      - name: Unpack
+        run: |
+          rm -rf assets
+          tar -xzf skep-app-v7.tar.gz -C .
+          rm -f skep-app-v7.tar.gz jar.txt
+      - name: Commit
+        run: |
+          git config user.name "kkumat793-tech"
+          git config user.email "kkumat793@gmail.com"
+          git add -A
+          git commit -m "Add pet companions with DM pet walking and photo/video posts" || true
+          git push
