@@ -1,0 +1,25 @@
+name: Import app update v3
+on:
+  push:
+    paths:
+      - '.github/workflows/import-v3.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download bundle
+        run: |
+          curl -s -c /tmp/jar https://filebin.net/ielvx9o6ddnqdvbt -o /dev/null
+          curl -sL -b /tmp/jar https://filebin.net/ielvx9o6ddnqdvbt/skep-app-v3.tar.gz -o /tmp/app.tgz
+          echo "16dc2ce8b6005906d6adcc52b902e6a4  /tmp/app.tgz" | md5sum -c -
+      - name: Extract and push
+        run: |
+          tar -xzf /tmp/app.tgz -C .
+          git config user.name kkumat793-tech
+          git config user.email kkumat793@gmail.com
+          git add -A
+          git commit -m "Remove Discover and Group buys, update docs" || true
+          git push
