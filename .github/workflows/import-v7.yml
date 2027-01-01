@@ -1,8 +1,10 @@
-name: import-v7
+name: Import Skep build
 on:
   push:
     paths:
-      - .github/workflows/import-v7.yml
+      - '.github/workflows/import-v7.yml'
+permissions:
+  contents: write
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -10,19 +12,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Download bundle
+      - name: Download and import
         run: |
-          curl -sSL -c jar.txt -b jar.txt -o skep-app-v7.tar.gz "https://filebin.net/m3bl7n1p4s49nth8/skep-app-v7.tar.gz"
-          echo "24a6da8a58ec6c6fe93d60afe42cb947  skep-app-v7.tar.gz" | md5sum -c -
-      - name: Unpack
-        run: |
+          set -euo pipefail
+          curl -sS -L -c /tmp/cj.txt -b /tmp/cj.txt -o /tmp/skep.tar.gz "https://filebin.net/m3bl7n1p4s49nth8/skep-app-v7.tar.gz"
+          echo "24a6da8a58ec6c6fe93d60afe42cb947  /tmp/skep.tar.gz" | md5sum -c -
           rm -rf assets
-          tar -xzf skep-app-v7.tar.gz -C .
-          rm -f skep-app-v7.tar.gz jar.txt
-      - name: Commit
-        run: |
+          tar -xzf /tmp/skep.tar.gz -C .
           git config user.name "kkumat793-tech"
           git config user.email "kkumat793@gmail.com"
           git add -A
-          git commit -m "Add pet companions with DM pet walking and photo/video posts" || true
+          git commit -m "Add pet companions with DM pet walking and photo/video posts"
           git push
