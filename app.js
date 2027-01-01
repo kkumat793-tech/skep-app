@@ -44,7 +44,10 @@
     star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
     smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
-    more: '<path d="M12 5.2v.01M12 12v.01M12 18.8v.01"/>'
+    more: '<path d="M12 5.2v.01M12 12v.01M12 18.8v.01"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>',
+    volume: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'
   };
 
   function ico(name, cls = '') {
@@ -60,6 +63,11 @@
 
   function avatar(initials, grad = 'rose', size = 'md', opts = {}) {
     return `<span class="avatar av-${grad} av-${size}" aria-hidden="true">${esc(initials)}${opts.online ? '<span class="online-dot"></span>' : ''}</span>`;
+  }
+
+  function blobHTML(palette = 'mint', size = 'md', cls = '') {
+    const p = COMPANION_PALETTES[palette] || COMPANION_PALETTES.mint;
+    return `<span class="blob blob-${size} ${cls}" style="--blob-a:${p.a};--blob-b:${p.b};--blob-c:${p.c};--blob-glow:${p.glow}" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="none" stroke="#1f2d36" stroke-width="5" stroke-linecap="round"><path d="M41 55c4-7 10-7 14 0"/><path d="M65 55c4-7 10-7 14 0"/><path d="M46 71c7 8 19 8 26 0"/></g><ellipse cx="36" cy="66" rx="7" ry="4.5" fill="#1f2d36" opacity=".1"/><ellipse cx="84" cy="66" rx="7" ry="4.5" fill="#1f2d36" opacity=".1"/></svg></span>`;
   }
 
   const brandLockup = () => `<a class="brand-center" href="#/home" data-route="#/home" aria-label="Skep home">${mark(25)}<span class="wordmark sm">Skep</span></a>`;
@@ -163,7 +171,104 @@
     { id: 'p6', author: 'Tara', initials: 'TA', grad: 'rose', college: 'IP College', handle: 'tara.ipc', cat: 'room', time: '8h', dist: '4.2 km away', text: 'Looking for a roommate for a girls-only PG near North Campus. DM if you’re also looking for a calm, tidy space.', img: 'assets/dorm.jpg', alt: 'Bright student room with plants', likes: 19, shares: 7, views: 122, tags: ['#roommate', '#pg'] },
     { id: 'p7', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', handle: 'aarohi.mh', cat: 'ask', time: '1d', dist: '', text: 'Does anyone have the ECON 105 reading list? I’ll trade my macro notes for it.', img: 'assets/notes.jpg', alt: 'Notebook and pen on a desk', likes: 15, shares: 2, views: 98, tags: ['#econ105', '#notes'], mine: true },
     { id: 'p8', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', handle: 'aarohi.mh', cat: 'room', time: '2d', dist: '', text: 'Looking for one more girl to share a PG in Vijay Nagar. Quiet building, metro is a 5-minute walk.', img: 'assets/dorm.jpg', alt: 'Bright student room with plants', likes: 11, shares: 1, views: 87, tags: ['#pg', '#vijaynagar'], mine: true },
+    { id: 'p9', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', handle: 'aarohi.mh', cat: 'event', time: '3d', dist: '', text: 'Chai and long talks at the cafe after class. The best kind of evening.', img: 'assets/cafe.jpg', alt: 'Cosy campus cafe table', likes: 21, shares: 4, views: 140, tags: ['#campuslife', '#chai'], mine: true },
+    { id: 'p10', author: 'Aarohi', initials: 'AA', grad: 'wine', college: 'Miranda House', handle: 'aarohi.mh', cat: 'sale', time: '4d', dist: '', text: 'My thrift find of the week. Keeping this one!', img: 'assets/watch.jpg', alt: 'Silver watch with a pale strap', likes: 17, shares: 3, views: 118, tags: ['#thrift', '#finds'], mine: true },
   ];
+
+  const PROFILE_SEED = { name: '', bio: 'Finding the best momos near campus · here for hostel tips and honest notes.' };
+
+  const COMPANION_PALETTES = {
+    mint: { label: 'Mint', a: '#d6fff0', b: '#72d8b4', c: '#3aa98a', glow: 'rgba(92, 211, 174, .55)' },
+    electric: { label: 'Electric', a: '#cfe0ff', b: '#6f8ef8', c: '#4c5fd9', glow: 'rgba(96, 125, 245, .55)' },
+    sunset: { label: 'Sunset', a: '#ffe1ba', b: '#f59b76', c: '#e06a72', glow: 'rgba(240, 140, 105, .55)' },
+    violet: { label: 'Violet', a: '#efd9ff', b: '#b47bf0', c: '#8d52d6', glow: 'rgba(177, 118, 235, .55)' },
+    rose: { label: 'Rose', a: '#ffd9e3', b: '#ef8fa8', c: '#cc5a80', glow: 'rgba(233, 128, 158, .55)' }
+  };
+  const COMPANION_ROLES = ['Companion', 'Creator', 'Mentor', 'Friend'];
+  const COMPANION_VOICES = ['Electric', 'Soft', 'Warm', 'Calm'];
+  const ROLE_TRAITS = {
+    Companion: ['Friendly', 'Empathetic', 'Relaxed'],
+    Creator: ['Imaginative', 'Playful', 'Bold'],
+    Mentor: ['Focused', 'Calm', 'Wise'],
+    Friend: ['Warm', 'Fun', 'Honest']
+  };
+  const ROLE_ABOUT = {
+    Companion: 'Kind support through life’s everyday moments.',
+    Creator: 'A playful partner for ideas, art and campus projects.',
+    Mentor: 'A calm guide for study plans and big decisions.',
+    Friend: 'Always up for a chat, a laugh and a little pep talk.'
+  };
+  const COMPANION_REPLIES = {
+    Companion: [
+      'I hear you. Let’s take it one small step at a time.',
+      'That sounds like a lot to carry. What would make today a little lighter?',
+      'Thank you for telling me. I’m right here with you.'
+    ],
+    Creator: [
+      'I love that direction. Want to sketch it out together?',
+      'Let’s play with it. What feeling should it give people?',
+      'That idea has spark. Give it a title and I’ll help you shape it.'
+    ],
+    Mentor: [
+      'Let’s break it down. What outcome matters most this week?',
+      'You already have a good instinct here. Let’s make it a simple plan.',
+      'One focused hour today will move this forward. Shall we pick the task?'
+    ],
+    Friend: [
+      'Okay, tell me everything. I’m all ears.',
+      'That is so you. I’m cheering for you already.',
+      'Let’s make a small plan and celebrate after. Deal?'
+    ]
+  };
+  const COMPANION_SEED = [
+    {
+      id: 'co-jessica', name: 'Jessica', role: 'Companion', palette: 'mint', voice: 'Electric',
+      traits: ['Friendly', 'Empathetic', 'Relaxed'], about: ROLE_ABOUT.Companion, added: '1m ago',
+      preview: 'Let’s slow things down for a moment.', replyIndex: 0,
+      messages: [
+        { me: false, text: 'Welcome back! It’s good to see you again. What’s been on your mind today?', time: '9:37 AM' },
+        { me: true, text: 'I’ve been feeling a bit overwhelmed lately. I need a fresh perspective.', time: '9:38 AM' },
+        { me: false, text: 'I’m here with you. Let’s slow things down for a moment.', time: '9:39 AM' },
+        { me: false, text: 'Tell me what’s taking up most of your energy right now, and we’ll work through it together.', time: '9:40 AM' }
+      ]
+    },
+    {
+      id: 'co-mike', name: 'Mike', role: 'Creator', palette: 'electric', voice: 'Soft',
+      traits: ['Imaginative', 'Playful', 'Bold'], about: ROLE_ABOUT.Creator, added: '2h ago',
+      preview: 'Want to sketch that idea together?', replyIndex: 0,
+      messages: [
+        { me: false, text: 'Hey! I have a blank page and a little too much excitement. What are we making today?', time: '6:12 PM' },
+        { me: true, text: 'Something for the college fest poster. Maybe a bee theme?', time: '6:14 PM' },
+        { me: false, text: 'A bee theme! Bold lines, warm yellow, a little mischief. Want to sketch that idea together?', time: '6:15 PM' }
+      ]
+    },
+    {
+      id: 'co-olivia', name: 'Olivia', role: 'Creator', palette: 'violet', voice: 'Warm',
+      traits: ['Curious', 'Warm', 'Dreamy'], about: ROLE_ABOUT.Creator, added: '18h ago',
+      preview: 'Tell me what you want it to feel like.', replyIndex: 0,
+      messages: [
+        { me: false, text: 'Hi! I’m Olivia. Catch any good light today? Tell me what you want to create and we’ll start there.', time: '11:05 AM' }
+      ]
+    },
+    {
+      id: 'co-liam', name: 'Liam', role: 'Mentor', palette: 'rose', voice: 'Calm',
+      traits: ['Focused', 'Calm', 'Wise'], about: ROLE_ABOUT.Mentor, added: 'yesterday',
+      preview: 'One small step counts as progress.', replyIndex: 0,
+      messages: [
+        { me: false, text: 'Good to see you. What is one thing you want to finish by the end of this week?', time: '8:30 AM' }
+      ]
+    }
+  ];
+
+  function loadStored(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (err) { return fallback; }
+  }
+  function saveStored(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) { /* storage can be blocked */ }
+  }
 
   const COMMENT_SEED = {
     p1: [
@@ -281,6 +386,9 @@
 
   const state = {
     profileTab: 'all',
+    profile: Object.assign({}, PROFILE_SEED, loadStored('skep:profile', {})),
+    companions: loadStored('skep:companions', null) || JSON.parse(JSON.stringify(COMPANION_SEED)),
+    companionDraft: { name: '', palette: 'mint', voice: 'Electric', role: 'Companion' },
     chatFilter: 'all',
     chatQuery: '',
     ideaIndex: 0,
@@ -292,6 +400,10 @@
     askMessages: [],
     sheet: null
   };
+  if (!Array.isArray(state.companions)) state.companions = JSON.parse(JSON.stringify(COMPANION_SEED));
+  state.companions.forEach((c) => { if (!Array.isArray(c.messages)) c.messages = []; });
+  const aliveCompanion = (id) => state.companions.find((c) => c.id === id);
+  const now12 = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
   /* ============================================================
      Theme
@@ -347,6 +459,7 @@
   function renderTabbar(route) {
     const bar = $('#tabbar');
     const view = $('#view');
+    const activeKey = route.name === 'companions' ? 'chats' : route.name;
     const tabs = [
       { key: 'home', route: '#/home', label: 'Home', icon: 'home' },
       { key: 'circles', route: '#/circles', label: 'Circles', icon: 'users' },
@@ -354,7 +467,7 @@
       { key: 'alerts', route: '#/alerts', label: 'Alerts', icon: 'bell' },
       { key: 'profile', route: '#/profile', label: 'Profile', icon: 'user' }
     ];
-    if (!tabs.some((tab) => tab.key === route.name)) {
+    if (!tabs.some((tab) => tab.key === activeKey)) {
       bar.hidden = true;
       bar.innerHTML = '';
       view.classList.remove('has-dock');
@@ -363,7 +476,7 @@
     bar.hidden = false;
     view.classList.add('has-dock');
     bar.innerHTML = tabs.map((tab) => {
-      const active = tab.key === route.name;
+      const active = tab.key === activeKey;
       let badge = '';
       if (tab.key === 'chats' && unreadChats() > 0) badge = `<span class="badge-num">${unreadChats()}</span>`;
       if (tab.key === 'alerts' && unreadAlerts() > 0) badge = `<span class="badge-num">${unreadAlerts()}</span>`;
@@ -670,7 +783,9 @@
         <div><p class="eyebrow">Talk to your campus</p><h1 class="page-title">Chats</h1></div>
         <span class="live-chip">${unread ? `<i></i>${unread} unread` : `${ico('check')} All read`}</span>
       </div>
-      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:12px">Private chats and campus rooms.</p>
+      <p class="page-sub screen-pad" style="margin-top:-6px;padding-bottom:12px">Private chats, companions and campus rooms.</p>
+      ${companionsStripHTML()}
+      <p class="group-label" style="padding:14px 20px 6px">Campus messages</p>
       <div class="search-box">
         ${ico('search')}
         <input id="chatSearch" type="text" role="searchbox" placeholder="Search chats" value="${esc(state.chatQuery)}" autocomplete="off" aria-label="Search chats">
@@ -792,53 +907,254 @@
   /* ============================================================
      Profile
      ============================================================ */
+  function profileCompHTML(companion, i) {
+    return `<button class="prof-comp" type="button" data-action="open-companion" data-id="${companion.id}" style="--i:${i}">
+      <span class="prof-comp-blob">${blobHTML(companion.palette, 'md')}</span>
+      <span class="prof-comp-name">${esc(companion.name)}</span>
+      <span class="prof-comp-role">${esc(companion.role)}</span>
+    </button>`;
+  }
+
   function profileHTML() {
-    const tabs = [{ key: 'all', label: 'All' }, { key: 'ask', label: 'Asks' }, { key: 'room', label: 'Rooms' }];
-    const mine = POSTS.filter((post) => post.mine && (state.profileTab === 'all' || post.cat === state.profileTab));
-    return `<section class="screen">
-      <div class="profile-cover">
-        <span class="cover-word" aria-hidden="true">skep</span>
-        <div class="profile-top">
-          <button class="icon-btn" type="button" data-action="back" data-fallback="#/home" aria-label="Go back">${ico('chevron-left')}</button>
-          <button class="icon-btn" type="button" data-action="share-profile" aria-label="Share profile">${ico('share')}</button>
+    const name = displayName();
+    const mine = POSTS.filter((post) => post.mine && post.img);
+    const bio = state.profile.bio || PROFILE_SEED.bio;
+    return `<section class="screen prof-screen">
+      <div class="prof-hero">
+        <img class="prof-cover-img" src="assets/profile-cover.jpg" alt="" draggable="false">
+        <span class="prof-hero-shade" aria-hidden="true"></span>
+        <div class="prof-top">
+          <button class="prof-round" type="button" data-action="back" data-fallback="#/home" aria-label="Close profile">${ico('x')}</button>
+          <button class="prof-round" type="button" data-action="open-profile-menu" aria-label="Profile options">${ico('more')}</button>
         </div>
-      </div>
-      <div class="profile-body">
-        <div class="profile-avatar av-ring">${avatar('AA', 'wine', 'xl')}${verified()}</div>
-        <h1 class="profile-name">${esc(displayName())} ${verified()}</h1>
-        <p class="handle">${esc(handleOf())}</p>
-        <div class="profile-tags">
-          <span class="tag">${ico('shield')} Verified student</span>
-          <span class="tag outline">Miranda House</span>
-          <span class="tag outline">Economics ’27</span>
-        </div>
-        <p class="bio">Finding the best momos near campus · here for hostel tips and honest notes.</p>
-        <div class="stat-grid">
-          <div class="stat-card">${ico('shield')}<strong>166</strong><span>Trust score</span></div>
-          <div class="stat-card">${ico('grid')}<strong>${POSTS.filter((post) => post.mine).length}</strong><span>Posts</span></div>
-          <div class="stat-card">${ico('eye')}<strong>3.0k</strong><span>Views</span></div>
-        </div>
-        <div class="level-card">
-          <div class="level-top">
-            <span class="level-ico">${ico('star')}</span>
-            <div class="level-copy"><strong>Next: Campus Star</strong><span>You’re 8 karma away. Complete “Listed for sale” to get there.</span></div>
-            <span class="level-pct">89%</span>
+        <div class="prof-hero-body">
+          <h1 class="prof-name">${esc(name)}</h1>
+          <p class="prof-handle">${esc(handleOf())} ${verified()}</p>
+          <div class="prof-actions">
+            <button class="prof-follow" type="button" data-action="open-edit-profile">Edit profile</button>
+            <button class="prof-round prof-msg" type="button" data-route="#/companions" aria-label="Your companions">${ico('users')}</button>
           </div>
-          <div class="progress"><i style="width:89%"></i></div>
-        </div>
-        <div class="verify-card">
-          <span class="level-ico">${ico('shield')}</span>
-          <div class="verify-copy"><strong>Miranda House verified</strong><span>College email verified · Class of 2027</span></div>
-          <span class="verify-check">${ico('check')}</span>
+          <div class="prof-stats">
+            <button type="button" data-action="profile-toast" data-text="Following list is private on Skep"><strong>252</strong><span>Following</span></button>
+            <button type="button" data-action="profile-toast" data-text="24K students follow ${esc(name)}"><strong>24K</strong><span>Followers</span></button>
+            <button type="button" data-action="profile-toast" data-text="${mine.length} creations on your profile"><strong>732</strong><span>Creations</span></button>
+          </div>
+          <p class="prof-bio-card">${esc(bio)}</p>
         </div>
       </div>
-      <div class="chips profile-tabs">
-        ${tabs.map((t) => `<button class="chip ${state.profileTab === t.key ? 'active' : ''}" type="button" data-action="profile-tab" data-tab="${t.key}">${t.label}</button>`).join('')}
+
+      <div class="prof-section-head">
+        <h2 class="circ-sec-title">My companions</h2>
+        <button class="text-btn" type="button" data-action="open-create-companion">${ico('plus')} Add companion</button>
       </div>
-      <div class="feed profile-feed">
-        ${mine.length ? mine.map((post, i) => postHTML(post, i)).join('') : `<div class="empty"><div class="empty-ico">${ico('grid')}</div><h3>Nothing here yet</h3><p>Posts you share in this category will appear here.</p><button class="btn btn-soft btn-sm" type="button" data-action="profile-tab" data-tab="all">Show all posts</button></div>`}
+      <div class="prof-comp-row">
+        ${state.companions.map(profileCompHTML).join('')}
+        <button class="prof-comp prof-comp-add" type="button" data-action="open-create-companion">
+          <span class="prof-comp-plus">${ico('plus')}</span>
+          <span class="prof-comp-name">Add</span>
+          <span class="prof-comp-role">Companion</span>
+        </button>
+      </div>
+
+      <div class="prof-verified-card">
+        <span class="prof-verified-ico">${ico('shield')}</span>
+        <div><strong>Verified student · Miranda House</strong><span>Economics ’27 · Trust score 166</span></div>
+        ${verified()}
+      </div>
+
+      <div class="prof-grid-head">
+        <h2 class="circ-sec-title">Creations</h2>
+        <span class="circ-sec-count">${mine.length} posts</span>
+      </div>
+      <div class="prof-grid">
+        ${mine.map((post, i) => `<button class="prof-tile" type="button" data-action="comments" data-id="${post.id}" style="--i:${i}" aria-label="Open post by ${esc(post.author)}">
+          <img src="${post.img}" alt="${esc(post.alt || 'Creation')}" loading="lazy">
+          <span class="prof-tile-like">${ico('heart')}${post.likes + (state.liked.has(post.id) ? 1 : 0)}</span>
+        </button>`).join('')}
       </div>
     </section>`;
+  }
+
+  /* ============================================================
+     Companions
+     ============================================================ */
+  function companionsStripHTML() {
+    return `<div class="dm-comp-head"><h2 class="circ-sec-title">Your companions</h2><button class="text-btn" type="button" data-route="#/companions">Add or manage</button></div>
+      <div class="dm-comp-row">
+        ${state.companions.map((c, i) => `<button class="dm-comp" type="button" data-action="open-companion" data-id="${c.id}" style="--i:${i}">
+          <span class="dm-comp-blob">${blobHTML(c.palette, 'md')}</span>
+          <span class="dm-comp-name">${esc(c.name)}</span>
+          <span class="dm-comp-role">${esc(c.role)}</span>
+        </button>`).join('')}
+        <button class="dm-comp dm-comp-add" type="button" data-action="open-create-companion">
+          <span class="dm-comp-plus">${ico('plus')}</span>
+          <span class="dm-comp-name">Add</span>
+          <span class="dm-comp-role">Companion</span>
+        </button>
+      </div>`;
+  }
+
+  function companionCardHTML(companion, i) {
+    const p = COMPANION_PALETTES[companion.palette] || COMPANION_PALETTES.mint;
+    return `<article class="comp-card" style="--i:${i};--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}">
+      <div class="comp-card-top">
+        <span class="comp-added">${esc(companion.added || 'new')}</span>
+        <button class="comp-more" type="button" data-action="open-companion-menu" data-id="${companion.id}" aria-label="Options for ${esc(companion.name)}">${ico('more')}</button>
+      </div>
+      <button class="comp-card-main" type="button" data-action="open-companion" data-id="${companion.id}" aria-label="Chat with ${esc(companion.name)}">
+        <span class="comp-card-blob">${blobHTML(companion.palette, 'lg')}</span>
+        <span class="comp-role-pill">${esc(companion.role)}</span>
+        <span class="comp-name">${esc(companion.name)}</span>
+      </button>
+    </article>`;
+  }
+
+  function companionsHTML() {
+    return `<section class="screen comp-page">
+      <header class="comp-top">
+        <button class="icon-btn plain" type="button" data-action="back" data-fallback="#/chats" aria-label="Go back">${ico('chevron-left')}</button>
+        <div class="comp-top-title"><h1>Your Companions</h1><span>Always here for you</span></div>
+        <button class="comp-add-mini" type="button" data-action="open-create-companion">${ico('plus')}<span>Add</span></button>
+      </header>
+      <div class="comp-grid">
+        ${state.companions.map(companionCardHTML).join('')}
+        <button class="comp-create-card" type="button" data-action="open-create-companion">
+          <span class="comp-create-plus">${ico('plus')}</span>
+          <strong>Create companion</strong>
+          <span>Pick a colour, voice and role.</span>
+        </button>
+      </div>
+    </section>`;
+  }
+
+  function createCompanionHTML() {
+    const d = state.companionDraft;
+    const p = COMPANION_PALETTES[d.palette] || COMPANION_PALETTES.mint;
+    return `<section class="screen comp-create" style="--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}">
+      <header class="comp-create-head">
+        <button class="cb-round" type="button" data-action="back" data-fallback="#/companions" aria-label="Go back">${ico('chevron-left')}</button>
+        <div><h1>${d.name ? esc(d.name) : 'New companion'}</h1><span>${esc(ROLE_ABOUT[d.role])}</span></div>
+      </header>
+      <div class="comp-create-stage">
+        <span class="comp-create-glow" aria-hidden="true"></span>
+        ${blobHTML(d.palette, 'xl', 'comp-preview-blob')}
+      </div>
+      <form class="comp-create-form" id="companionCreateForm" autocomplete="off">
+        <label class="comp-field"><span>Name</span><input id="companionNameInput" type="text" maxlength="16" placeholder="e.g. Nova" value="${esc(d.name)}" autocomplete="off"></label>
+        <div class="comp-pick">
+          <span class="comp-pick-label">Color</span>
+          <div class="comp-chips">
+            ${Object.entries(COMPANION_PALETTES).map(([key, val]) => `<button class="comp-color ${d.palette === key ? 'active' : ''}" type="button" data-action="draft-palette" data-value="${key}" aria-pressed="${d.palette === key}"><i style="background:linear-gradient(135deg, ${val.a}, ${val.b})"></i>${val.label}</button>`).join('')}
+          </div>
+        </div>
+        <div class="comp-pick">
+          <span class="comp-pick-label">Voice</span>
+          <div class="comp-chips">
+            ${COMPANION_VOICES.map((v) => `<button class="comp-chip ${d.voice === v ? 'active' : ''}" type="button" data-action="draft-voice" data-value="${v}" aria-pressed="${d.voice === v}">${ico('volume')}${v}</button>`).join('')}
+          </div>
+        </div>
+        <div class="comp-pick">
+          <span class="comp-pick-label">Role</span>
+          <div class="comp-roles">
+            ${COMPANION_ROLES.map((r) => `<button class="comp-role-tab ${d.role === r ? 'active' : ''}" type="button" data-action="draft-role" data-value="${r}" aria-pressed="${d.role === r}">${r}</button>`).join('')}
+          </div>
+        </div>
+        <div class="comp-create-foot">
+          <button class="comp-create-btn" type="submit">${ico('sparkles')} Add ${d.name ? esc(d.name) : 'companion'} to my DMs</button>
+        </div>
+      </form>
+    </section>`;
+  }
+
+  function cBubbleHTML(companion, msg) {
+    if (msg.me) {
+      return `<div class="cb-row me"><div class="cb-stack"><div class="cb-bubble">${esc(msg.text)}</div><span class="cb-time">${esc(msg.time || '')}</span></div></div>`;
+    }
+    return `<div class="cb-row"><span class="cb-ava">${blobHTML(companion.palette, 'xs')}</span><div class="cb-stack"><div class="cb-bubble">${esc(msg.text)}</div><span class="cb-time">${esc(msg.time || '')}</span></div></div>`;
+  }
+
+  function cTypingHTML(companion) {
+    return `<div class="cb-row" id="cTypingRow"><span class="cb-ava">${blobHTML(companion.palette, 'xs')}</span><div class="cb-bubble cb-typing"><i></i><i></i><i></i></div></div>`;
+  }
+
+  function companionChatHTML(id) {
+    const comp = aliveCompanion(id);
+    if (!comp) {
+      return `<section class="screen">
+        <header class="topbar"><button class="icon-btn plain" type="button" data-action="back" data-fallback="#/companions" aria-label="Go back">${ico('chevron-left')}</button>${brandLockup()}<span></span></header>
+        <div class="empty"><div class="empty-ico">${ico('smile')}</div><h3>Companion not found</h3><p>This companion is no longer in your DMs.</p><button class="btn btn-primary btn-sm" type="button" data-route="#/companions">Back to companions</button></div>
+      </section>`;
+    }
+    const p = COMPANION_PALETTES[comp.palette] || COMPANION_PALETTES.mint;
+    return `<section class="screen cchat-screen" style="--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}">
+      <span class="cchat-atmo" aria-hidden="true"></span>
+      <header class="cchat-head">
+        <button class="cb-round" type="button" data-action="back" data-fallback="#/companions" aria-label="Go back">${ico('chevron-left')}</button>
+        <div class="cchat-title">
+          <h1>${esc(comp.name)}</h1>
+          <span class="cchat-role">${esc(comp.role)}</span>
+          <div class="cchat-traits">${(comp.traits || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+        </div>
+        <button class="cb-round" type="button" data-action="open-companion-menu" data-id="${comp.id}" aria-label="Companion profile and options">${ico('more')}</button>
+      </header>
+      <div class="cchat-thread" id="companionThread">
+        <span class="cchat-day">Today</span>
+        ${comp.messages.map((m) => cBubbleHTML(comp, m)).join('')}
+      </div>
+      <div class="cchat-quick" id="companionQuick">
+        ${['Mostly work…', 'I feel overwhelmed', 'Help me plan my day'].map((q) => `<button type="button" data-action="companion-prompt" data-text="${esc(q)}">${esc(q)}</button>`).join('')}
+      </div>
+      <form class="cchat-composer" id="companionForm" data-companion="${comp.id}" autocomplete="off">
+        <button class="cb-round" type="button" data-action="companion-emoji" aria-label="Add a smile">${ico('smile')}</button>
+        <div class="cchat-field">
+          <input id="companionInput" type="text" placeholder="Message ${esc(comp.name)}..." aria-label="Message ${esc(comp.name)}" autocomplete="off">
+          <button class="cchat-ico" type="button" data-action="companion-voice" aria-label="Voice note">${ico('mic')}</button>
+          <button class="cchat-send" type="submit" aria-label="Send message">${ico('arrow-up')}</button>
+        </div>
+      </form>
+    </section>`;
+  }
+
+  function sendCompanion(form) {
+    const comp = aliveCompanion(form.dataset.companion);
+    const input = $('#companionInput', form);
+    if (!comp || !input) return;
+    const text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    const msg = { me: true, text, time: now12() };
+    comp.messages.push(msg);
+    comp.preview = text;
+    comp.added = 'now';
+    saveStored('skep:companions', state.companions);
+    input.value = '';
+    const thread = $('#companionThread');
+    if (thread) {
+      thread.insertAdjacentHTML('beforeend', cBubbleHTML(comp, msg));
+      const oldTyping = $('#cTypingRow');
+      if (oldTyping) oldTyping.remove();
+      thread.insertAdjacentHTML('beforeend', cTypingHTML(comp));
+      scrollToBottom(true);
+    }
+    input.focus({ preventScroll: true });
+    const compId = comp.id;
+    setTimeout(() => {
+      const current = aliveCompanion(compId);
+      if (!current) return;
+      const typing = $('#cTypingRow');
+      if (typing) typing.remove();
+      const list = COMPANION_REPLIES[current.role] || COMPANION_REPLIES.Companion;
+      const idx = (current.replyIndex || 0) % list.length;
+      current.replyIndex = (current.replyIndex || 0) + 1;
+      const reply = { me: false, text: list[idx], time: now12() };
+      current.messages.push(reply);
+      current.preview = reply.text;
+      saveStored('skep:companions', state.companions);
+      const route = getRoute();
+      if (route.name === 'companion' && route.id === compId) {
+        const t = $('#companionThread');
+        if (t) { t.insertAdjacentHTML('beforeend', cBubbleHTML(current, reply)); scrollToBottom(true); }
+      }
+    }, 1100);
   }
 
   /* ============================================================
@@ -953,6 +1269,7 @@
       <nav class="drawer-nav" aria-label="Your space">
         ${drawerLink('profile', 'My profile', 'users', active === 'profile')}
         ${drawerLink('circles', 'Circles', 'users', active === 'circles' || active === 'circle')}
+        ${drawerLink('companions', 'Companions', 'smile', active === 'companions' || active === 'companion' || active === 'create-companion')}
         ${drawerLink('chats', 'Chats', 'chat', active === 'chats', unreadChats())}
         ${drawerLink('alerts', 'Alerts', 'bell', active === 'alerts', unreadAlerts())}
       </nav>
@@ -1017,6 +1334,44 @@
           <button class="post-menu-btn" type="button" data-action="post-copy" data-id="${post ? post.id : ''}">${ico('share')}<span>Copy link</span>${ico('chevron-right', 'chev')}</button>
           <button class="post-menu-btn" type="button" data-action="post-report">${ico('shield')}<span>Report post</span>${ico('chevron-right', 'chev')}</button>
         </div></div>`;
+    } else if (state.sheet.type === 'profile-menu') {
+      html = `${sheetHead('Profile', `${displayName()} · ${handleOf()}`)}
+        <div class="sheet-body"><div class="post-menu">
+          <button class="post-menu-btn" type="button" data-action="open-edit-profile">${ico('edit')}<span>Edit profile</span>${ico('chevron-right', 'chev')}</button>
+          <button class="post-menu-btn" type="button" data-action="share-profile">${ico('share')}<span>Share profile</span>${ico('chevron-right', 'chev')}</button>
+          <button class="post-menu-btn" type="button" data-route="#/companions">${ico('smile')}<span>My companions</span>${ico('chevron-right', 'chev')}</button>
+          <button class="post-menu-btn" type="button" data-action="open-safety">${ico('shield')}<span>Safety & privacy</span>${ico('chevron-right', 'chev')}</button>
+        </div></div>`;
+    } else if (state.sheet.type === 'edit-profile') {
+      html = `${sheetHead('Edit profile', 'This shows on your profile and posts')}
+        <form id="profileEditForm" autocomplete="off">
+          <div class="sheet-body">
+            <label class="edit-field"><span>Display name</span><input id="profileNameInput" type="text" maxlength="20" value="${esc(displayName())}" autocomplete="off"></label>
+            <label class="edit-field"><span>Bio</span><textarea id="profileBioInput" rows="3" maxlength="140">${esc(state.profile.bio || '')}</textarea></label>
+            <p class="edit-hint">${ico('shield')} Only verified students can see your profile.</p>
+          </div>
+          <div class="sheet-form"><button class="btn btn-primary btn-block" type="submit">Save profile</button></div>
+        </form>`;
+    } else if (state.sheet.type === 'companion-menu') {
+      const comp = aliveCompanion(state.sheet.id);
+      if (comp) {
+        const p = COMPANION_PALETTES[comp.palette] || COMPANION_PALETTES.mint;
+        html = `${sheetHead(comp.name, `${comp.role} · ${p.label} colour · ${comp.voice} voice`)}
+          <div class="sheet-body">
+            <div class="comp-profile-card" style="--comp-a:${p.a};--comp-b:${p.b};--comp-c:${p.c};--comp-glow:${p.glow}">
+              <span class="comp-profile-blob">${blobHTML(comp.palette, 'lg')}</span>
+              <h4>${esc(comp.name)}</h4>
+              <span class="comp-role-pill">${esc(comp.role)}</span>
+              <p>${esc(comp.about || ROLE_ABOUT[comp.role] || '')}</p>
+              <div class="comp-traits">${(comp.traits || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+            </div>
+            <div class="post-menu" style="margin-top:10px">
+              <button class="post-menu-btn" type="button" data-action="companion-open" data-id="${comp.id}">${ico('chat')}<span>Message ${esc(comp.name)}</span>${ico('chevron-right', 'chev')}</button>
+              <button class="post-menu-btn" type="button" data-action="companion-clear" data-id="${comp.id}">${ico('trash')}<span>Clear messages</span>${ico('chevron-right', 'chev')}</button>
+              <button class="post-menu-btn danger" type="button" data-action="companion-remove" data-id="${comp.id}">${ico('x')}<span>Remove companion</span>${ico('chevron-right', 'chev')}</button>
+            </div>
+          </div>`;
+      }
     } else if (state.sheet.type === 'safety') {
       const items = [
         ['shield', 'Verified college emails', 'Only students with a valid DU women’s college email can join. No strangers.'],
@@ -1166,7 +1521,7 @@
 
   const later = (fn, ms) => { const id = setTimeout(fn, ms); authTimers.push(id); return id; };
   const clearAuthTimers = () => { authTimers.forEach(clearTimeout); authTimers = []; };
-  const displayName = () => (auth && auth.name) || 'Aarohi';
+  const displayName = () => (state.profile && state.profile.name) || (auth && auth.name) || 'Aarohi';
   const initialsOf = (name) => (String(name || '').replace(/[^A-Za-z]/g, '').slice(0, 2) || 'AA').toUpperCase();
   const handleOf = () => `@${String(displayName()).toLowerCase().replace(/[^a-z0-9]/g, '')}.student`;
 
@@ -1561,7 +1916,7 @@
     teardownVoice();
     authStep = 'name'; authName = ''; authError = ''; authFace = false; authVoice = false; authPhoto = '';
     authFaceState = 'idle'; authVoiceState = 'idle'; authHeard = '';
-    if (!/^#\/(home|circles|circle\/|chats|chat\/|alerts|profile|ask)/.test(location.hash || '')) {
+    if (!/^#\/(home|circles|circle\/|chats|chat\/|companions|companion\/|create-companion|alerts|profile|ask)/.test(location.hash || '')) {
       try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
     }
     render();
@@ -1599,6 +1954,9 @@
       case 'circle': return circleDetailHTML(route.id);
       case 'chats': return chatsHTML();
       case 'chat': return chatHTML(route.id);
+      case 'companions': return companionsHTML();
+      case 'companion': return companionChatHTML(route.id);
+      case 'create-companion': return createCompanionHTML();
       case 'alerts': return alertsHTML();
       case 'profile': return profileHTML();
       case 'ask': return askHTML();
@@ -1628,7 +1986,7 @@
     teardownVoice();
     const scrollTop = view.scrollTop;
     let route = getRoute();
-    if (!['home', 'circles', 'circle', 'chats', 'chat', 'alerts', 'profile', 'ask'].includes(route.name)) {
+    if (!['home', 'circles', 'circle', 'chats', 'chat', 'companions', 'companion', 'create-companion', 'alerts', 'profile', 'ask'].includes(route.name)) {
       try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
       route = getRoute();
     }
@@ -1642,7 +2000,7 @@
       if (!reduceMotion) view.classList.add('enter');
     }
     if (route.name === 'ask') scrollToBottom(false);
-    if (route.name === 'chat' && route.id) {
+    if ((route.name === 'chat' || route.name === 'companion') && route.id) {
       requestAnimationFrame(() => { view.scrollTop = view.scrollHeight; });
     }
   }
@@ -1728,9 +2086,55 @@
       case 'comments': openComments(el.dataset.id); break;
       case 'share': sharePost(el.dataset.id); break;
       case 'share-profile':
+        closeSheet();
         copyString(`${displayName()} on Skep · Miranda House · verified student — ${baseUrl()}#/profile`);
         showToast('Profile link copied', 'check');
         break;
+      case 'open-profile-menu': state.sheet = { type: 'profile-menu' }; renderSheet(); break;
+      case 'open-edit-profile': state.sheet = { type: 'edit-profile' }; renderSheet(); break;
+      case 'profile-toast': showToast(el.dataset.text || 'Profile', 'users'); break;
+      case 'open-create-companion': go('#/create-companion'); break;
+      case 'draft-palette': state.companionDraft.palette = el.dataset.value; render(true); break;
+      case 'draft-voice': state.companionDraft.voice = el.dataset.value; render(true); break;
+      case 'draft-role': state.companionDraft.role = el.dataset.value; render(true); break;
+      case 'open-companion': closeSheet(); go(`#/companion/${el.dataset.id}`); break;
+      case 'open-companion-menu': state.sheet = { type: 'companion-menu', id: el.dataset.id }; renderSheet(); break;
+      case 'companion-open': closeSheet(); go(`#/companion/${el.dataset.id}`); break;
+      case 'companion-prompt': {
+        const input = $('#companionInput');
+        if (!input) break;
+        if (el.dataset.text) input.value = el.dataset.text;
+        input.focus({ preventScroll: true });
+        break;
+      }
+      case 'companion-emoji': {
+        const input = $('#companionInput');
+        if (input) { input.value = `${input.value} 😊`; input.focus({ preventScroll: true }); }
+        break;
+      }
+      case 'companion-voice': showToast('Voice notes are coming soon', 'mic'); break;
+      case 'companion-clear': {
+        const comp = aliveCompanion(el.dataset.id);
+        if (!comp) break;
+        comp.messages = [];
+        saveStored('skep:companions', state.companions);
+        closeSheet();
+        render(true);
+        showToast('Chat cleared', 'trash');
+        break;
+      }
+      case 'companion-remove': {
+        const comp = aliveCompanion(el.dataset.id);
+        if (!comp) break;
+        state.companions = state.companions.filter((c) => c.id !== comp.id);
+        saveStored('skep:companions', state.companions);
+        closeSheet();
+        const route = getRoute();
+        if (route.name === 'companion' && route.id === comp.id) go('#/companions');
+        else render(true);
+        showToast(`${comp.name} removed from your DMs`, 'trash');
+        break;
+      }
       case 'mark-all-read': markAllRead(); break;
       case 'read-alert':
         state.alertsRead.add(el.dataset.id);
@@ -1809,6 +2213,50 @@
     } else if (form.id === 'commentForm') {
       event.preventDefault();
       submitComment(form);
+    } else if (form.id === 'profileEditForm') {
+      event.preventDefault();
+      const nameInput = $('#profileNameInput', form);
+      const bioInput = $('#profileBioInput', form);
+      const name = String(nameInput ? nameInput.value : '').trim().replace(/\s+/g, ' ');
+      if (!/^[A-Za-z][A-Za-z .'-]{1,19}$/.test(name)) {
+        showToast('Enter a name with 2 to 20 letters', 'edit');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      state.profile.name = name.charAt(0).toUpperCase() + name.slice(1);
+      state.profile.bio = String(bioInput ? bioInput.value : '').trim().slice(0, 140) || PROFILE_SEED.bio;
+      saveStored('skep:profile', { name: state.profile.name, bio: state.profile.bio });
+      closeSheet();
+      render();
+      showToast('Profile updated', 'check');
+    } else if (form.id === 'companionForm') {
+      event.preventDefault();
+      sendCompanion(form);
+    } else if (form.id === 'companionCreateForm') {
+      event.preventDefault();
+      const d = state.companionDraft;
+      const nameInput = $('#companionNameInput', form);
+      const name = String(nameInput ? nameInput.value : d.name).trim().replace(/\s+/g, ' ');
+      if (!/^[A-Za-z][A-Za-z '-]{1,15}$/.test(name)) {
+        showToast('Give your companion a name with 2 to 16 letters', 'edit');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      const clean = name.charAt(0).toUpperCase() + name.slice(1);
+      const comp = {
+        id: `co-${Date.now().toString(36)}`,
+        name: clean, role: d.role, palette: d.palette, voice: d.voice,
+        traits: (ROLE_TRAITS[d.role] || ROLE_TRAITS.Companion).slice(),
+        about: ROLE_ABOUT[d.role] || ROLE_ABOUT.Companion,
+        added: 'now', replyIndex: 0,
+        preview: `Say hi to ${clean}.`,
+        messages: [{ me: false, text: `Hi, I’m ${clean}. ${ROLE_ABOUT[d.role] || ROLE_ABOUT.Companion} What’s on your mind today?`, time: now12() }]
+      };
+      state.companions.unshift(comp);
+      saveStored('skep:companions', state.companions);
+      state.companionDraft = { name: '', palette: 'mint', voice: 'Electric', role: 'Companion' };
+      go(`#/companion/${comp.id}`);
+      showToast(`${clean} is now in your DMs`, 'sparkles');
     }
   });
 
@@ -1817,6 +2265,11 @@
     if (target.id === 'chatSearch') {
       state.chatQuery = target.value;
       refreshChatList();
+    }
+    if (target.id === 'companionNameInput') {
+      state.companionDraft.name = target.value;
+      const heading = $('.comp-create-head h1');
+      if (heading) heading.textContent = target.value.trim() || 'New companion';
     }
   });
 
@@ -1900,7 +2353,7 @@
      Init
      ============================================================ */
   applyTheme(theme);
-  if (!/^#\/(home|circles|circle\/|chats|chat\/|alerts|profile|ask)/.test(location.hash || '')) {
+  if (!/^#\/(home|circles|circle\/|chats|chat\/|companions|companion\/|create-companion|alerts|profile|ask)/.test(location.hash || '')) {
     try { history.replaceState(null, '', '#/home'); } catch (err) { location.hash = '#/home'; }
   }
   render();

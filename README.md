@@ -18,9 +18,10 @@ Then open `http://localhost:3000`.
 - **Sign-in check** — shown before the app. Enter your first name, pass step 1 (face check: is she a girl student) and step 2 (say “Hi <name>, I’m ready to join Skep”). Then the app opens. Sign out from the menu.
 - **Home** — a story row of your circles with a Live badge, then photo-first posts from other students. Tap a story to open its circle. Tap the sparkles button in the header to open Ask, the helper that answers campus questions. Double-tap a post photo to like it, or use the three-dot button for save, copy link and report.
 - **Circles** — your joined circles, circles on live and popular circles. Open a circle to join it and see its posts.
-- **Chats** — chat list with filters, search and message threads.
+- **Chats** — a “Your companions” row at the top, then campus chats with filters, search and message threads.
+- **Companions** — add your own companion from the profile or Chats. Open “Your Companions” to see all companions. To add one, tap Add companion, pick a name, colour, voice and role, then open its DM chat. Companion messages get a typing indicator and a reply. Open the three-dot button in a companion chat to see the companion profile, clear messages or remove it. Companions and their chats are saved on this device.
 - **Alerts** — grouped notifications, mark all as read.
-- **Profile** — stats and tabs for your asks, rooms and other posts.
+- **Profile** — full-photo cover with close and options buttons, name, handle, Edit profile, Following / Followers / Creations, bio card, your companions row, verified card and a two-column Creations photo grid. Edit profile changes your display name and bio. The options menu shares your profile, opens companions and Safety & privacy.
 - **Menu** — night mode, Safety & privacy sheet.
 - **Navigation bar** — a floating frosted-glass pill dock. Hold it and move your finger along the bar to switch tabs. The active tab opens into a pill with its label.
 

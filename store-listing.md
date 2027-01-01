@@ -18,9 +18,10 @@ Inside the app:
 - Home: a story row of your circles with live circles, then photo-first posts from students on campus. Like, comment, share and open post options.
 - Ask: get quick answers about events, notes, roommates and college life.
 - Circles: join circles for your college, courses and campus life. See circles on live and popular circles.
-- Chats: private messages and campus groups.
+- Chats: your companions row, private messages and campus groups.
+- Companions: add a personal companion with its own colour, voice and role. It appears in your DMs and in your profile, and replies in a calm chat screen.
 - Alerts: likes, replies and messages in one place.
-- Profile: trust score, badges, college verification and your posts.
+- Profile: a full-photo cover, bio, stats, your companions, and a photo grid of your creations.
 
 Every member joins with a college email. No strangers. No noise. Just your campus circle.
 
@@ -31,7 +32,7 @@ Social networking (secondary: Education, Shopping)
 Skep, campus community, DU women's colleges, verified students, college events, roommate finder, Delhi University
 
 ## What is included in this build
-- Working mobile web app with four main areas: Ask, Circles, Chats and Alerts, plus Profile.
+- Working mobile web app with Home, Ask, Circles, Chats, Companions, Alerts and Profile.
 - Frosted-glass floating navigation bar: hold it and drag to switch tabs, and the active tab opens into a pill with its label.
 - Profile, comments, likes, sharing, search, filters and chat replies.
 - Skep colours from skep.co.in: pearl, wine, rose and valentine.
