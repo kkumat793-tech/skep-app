@@ -1,7 +1,7 @@
 {
-  "name": "Skep — Your campus circle",
+  "name": "Skep — Women for Women",
   "short_name": "Skep",
-  "description": "A verified community for students of DU women's colleges. Ask your campus, chat safely, and stay in the loop.",
+  "description": "A pan-India women-exclusive social community. Connect, chat safely, and stay in the loop.",
   "start_url": "./index.html#/home",
   "scope": "./",
   "display": "standalone",
